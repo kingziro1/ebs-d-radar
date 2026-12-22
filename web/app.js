@@ -66,18 +66,67 @@ async function fetchJson(url, opts = {}) {
 
 let isStaticSite = false;
 
+function withCacheBust(url) {
+  const sep = url.includes("?") ? "&" : "?";
+  return `${url}${sep}t=${Date.now()}`;
+}
+
 async function fetchEndpoint(apiUrl, staticPath) {
   if (isStaticSite) {
-    return fetchJson(staticPath);
+    return fetchJson(withCacheBust(staticPath), { cache: "no-store" });
   }
   try {
-    return await fetchJson(apiUrl);
+    return await fetchJson(apiUrl, { cache: "no-store" });
   } catch (err) {
     // Fallback cleanly to static pre-built snapshots (e.g. GitHub Pages free hosting)
-    const data = await fetchJson(staticPath);
+    const data = await fetchJson(withCacheBust(staticPath), { cache: "no-store" });
     isStaticSite = true;
     return data;
   }
+}
+
+async function refreshLiveCryptoInBrowser(radarData) {
+  if (!radarData || !Array.isArray(radarData.rows)) return 0;
+  try {
+    const res = await fetch("https://data-api.binance.vision/api/v3/ticker/price", { cache: "no-store" });
+    if (!res.ok) return 0;
+    const tickers = await res.json();
+    const priceMap = new Map();
+    for (const item of tickers) {
+      if (item && item.symbol && item.price != null) {
+        priceMap.set(item.symbol, Number(item.price));
+      }
+    }
+    const nowIso = new Date().toISOString();
+    let updated = 0;
+    for (const r of radarData.rows) {
+      if (r.market === "crypto_spot" && priceMap.has(r.symbol)) {
+        const px = priceMap.get(r.symbol);
+        r.live_price = Number(px.toFixed(4));
+        r.live_price_time_utc = nowIso;
+        if (r.closed_price > 0) {
+          r.live_diff_pct = Number((((px - r.closed_price) / r.closed_price) * 100).toFixed(2));
+        }
+        updated += 1;
+      }
+    }
+    const box = document.getElementById("liveCheckedBox");
+    const el = document.getElementById("liveCheckedAt");
+    if (box && el) {
+      el.textContent = fmtUtc(nowIso);
+      box.classList.remove("hidden");
+    }
+    return updated;
+  } catch {
+    return 0;
+  }
+}
+
+function showRefreshFeedback(msg) {
+  const el = document.getElementById("refreshFeedback");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.remove("hidden");
 }
 
 /* ==================== RADAR TAB ==================== */
@@ -572,8 +621,13 @@ async function loadAll(fetchLive = true) {
     if (isStaticSite) {
       const btnData = document.getElementById("btnRefreshData");
       const btnSync = document.getElementById("btnSyncPaper");
+      const btnActions = document.getElementById("btnActionsRun");
       if (btnData) btnData.classList.add("hidden");
       if (btnSync) btnSync.classList.add("hidden");
+      if (btnActions) btnActions.classList.remove("hidden");
+      if (fetchLive) {
+        await refreshLiveCryptoInBrowser(state.radar);
+      }
     }
     renderRadar();
     renderBacktests();
@@ -608,14 +662,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Action buttons
   document.getElementById("btnRefreshRadar").addEventListener("click", async (e) => {
-    e.target.disabled = true;
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    btn.textContent = "جاري التحديث...";
     try {
-      state.radar = await fetchJson("/api/radar?live=true");
-      state.paper = await fetchJson("/api/paper");
+      state.radar = await fetchEndpoint("/api/radar?live=true", "./data/radar.json");
+      state.paper = await fetchEndpoint("/api/paper", "./data/paper.json");
+      if (isStaticSite) {
+        const liveCnt = await refreshLiveCryptoInBrowser(state.radar);
+        const nowStr = fmtUtc(new Date().toISOString());
+        showRefreshFeedback(
+          `تم الفحص اللحظي (${nowStr}) وتحديث أسعار ${liveCnt} عملة رقمية مباشرة من Binance. إشارات الشموع المغلقة تتحدث تلقائيًا مرتين يوميًا (11:25م و02:10ص بتوقيت القاهرة)، أو يدويًا عبر زر (تحديث الشموع Actions ↗).`
+        );
+      } else {
+        showRefreshFeedback(`تم تحديث الرادار والأسعار اللحظية (${fmtUtc(new Date().toISOString())}).`);
+      }
       renderRadar();
       renderPaper();
+    } catch (err) {
+      showRefreshFeedback(`تعذر التحديث: ${err.message}`);
     } finally {
-      e.target.disabled = false;
+      btn.disabled = false;
+      btn.textContent = "تحديث الرادار";
     }
   });
 

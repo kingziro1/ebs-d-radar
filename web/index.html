@@ -24,11 +24,16 @@
 
       <div class="meta-actions">
         <div class="freshness-box">
-          <span class="freshness-label">آخر تحديث للبيانات</span>
+          <span class="freshness-label">آخر تحديث للشموع</span>
           <span id="dataUpdatedAt" class="mono freshness-val">—</span>
+        </div>
+        <div id="liveCheckedBox" class="freshness-box hidden">
+          <span class="freshness-label">آخر فحص لحظي</span>
+          <span id="liveCheckedAt" class="mono freshness-val">—</span>
         </div>
         <button id="btnRefreshRadar" class="btn btn-secondary" type="button">تحديث الرادار</button>
         <button id="btnRefreshData" class="btn btn-primary" type="button">جلب أحدث الشموع</button>
+        <a id="btnActionsRun" class="btn btn-primary hidden" href="https://github.com/kingziro1/ebs-d-radar/actions/workflows/daily_radar.yml" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">تحديث الشموع (Actions) ↗</a>
       </div>
     </div>
 
@@ -41,6 +46,7 @@
   </header>
 
   <main class="container">
+    <section id="refreshFeedback" class="info-strip hidden" role="status" aria-live="polite"></section>
     <!-- Conditional Warning Banner: Rendered ONLY when stale data, material event, or high correlation exists -->
     <section id="globalWarnings" class="warning-strip hidden" role="alert" aria-live="polite"></section>
 

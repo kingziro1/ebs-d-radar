@@ -229,6 +229,16 @@ body {
   gap: 4px;
 }
 
+.info-strip {
+  margin-bottom: 14px;
+  padding: 9px 14px;
+  border-radius: var(--radius);
+  background: var(--green-bg);
+  border: 1px solid #b8dfd2;
+  color: #0b5c47;
+  font-size: 12.5px;
+}
+
 /* Toolbar & KPIs */
 .toolbar {
   display: flex;
