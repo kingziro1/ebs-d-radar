@@ -1,0 +1,8 @@
+numpy>=1.26.0
+pandas>=2.2.0
+scipy>=1.12.0
+requests>=2.31.0
+PyYAML>=6.0.1
+fastapi>=0.115.0
+uvicorn>=0.30.0
+pytest>=8.0.0

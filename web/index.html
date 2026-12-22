@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EBS-D Radar — منصة بحث تداول العملات الرقمية والأسهم الأمريكية</title>
+  <meta name="description" content="منصة بحث تداول منهجية قائمة على الاختبارات التاريخية خارج العينة للعملات الرقمية Spot والأسهم الأمريكية." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23183a54'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'%3EED%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">ED</div>
+        <div>
+          <h1 class="brand-title">EBS-D Radar</h1>
+          <p class="brand-sub">بحث تداول منهجي — كريبتو Spot والأسهم الأمريكية (شراء فقط دون رافعة)</p>
+        </div>
+      </div>
+
+      <div class="meta-actions">
+        <div class="freshness-box">
+          <span class="freshness-label">آخر تحديث للبيانات</span>
+          <span id="dataUpdatedAt" class="mono freshness-val">—</span>
+        </div>
+        <button id="btnRefreshRadar" class="btn btn-secondary" type="button">تحديث الرادار</button>
+        <button id="btnRefreshData" class="btn btn-primary" type="button">جلب أحدث الشموع</button>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="الأقسام الرئيسية">
+      <button class="nav-tab active" data-tab="radar" type="button">الرادار</button>
+      <button class="nav-tab" data-tab="backtests" type="button">تقرير الاختبارات</button>
+      <button class="nav-tab" data-tab="paper" type="button">المتابعة التجريبية</button>
+      <button class="nav-tab" data-tab="audit" type="button">البيانات والقيود</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Conditional Warning Banner: Rendered ONLY when stale data, material event, or high correlation exists -->
+    <section id="globalWarnings" class="warning-strip hidden" role="alert" aria-live="polite"></section>
+
+    <!-- ===================== TAB 1: RADAR ===================== -->
+    <section id="tab-radar" class="tab-panel active">
+      <div class="toolbar">
+        <div class="kpi-strip" id="radarKpis">
+          <div class="kpi-item">
+            <span class="kpi-label">تحقق الشرط</span>
+            <strong id="kpiTriggered" class="kpi-val tone-green mono">0</strong>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-label">اقترب من التفعيل</span>
+            <strong id="kpiNear" class="kpi-val tone-amber mono">0</strong>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-label">مراقبة</span>
+            <strong id="kpiWatch" class="kpi-val tone-blue mono">0</strong>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-label">أُبطلت الفكرة</span>
+            <strong id="kpiInvalidated" class="kpi-val tone-muted mono">0</strong>
+          </div>
+        </div>
+
+        <div class="filters">
+          <select id="filterMarket" class="select-input" aria-label="تصفية السوق">
+            <option value="all">جميع الأسواق</option>
+            <option value="crypto_spot">كريبتو Spot</option>
+            <option value="us_equities">أسهم أمريكية</option>
+          </select>
+          <select id="filterTimeframe" class="select-input" aria-label="تصفية الفريم الزمني">
+            <option value="all">جميع الفريمات (1D / 4H / 1H / 15m)</option>
+            <option value="1d">يومي (1D)</option>
+            <option value="4h">4 ساعات (4H)</option>
+            <option value="1h">ساعة (1H)</option>
+            <option value="15m">ربع ساعة (15m)</option>
+          </select>
+          <select id="filterStatus" class="select-input" aria-label="تصفية الحالة">
+            <option value="active_focus">الفرص النشطة (تحقق / اقترب / مراقبة)</option>
+            <option value="all">جميع الحالات</option>
+            <option value="تحقق الشرط">تحقق الشرط فقط</option>
+            <option value="اقترب من التفعيل">اقترب من التفعيل</option>
+            <option value="مراقبة">مراقبة</option>
+            <option value="أُبطلت الفكرة">أُبطلت الفكرة</option>
+          </select>
+          <input id="filterSearch" class="text-input" type="search" placeholder="بحث برمز الأصل..." aria-label="بحث برمز الأصل" />
+        </div>
+      </div>
+
+      <div id="timeframeStatusBar" class="meta-pill-group" style="margin-bottom:10px;"></div>
+      <p id="rankingNote" class="method-note"></p>
+
+      <div class="table-card">
+        <div class="table-wrap">
+          <table class="data-table radar-table" id="radarTable">
+            <thead>
+              <tr>
+                <th>الأصل</th>
+                <th>السوق / الفريم</th>
+                <th>الاستراتيجية</th>
+                <th>الحالة</th>
+                <th>منطقة التفعيل البحثية</th>
+                <th>إبطال الفكرة</th>
+                <th>الهدف / العائد للمخاطرة</th>
+                <th>سبب مختصر</th>
+              </tr>
+            </thead>
+            <tbody id="radarBody">
+              <tr><td colspan="8" class="empty-cell">جاري تحميل بيانات الرادار...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="footnote">
+        الإشارات مبنية حصريًا على <strong>آخر شمعة مغلقة</strong>. انقر على أي صف لعرض التفاصيل، السعر اللحظي (إن توفر)، والنتائج التاريخية خارج العينة.
+      </p>
+    </section>
+
+    <!-- ===================== TAB 2: BACKTESTS ===================== -->
+    <section id="tab-backtests" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>النتائج التاريخية القابلة للتحقق (التطوير مقابل خارج العينة)</h2>
+          <p id="btSplitsSummary" class="section-sub"></p>
+        </div>
+        <div id="btMultipleTesting" class="meta-pill-group"></div>
+      </div>
+
+      <div class="table-card">
+        <div class="card-head">
+          <h3>مقارنة الاستراتيجيات خارج العينة (Walk-Forward + Final Holdout) بعد التكاليف</h3>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="btStrategyTable">
+            <thead>
+              <tr>
+                <th>الاستراتيجية</th>
+                <th>السوق / الفريم</th>
+                <th>التصنيف</th>
+                <th>صفقات OOS (Holdout)</th>
+                <th>نسبة النجاح</th>
+                <th>ربح / خسارة</th>
+                <th>التوقع (R)</th>
+                <th>Profit Factor</th>
+                <th>أقصى انخفاض</th>
+                <th>العائد OOS</th>
+                <th>التعرض</th>
+                <th>معدل الفرص/شهر</th>
+                <th>حساسية 1.5x</th>
+                <th>DSR / BH-q</th>
+              </tr>
+            </thead>
+            <tbody id="btStrategyBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="table-card">
+          <div class="card-head">
+            <h3>المقارنة مع خطوط الأساس (Baselines)</h3>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>السوق</th>
+                  <th>المرجع</th>
+                  <th>عائد WF (23–24)</th>
+                  <th>انخفاض WF</th>
+                  <th>عائد Holdout (25–26)</th>
+                  <th>انخفاض Holdout</th>
+                </tr>
+              </thead>
+              <tbody id="btBaselinesBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="card-head">
+            <h3>اختبار المحفظة المجمعة (قيود رأس المال + الارتباط)</h3>
+            <span id="portSelectionNote" class="card-sub"></span>
+          </div>
+          <div id="portfolioSummary" class="portfolio-box"></div>
+          <div id="portfolioChartWrap" class="chart-wrap"></div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="card-head">
+          <h3>تفصيل التطوير (IS) مقابل Walk-Forward مقابل الاختبار النهائي المستقل (Holdout)</h3>
+        </div>
+        <div id="btPeriodBreakdowns" class="breakdown-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 3: PAPER TRADING ===================== -->
+    <section id="tab-paper" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>المتابعة التجريبية (Paper Trading) ومراقبة التدهور التلقائية</h2>
+          <p class="section-sub">سجل إشارات غير قابل للتعديل بأثر رجعي مع إيقاف تلقائي للاستراتيجية عند تدهور الأداء عن الحدود المحددة مسبقًا.</p>
+        </div>
+        <button id="btnSyncPaper" class="btn btn-secondary" type="button">مزامنة الصفقات التجريبية</button>
+      </div>
+
+      <div class="table-card">
+        <div class="card-head">
+          <h3>صحة الاستراتيجيات ومفتاح الإيقاف التلقائي (Paper مقابل التاريخي OOS)</h3>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>الاستراتيجية</th>
+                <th>الحالة التشغيلية</th>
+                <th>صفقات تجريبية مغلقة</th>
+                <th>التوقع التجريبي (R)</th>
+                <th>التوقع التاريخي OOS (R)</th>
+                <th>أقصى انخفاض تجريبي</th>
+                <th>سقف الإيقاف</th>
+                <th>سبب الإيقاف / الملاحظة</th>
+              </tr>
+            </thead>
+            <tbody id="paperHealthBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="table-card">
+          <div class="card-head">
+            <h3>الصفقات التجريبية (Paper Trades)</h3>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>الأصل</th>
+                  <th>الاستراتيجية</th>
+                  <th>الحالة</th>
+                  <th>الدخول</th>
+                  <th>الإبطال</th>
+                  <th>التقييم / النتيجة (R)</th>
+                </tr>
+              </thead>
+              <tbody id="paperTradesBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="card-head">
+            <h3>سجل الإشارات الثابت (Append-Only Signal Log)</h3>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>التوقيت (UTC)</th>
+                  <th>الأصل</th>
+                  <th>الاستراتيجية</th>
+                  <th>إغلاق الشمعة</th>
+                  <th>الإبطال</th>
+                </tr>
+              </thead>
+              <tbody id="paperSignalsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 4: DATA AUDIT & LIMITATIONS ===================== -->
+    <section id="tab-audit" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>جودة البيانات، التغطية، والافتراضات والقيود المنهجية</h2>
+          <p class="section-sub">فحص الفجوات والتكرار والسيولة واتساق الأسعار مع توثيق الافتراضات المؤقتة وتحيز البقاء.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="table-card">
+          <div class="card-head">
+            <h3>ملخص جودة وتغطية المصادر</h3>
+          </div>
+          <div id="auditSummaryBox" class="audit-summary"></div>
+        </div>
+
+        <div class="table-card">
+          <div class="card-head">
+            <h3>الافتراضات المؤقتة للبحث (ليست موافقة مخاطرة مالية)</h3>
+          </div>
+          <div id="assumptionsBox" class="assumptions-box"></div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="card-head">
+          <h3>سجل فحص السلاسل السعرية</h3>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>الأصل</th>
+                <th>السوق / الفريم</th>
+                <th>الحالة</th>
+                <th>عدد الشموع</th>
+                <th>التغطية</th>
+                <th>الفجوات / التكرار</th>
+                <th>أخطاء OHLC</th>
+                <th>توزيعات / تجزئات</th>
+                <th>وسيط السيولة 20 يوم</th>
+              </tr>
+            </thead>
+            <tbody id="auditSeriesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-over Detail Drawer for Radar Row Inspection -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="detailDrawer" class="drawer hidden" aria-label="تفاصيل الإشارة البحثية">
+    <div class="drawer-header">
+      <div>
+        <h2 id="drawerTitle" class="drawer-title">—</h2>
+        <p id="drawerSub" class="drawer-sub">—</p>
+      </div>
+      <button id="btnCloseDrawer" class="icon-btn" type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <div id="drawerContent" class="drawer-body"></div>
+  </aside>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

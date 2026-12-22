@@ -1,0 +1,266 @@
+# EBS-D Radar — Configuration (Temporary Research Defaults; NOT Financial Risk Approval)
+project:
+  name: "EBS-D Radar"
+  version: "1.1.0"
+  mode: "research_and_paper_only"
+  short_selling: false
+  leverage: 1.0
+
+# Temporary default research portfolio assumptions (configurable by user)
+portfolio:
+  initial_capital_usd: 100000.0
+  risk_per_trade_pct: 0.0075        # 0.75% of equity per trade (1R)
+  max_position_pct: 0.15            # Max 15% of equity in any single asset
+  max_open_positions: 6             # Max 6 simultaneous open positions across portfolio
+  max_portfolio_heat_pct: 0.045     # Max 4.5% total open stop risk (6 x 0.75%)
+  max_market_exposure_pct: 0.65     # Max 65% capital allocated to a single market
+  correlation_window_days: 60
+  correlation_warning_threshold: 0.75
+  max_correlated_positions: 2       # Max positions with rolling corr > 0.75
+
+# Execution cost assumptions (per side, in basis points) — differentiated by timeframe liquidity tier
+costs:
+  crypto_spot:
+    fee_bps: 10.0         # Standard Binance spot taker fee (0.10%)
+    half_spread_bps: 5.0  # Conservative half-spread (1D/4H broad universe)
+    slippage_bps: 10.0    # Conservative slippage -> 25 bps/side (50 bps RT)
+    intraday_fee_bps: 10.0
+    intraday_half_spread_bps: 3.0   # Top liquid majors (BTC, ETH, SOL, BNB, XRP, DOGE)
+    intraday_slippage_bps: 7.0      # -> 20 bps/side (40 bps RT)
+  us_equities:
+    fee_bps: 1.0          # Regulatory/exchange fees
+    half_spread_bps: 3.0  # Liquid US large-cap / ETF half-spread
+    slippage_bps: 7.0     # -> 11 bps/side (22 bps RT)
+    intraday_fee_bps: 1.0
+    intraday_half_spread_bps: 2.0   # Top-16 ultra-liquid ETFs & mega-caps
+    intraday_slippage_bps: 4.0      # -> 7 bps/side (14 bps RT)
+
+# Chronological validation splits per timeframe (Holdout always strictly untouched during tuning)
+splits:
+  history_start: "2019-01-01"
+  dev_start: "2019-06-01"
+  dev_end: "2022-12-31"
+  wf_start: "2023-01-01"
+  wf_end: "2024-12-31"
+  wf_folds: 4
+  embargo_bars_1d: 20
+  embargo_bars_4h: 60
+  holdout_start: "2025-01-01"
+
+  # Intraday timeframe-specific split definitions (reflecting real API coverage windows)
+  by_market_timeframe:
+    crypto_spot:1d:
+      fetch_start: "2019-01-01"
+      dev_start: "2019-06-01"
+      dev_end: "2022-12-31"
+      wf_start: "2023-01-01"
+      wf_end: "2024-12-31"
+      holdout_start: "2025-01-01"
+      embargo_days: 20
+      wf_folds: 4
+    crypto_spot:4h:
+      fetch_start: "2019-01-01"
+      dev_start: "2019-06-01"
+      dev_end: "2022-12-31"
+      wf_start: "2023-01-01"
+      wf_end: "2024-12-31"
+      holdout_start: "2025-01-01"
+      embargo_days: 10
+      wf_folds: 4
+    crypto_spot:1h:
+      fetch_start: "2022-01-01"
+      dev_start: "2022-02-01"
+      dev_end: "2023-12-31"
+      wf_start: "2024-01-01"
+      wf_end: "2025-06-30"
+      holdout_start: "2025-07-01"
+      embargo_days: 4
+      wf_folds: 4
+    crypto_spot:15m:
+      fetch_start: "2024-01-01"
+      dev_start: "2024-01-15"
+      dev_end: "2024-12-31"
+      wf_start: "2025-01-01"
+      wf_end: "2025-12-31"
+      holdout_start: "2026-01-01"
+      embargo_days: 2
+      wf_folds: 4
+    us_equities:1d:
+      fetch_start: "2019-01-01"
+      dev_start: "2019-06-01"
+      dev_end: "2022-12-31"
+      wf_start: "2023-01-01"
+      wf_end: "2024-12-31"
+      holdout_start: "2025-01-01"
+      embargo_days: 20
+      wf_folds: 4
+    us_equities:4h:
+      fetch_start: "2024-01-25"
+      dev_start: "2024-03-15"
+      dev_end: "2025-03-31"
+      wf_start: "2025-04-01"
+      wf_end: "2026-03-31"
+      holdout_start: "2026-04-01"
+      embargo_days: 10
+      wf_folds: 4
+    us_equities:1h:
+      fetch_start: "2024-01-25"
+      dev_start: "2024-03-01"
+      dev_end: "2025-03-31"
+      wf_start: "2025-04-01"
+      wf_end: "2026-03-31"
+      holdout_start: "2026-04-01"
+      embargo_days: 5
+      wf_folds: 4
+    us_equities:15m:
+      # Yahoo Finance free API retains max 60 trading days (~3 calendar months) for 15m bars!
+      # Explicitly gated by min_oos_calendar_days (180d) so it cannot be falsely approved on 60 days.
+      fetch_start: "2026-09-25"
+      dev_start: "2026-10-05"
+      dev_end: "2026-10-31"
+      wf_start: "2026-11-01"
+      wf_end: "2026-11-30"
+      holdout_start: "2026-12-01"
+      embargo_days: 1
+      wf_folds: 2
+
+# Pre-registered acceptance thresholds (evaluated on OOS after realistic costs)
+acceptance:
+  min_total_oos_trades: 30
+  min_holdout_trades: 10
+  min_oos_calendar_days: 180        # Prevents approving strategies on short single-regime windows (e.g. 60d Yahoo 15m)
+  min_wf_expectancy_r: 0.05
+  min_holdout_expectancy_r: 0.00
+  min_oos_profit_factor: 1.15
+  max_oos_drawdown_crypto: 0.25
+  max_oos_drawdown_equities: 0.18
+  cost_stress_multiplier: 1.5
+  min_neighbor_positive_ratio: 0.50
+
+# Automatic Paper Trading degradation kill-switch thresholds
+kill_switch:
+  min_closed_paper_trades: 12
+  rolling_window_trades: 15
+  min_rolling_expectancy_r: -0.15
+  max_consecutive_losses: 6
+  max_paper_dd_multiple_of_oos: 1.50
+  max_paper_dd_hard_cap: 0.15
+
+# Stale data warning thresholds (hours)
+freshness:
+  crypto_stale_hours: 30
+  crypto_intraday_stale_hours: 6
+  equities_stale_hours: 96   # Accounts for weekends + US market holidays
+
+# Documented asset universes
+universe:
+  crypto_spot:
+    benchmark: "BTCUSDT"
+    min_history_bars_1d: 180
+    min_median_dollar_vol_20d: 10000000.0
+    symbols_1d:
+      - BTCUSDT
+      - ETHUSDT
+      - BNBUSDT
+      - SOLUSDT
+      - XRPUSDT
+      - ADAUSDT
+      - AVAXUSDT
+      - DOTUSDT
+      - LINKUSDT
+      - LTCUSDT
+      - BCHUSDT
+      - ATOMUSDT
+      - UNIUSDT
+      - DOGEUSDT
+      - TRXUSDT
+      - ETCUSDT
+      - ALGOUSDT
+      - FILUSDT
+      - NEARUSDT
+      - AAVEUSDT
+    symbols_4h:
+      - BTCUSDT
+      - ETHUSDT
+      - BNBUSDT
+      - SOLUSDT
+      - XRPUSDT
+      - LINKUSDT
+      - AVAXUSDT
+      - DOGEUSDT
+    symbols_1h:
+      - BTCUSDT
+      - ETHUSDT
+      - BNBUSDT
+      - SOLUSDT
+      - XRPUSDT
+      - LINKUSDT
+      - AVAXUSDT
+      - DOGEUSDT
+    symbols_15m:
+      - BTCUSDT
+      - ETHUSDT
+      - BNBUSDT
+      - SOLUSDT
+      - XRPUSDT
+      - DOGEUSDT
+
+  us_equities:
+    benchmark: "SPY"
+    min_history_bars_1d: 200
+    min_median_dollar_vol_20d: 25000000.0
+    etfs:
+      - SPY
+      - QQQ
+      - IWM
+      - XLK
+      - XLF
+      - XLE
+      - XLV
+      - XLI
+      - XLP
+      - XLU
+      - XLY
+      - GLD
+      - TLT
+      - SMH
+    stocks:
+      - AAPL
+      - MSFT
+      - AMZN
+      - GOOGL
+      - META
+      - NVDA
+      - JPM
+      - BAC
+      - XOM
+      - CVX
+      - JNJ
+      - UNH
+      - PG
+      - KO
+      - WMT
+      - HD
+      - CAT
+      - BA
+      - INTC
+      - DIS
+      - PFE
+      - NKE
+    intraday_symbols:
+      - SPY
+      - QQQ
+      - IWM
+      - SMH
+      - XLK
+      - XLF
+      - XLE
+      - GLD
+      - AAPL
+      - MSFT
+      - NVDA
+      - AMZN
+      - META
+      - GOOGL
+      - JPM
+      - WMT

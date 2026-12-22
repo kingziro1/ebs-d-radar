@@ -1,0 +1,66 @@
+name: EBS-D Radar Daily Free Update & Publish
+
+on:
+  schedule:
+    # 21:25 UTC Mon-Fri (11:25 PM Cairo winter) — after US equity market close
+    - cron: "25 21 * * 1-5"
+    # 00:10 UTC daily (2:10 AM Cairo winter) — after Crypto Spot 1D candle close
+    - cron: "10 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  update-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch latest closed candles & audit data (fast 1D daily refresh)
+        run: PYTHONPATH=src python3 -m ebs_radar.cli fetch --daily-only
+
+      - name: Run backtest if report missing
+        run: |
+          if [ ! -f reports/backtest_report.json ]; then
+            PYTHONPATH=src python3 -m ebs_radar.cli backtest
+          fi
+
+      - name: Export updated Radar, Paper Trading & Arabic UI bundle
+        run: PYTHONPATH=src python3 -m ebs_radar.cli export-static --out public_site
+
+      - name: Persist immutable Paper Trading SQLite & reports to repo
+        run: |
+          git config user.name "EBS-D Radar Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f data_cache/paper_trading.sqlite3 reports/backtest_report.md reports/data_audit.json || true
+          git diff --cached --quiet || git commit -m "chore: daily closed-candle radar & paper ledger update"
+          git push || true
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public_site
+
+      - name: Deploy to GitHub Pages (100% Free)
+        id: deployment
+        uses: actions/deploy-pages@v4

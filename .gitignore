@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.pytest_cache/
+data_cache/*
+!data_cache/paper_trading.sqlite3
+public_site/
+.firebaserc
+.DS_Store
