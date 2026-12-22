@@ -169,7 +169,9 @@ def refresh_all_data(
                 if not df_4h.empty:
                     fetched_dfs[k4] = df_4h
 
-    spy_df = fetched_dfs.get("us_equities:1d:SPY") or load_series("us_equities", "1d", "SPY")
+    spy_df = fetched_dfs.get("us_equities:1d:SPY")
+    if spy_df is None:
+        spy_df = load_series("us_equities", "1d", "SPY")
     spy_idx = spy_df.index if spy_df is not None else None
 
     for key, raw_df in fetched_dfs.items():
