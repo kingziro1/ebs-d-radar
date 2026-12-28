@@ -1,8 +1,10 @@
-"""Multi-timeframe Walk-Forward validation with embargo, untouched Final Holdout, sensitivity, and objective classification."""
+"""Multi-timeframe Walk-Forward validation with embargo, untouched Final Holdout, cumulative trial ledger, DSR Luck Bar, and two-tier certainty classification."""
 
 from __future__ import annotations
 
+import datetime as dt
 import json
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -15,7 +17,7 @@ from ebs_radar.backtest.metrics import (
     compute_buy_and_hold_baseline,
     compute_simple_ma_baseline,
     compute_strategy_metrics,
-    deflated_sharpe_ratio,
+    deflated_sharpe_diagnostics,
 )
 from ebs_radar.config import REPORTS_DIR, ensure_dirs, get_side_cost_bps, get_split_spec
 from ebs_radar.strategies.base import BaseStrategy
@@ -24,6 +26,52 @@ from ebs_radar.strategies.hypotheses import ALL_STRATEGIES
 CLASS_ACCEPTED = "مقبولة للمتابعة التجريبية"
 CLASS_NEEDS_DATA = "تحتاج بيانات إضافية"
 CLASS_REJECTED = "مرفوضة"
+
+TIER_STAT_CERTIFIED = "معتمدة إحصائيًا (DSR ≥ 0.95)"
+TIER_PAPER_ONLY = "متابعة تجريبية فقط (Paper Only — DSR < 0.95)"
+
+CUMULATIVE_TRIALS_PATH = REPORTS_DIR / "cumulative_trials.jsonl"
+
+
+def _load_cumulative_trials(path: Path = CUMULATIVE_TRIALS_PATH) -> dict[str, dict[str, Any]]:
+    """Load append-only historical registry of every unique trial ever tested."""
+    seen: dict[str, dict[str, Any]] = {}
+    if not path.exists():
+        return seen
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rec = json.loads(line)
+            sig = rec.get("trial_signature")
+            if sig:
+                seen[sig] = rec
+        except Exception:
+            continue
+    return seen
+
+
+def _append_cumulative_trials(
+    new_records: list[dict[str, Any]], path: Path = CUMULATIVE_TRIALS_PATH
+) -> dict[str, dict[str, Any]]:
+    """Append newly observed trials without ever deleting prior historical tries."""
+    ensure_dirs()
+    existing = _load_cumulative_trials(path)
+    now_iso = dt.datetime.now(dt.timezone.utc).isoformat()
+    to_write = []
+    for rec in new_records:
+        sig = rec["trial_signature"]
+        if sig not in existing:
+            entry = dict(rec)
+            entry["first_logged_utc"] = now_iso
+            existing[sig] = entry
+            to_write.append(entry)
+    if to_write:
+        with path.open("a", encoding="utf-8") as f:
+            for item in to_write:
+                f.write(json.dumps(item, ensure_ascii=False) + "\n")
+    return existing
 
 
 def _build_wf_folds(
@@ -87,9 +135,8 @@ def _run_universe(
         )
         all_trades.extend(trades)
         sub_active = active_mask[(active_mask.index >= start_ts) & (active_mask.index <= end_ts)]
-        if len(sub_active):
-            for ts in sub_active[sub_active].index:
-                any_active_dates.add(ts.normalize())
+        if len(sub_active) and sub_active.any():
+            any_active_dates.update(sub_active.index[sub_active.to_numpy()].normalize().unique())
 
     total_days = max((end_ts - start_ts).days, 1)
     exposure_pct = min(100.0, (len(any_active_dates) / total_days) * 100.0)
@@ -104,6 +151,14 @@ def _score_is_metrics(m: dict[str, Any]) -> float:
     pf_bonus = min(max(m["profit_factor"] - 1.0, -0.5), 1.5) * 0.08
     dd_pen = (m["max_drawdown"] / 100.0) * 0.5
     return exp_r + pf_bonus - dd_pen
+
+
+def _per_trade_sr(trades: list[Trade]) -> float:
+    if len(trades) < 5:
+        return 0.0
+    arr = np.array([t.r_multiple for t in trades], dtype=float)
+    sd = float(arr.std(ddof=1))
+    return float(arr.mean() / sd) if sd > 1e-12 else 0.0
 
 
 def evaluate_all_strategies(
@@ -121,47 +176,51 @@ def evaluate_all_strategies(
     risk_usd = init_cap * risk_pct
     max_notional = init_cap * float(p_cfg["max_position_pct"])
     min_oos_days = int(acc_cfg.get("min_oos_calendar_days", 180))
-
-    # Baselines on primary daily splits
-    dev_start_1d = pd.Timestamp(splits["dev_start"], tz="UTC")
-    dev_end_1d = pd.Timestamp(splits["dev_end"], tz="UTC")
-    wf_start_1d = pd.Timestamp(splits["wf_start"], tz="UTC")
-    wf_end_1d = pd.Timestamp(splits["wf_end"], tz="UTC")
-    holdout_start_1d = pd.Timestamp(splits["holdout_start"], tz="UTC")
+    dsr_cert_bar = float(acc_cfg.get("dsr_certified_threshold", 0.95))
+    bh_cert_bar = float(acc_cfg.get("bh_fdr_certified_threshold", 0.05))
 
     latest_end_by_mt: dict[tuple[str, str], pd.Timestamp] = {}
     for (mkt, tf), dmap in data_by_market_tf.items():
         if dmap:
             latest_end_by_mt[(mkt, tf)] = max(df.index[-1] for df in dmap.values())
 
+    # Baselines aligned to each market's 1D split window
     baselines: dict[str, Any] = {}
     for mkt in ("crypto_spot", "us_equities"):
+        sp1 = get_split_spec(config, mkt, "1d")
+        d_s = pd.Timestamp(sp1["dev_start"], tz="UTC")
+        d_e = pd.Timestamp(sp1["dev_end"], tz="UTC")
+        w_s = pd.Timestamp(sp1["wf_start"], tz="UTC")
+        w_e = pd.Timestamp(sp1["wf_end"], tz="UTC")
+        h_s = pd.Timestamp(sp1["holdout_start"], tz="UTC")
+        h_e = latest_end_by_mt[(mkt, "1d")]
         bench_sym = config["universe"][mkt]["benchmark"]
         bench_df = data_by_market_tf[(mkt, "1d")][bench_sym]
-        h_end = latest_end_by_mt[(mkt, "1d")]
         cost_bps = get_side_cost_bps(config, mkt, 1.0, timeframe="1d")
         ma_n = 100 if mkt == "crypto_spot" else 200
         baselines[mkt] = {
             "benchmark_symbol": bench_sym,
+            "wf_window": f"{sp1['wf_start']} → {sp1['wf_end']}",
+            "holdout_window": f"{sp1['holdout_start']} → {h_e.strftime('%Y-%m-%d')}",
             "dev": {
-                "buy_and_hold": compute_buy_and_hold_baseline(bench_df, dev_start_1d, dev_end_1d, cost_bps),
-                f"simple_sma{ma_n}": compute_simple_ma_baseline(bench_df, dev_start_1d, dev_end_1d, ma_n, cost_bps),
+                "buy_and_hold": compute_buy_and_hold_baseline(bench_df, d_s, d_e, cost_bps),
+                f"simple_sma{ma_n}": compute_simple_ma_baseline(bench_df, d_s, d_e, ma_n, cost_bps),
             },
             "wf_oos": {
-                "buy_and_hold": compute_buy_and_hold_baseline(bench_df, wf_start_1d, wf_end_1d, cost_bps),
-                f"simple_sma{ma_n}": compute_simple_ma_baseline(bench_df, wf_start_1d, wf_end_1d, ma_n, cost_bps),
+                "buy_and_hold": compute_buy_and_hold_baseline(bench_df, w_s, w_e, cost_bps),
+                f"simple_sma{ma_n}": compute_simple_ma_baseline(bench_df, w_s, w_e, ma_n, cost_bps),
             },
             "holdout_oos": {
-                "buy_and_hold": compute_buy_and_hold_baseline(bench_df, holdout_start_1d, h_end, cost_bps),
-                f"simple_sma{ma_n}": compute_simple_ma_baseline(bench_df, holdout_start_1d, h_end, ma_n, cost_bps),
+                "buy_and_hold": compute_buy_and_hold_baseline(bench_df, h_s, h_e, cost_bps),
+                f"simple_sma{ma_n}": compute_simple_ma_baseline(bench_df, h_s, h_e, ma_n, cost_bps),
             },
         }
 
     experiment_log: list[dict[str, Any]] = []
+    cumulative_new_entries: list[dict[str, Any]] = []
     strategy_results: dict[str, Any] = {}
     strategy_oos_trades_for_portfolio: dict[str, list[Trade]] = {}
-
-    total_trials = sum(len(s.meta.iter_param_combos()) for s in ALL_STRATEGIES)
+    strategy_oos_meta_for_dsr: dict[str, dict[str, Any]] = {}
 
     for strat in ALL_STRATEGIES:
         mkt = strat.meta.market
@@ -204,17 +263,34 @@ def evaluate_all_strategies(
                 dev_start, dev_end, risk_usd, max_notional, regime_series, sig_cache
             )
             m_dev = compute_strategy_metrics(tr_dev, dev_start, dev_end, init_cap, risk_pct, exp_dev)
+            sr_pt = _per_trade_sr(tr_dev)
+            sig_str = f"{strat.meta.strategy_id}|{json.dumps(params, sort_keys=True)}|{sp['dev_start']}_{sp['dev_end']}"
             rec = {
                 "trial_id": f"{strat.meta.strategy_id}_T{idx_c+1}",
+                "trial_signature": sig_str,
                 "strategy_id": strat.meta.strategy_id,
                 "market": mkt,
                 "timeframe": tf,
                 "params": params,
+                "dev_sr_per_trade": round(sr_pt, 4),
                 "dev_metrics": m_dev,
                 "dev_score": round(_score_is_metrics(m_dev), 4),
             }
             dev_grid_records.append(rec)
             experiment_log.append(rec)
+            cumulative_new_entries.append(
+                {
+                    "trial_signature": sig_str,
+                    "strategy_id": strat.meta.strategy_id,
+                    "market": mkt,
+                    "timeframe": tf,
+                    "params": params,
+                    "dev_window": f"{sp['dev_start']}..{sp['dev_end']}",
+                    "dev_sr_per_trade": round(sr_pt, 4),
+                    "dev_trades": m_dev["trades_count"],
+                    "dev_expectancy_r": m_dev["expectancy_r"],
+                }
+            )
 
         neighbor_positive_ratio = (
             sum(1 for r in dev_grid_records if r["dev_metrics"]["expectancy_r"] > 0) / max(len(dev_grid_records), 1)
@@ -285,6 +361,7 @@ def evaluate_all_strategies(
         combined_oos_trades = wf_trades_all + holdout_trades
         combined_oos_metrics = compute_strategy_metrics(combined_oos_trades, wf_start, h_end, init_cap, risk_pct)
         oos_calendar_days = max((h_end - wf_start).days, 1)
+        oos_years = max(oos_calendar_days / 365.25, 0.1)
 
         # 4. Cost Sensitivity Stress Test on Combined OOS (1.0x, 1.5x, 2.0x)
         cost_stress = {}
@@ -316,11 +393,7 @@ def evaluate_all_strategies(
             etf_trades = [t for t in combined_oos_trades if t.symbol in etf_set]
             etf_subset_oos = compute_strategy_metrics(etf_trades, wf_start, h_end, init_cap, risk_pct)
 
-        # 6. Deflated Sharpe Ratio on Combined OOS trade returns across total_trials
-        oos_r_arr = np.array([t.r_multiple * risk_pct for t in combined_oos_trades], dtype=float)
-        dsr = deflated_sharpe_ratio(oos_r_arr, n_trials=total_trials)
-
-        # 7. Pre-Registered Objective Classification (with OOS calendar-day coverage guard)
+        # 6. Pre-Registered Operational Classification (before DSR tier split)
         max_dd_limit = (
             float(acc_cfg["max_oos_drawdown_crypto"]) * 100.0
             if mkt == "crypto_spot"
@@ -401,18 +474,53 @@ def evaluate_all_strategies(
             "combined_oos_metrics": combined_oos_metrics,
             "cost_stress": cost_stress,
             "etf_subset_oos": etf_subset_oos,
-            "deflated_sharpe_prob": dsr,
             "classification": classification,
             "classification_reasons": reasons_ar,
         }
         strategy_oos_trades_for_portfolio[strat.meta.strategy_id] = combined_oos_trades
+        strategy_oos_meta_for_dsr[strat.meta.strategy_id] = {
+            "trades": combined_oos_trades,
+            "trades_per_year": len(combined_oos_trades) / oos_years,
+        }
 
-    # Benjamini-Hochberg across all strategies' Combined OOS p-values
+    # Persist append-only cumulative trial ledger & compute empirical cross-trial SR std
+    all_cum_trials = _append_cumulative_trials(cumulative_new_entries)
+    n_cumulative_trials = max(len(all_cum_trials), len(experiment_log), 1)
+    cum_srs = [float(v["dev_sr_per_trade"]) for v in all_cum_trials.values() if v.get("dev_trades", 0) >= 10]
+    empirical_trial_sr_std = float(np.std(cum_srs, ddof=1)) if len(cum_srs) >= 5 else 0.08
+    bonferroni_alpha = round(0.05 / n_cumulative_trials, 6)
+
+    # Multiple testing Benjamini-Hochberg across all strategies' Combined OOS p-values
     s_ids = list(strategy_results.keys())
     raw_p = [strategy_results[sid]["combined_oos_metrics"]["p_value_r"] for sid in s_ids]
     bh_q = benjamini_hochberg(raw_p)
+
     for sid, qv in zip(s_ids, bh_q):
-        strategy_results[sid]["bh_fdr_q_value"] = qv
+        sres = strategy_results[sid]
+        meta_dsr = strategy_oos_meta_for_dsr[sid]
+        oos_r_arr = np.array([t.r_multiple * risk_pct for t in meta_dsr["trades"]], dtype=float)
+        dsr_diag = deflated_sharpe_diagnostics(
+            oos_r_arr,
+            n_trials=n_cumulative_trials,
+            trial_sr_std=empirical_trial_sr_std,
+            trades_per_year=meta_dsr["trades_per_year"],
+        )
+        p_raw = float(sres["combined_oos_metrics"]["p_value_r"])
+        passes_bonf = bool(p_raw < bonferroni_alpha)
+        sres["bh_fdr_q_value"] = qv
+        sres["bonferroni_alpha"] = bonferroni_alpha
+        sres["passes_bonferroni"] = passes_bonf
+        sres["deflated_sharpe_prob"] = dsr_diag["dsr_prob"]
+        sres["dsr_diagnostics"] = dsr_diag
+
+        # Two-tier statistical certainty badge (strictly separates DSR >= 0.95 & BH-q < 0.05 from Paper-Only)
+        if sres["classification"] == CLASS_ACCEPTED:
+            if dsr_diag["dsr_prob"] >= dsr_cert_bar and qv < bh_cert_bar:
+                sres["statistical_tier"] = TIER_STAT_CERTIFIED
+            else:
+                sres["statistical_tier"] = TIER_PAPER_ONLY
+        else:
+            sres["statistical_tier"] = sres["classification"]
 
     # BH q-values across ALL logged experiments on Dev
     all_dev_p = [e["dev_metrics"]["p_value_r"] for e in experiment_log]
@@ -423,7 +531,10 @@ def evaluate_all_strategies(
     (REPORTS_DIR / "experiment_log.json").write_text(
         json.dumps(
             {
-                "total_trials": len(experiment_log),
+                "current_run_trials": len(experiment_log),
+                "cumulative_trials_all_time": n_cumulative_trials,
+                "empirical_trial_sr_std": round(empirical_trial_sr_std, 4),
+                "bonferroni_alpha_005": bonferroni_alpha,
                 "significant_raw_p_005": sum(1 for e in experiment_log if e["dev_metrics"]["p_value_r"] < 0.05),
                 "significant_bh_fdr_005": sum(1 for e in experiment_log if e["dev_bh_fdr_q"] < 0.05),
                 "experiments": experiment_log,
@@ -434,16 +545,22 @@ def evaluate_all_strategies(
         encoding="utf-8",
     )
 
+    eq_sp = get_split_spec(config, "us_equities", "1d")
+    cr_sp = get_split_spec(config, "crypto_spot", "1d")
     return {
         "splits": {
-            "dev": f"{splits['dev_start']} → {splits['dev_end']}",
-            "wf_oos": f"{splits['wf_start']} → {splits['wf_end']} ({splits['wf_folds']} folds, embargo {splits['embargo_bars_1d']}d)",
+            "dev": f"أسهم {eq_sp['dev_start']}→{eq_sp['dev_end']} | كريبتو {cr_sp['dev_start']}→{cr_sp['dev_end']}",
+            "wf_oos": f"أسهم {eq_sp['wf_start']}→{eq_sp['wf_end']} ({eq_sp['wf_folds']} folds) | كريبتو {cr_sp['wf_start']}→{cr_sp['wf_end']} ({cr_sp['wf_folds']} folds)",
             "holdout_oos": f"{splits['holdout_start']} → {latest_end_by_mt[('crypto_spot', '1d')].strftime('%Y-%m-%d')}",
-            "note_intraday": "الأطر اللحظية (4H/1H/15m) تستخدم تقسيمًا زمنيًا متسقًا مع تغطية كل مصدر وتخضع لبوابة تغطية OOS ≥ 180 يومًا.",
+            "note_intraday": "توسيع سجل الأسهم إلى 2010–2026 (8 سنوات OOS) وسجل الكريبتو إلى 2018–2026؛ والأطر اللحظية تخضع لبوابة تغطية OOS ≥ 180 يومًا.",
         },
         "total_trials_tested": len(experiment_log),
         "multiple_testing_summary": {
             "total_parameter_trials": len(experiment_log),
+            "cumulative_trials_all_time": n_cumulative_trials,
+            "empirical_trial_sr_std": round(empirical_trial_sr_std, 4),
+            "bonferroni_alpha": bonferroni_alpha,
+            "dsr_certified_threshold": dsr_cert_bar,
             "dev_raw_p_lt_005": sum(1 for e in experiment_log if e["dev_metrics"]["p_value_r"] < 0.05),
             "dev_bh_fdr_lt_005": sum(1 for e in experiment_log if e["dev_bh_fdr_q"] < 0.05),
         },

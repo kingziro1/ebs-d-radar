@@ -1,33 +1,39 @@
 {
   "splits": {
-    "dev": "2019-06-01 → 2022-12-31",
-    "wf_oos": "2023-01-01 → 2024-12-31 (4 folds, embargo 20d)",
-    "holdout_oos": "2025-01-01 → 2026-12-21",
-    "note_intraday": "الأطر اللحظية (4H/1H/15m) تستخدم تقسيمًا زمنيًا متسقًا مع تغطية كل مصدر وتخضع لبوابة تغطية OOS ≥ 180 يومًا."
+    "dev": "أسهم 2010-11-01→2018-12-31 | كريبتو 2018-08-01→2022-12-31",
+    "wf_oos": "أسهم 2019-01-01→2024-12-31 (6 folds) | كريبتو 2023-01-01→2024-12-31 (4 folds)",
+    "holdout_oos": "2025-01-01 → 2026-12-27",
+    "note_intraday": "توسيع سجل الأسهم إلى 2010–2026 (8 سنوات OOS) وسجل الكريبتو إلى 2018–2026؛ والأطر اللحظية تخضع لبوابة تغطية OOS ≥ 180 يومًا."
   },
   "total_trials_tested": 86,
   "multiple_testing_summary": {
     "total_parameter_trials": 86,
-    "dev_raw_p_lt_005": 36,
-    "dev_bh_fdr_lt_005": 30
+    "cumulative_trials_all_time": 172,
+    "empirical_trial_sr_std": 0.1567,
+    "bonferroni_alpha": 0.000291,
+    "dsr_certified_threshold": 0.95,
+    "dev_raw_p_lt_005": 45,
+    "dev_bh_fdr_lt_005": 44
   },
   "baselines": {
     "crypto_spot": {
       "benchmark_symbol": "BTCUSDT",
+      "wf_window": "2023-01-01 → 2024-12-31",
+      "holdout_window": "2025-01-01 → 2026-12-27",
       "dev": {
         "buy_and_hold": {
-          "total_return": 92.4,
-          "cagr": 20.03,
+          "total_return": 112.78,
+          "cagr": 18.65,
           "max_drawdown": 76.63,
-          "sharpe": 0.628,
+          "sharpe": 0.612,
           "exposure_pct": 100.0
         },
         "simple_sma100": {
-          "total_return": 288.0,
-          "cagr": 45.98,
+          "total_return": 645.64,
+          "cagr": 57.61,
           "max_drawdown": 39.46,
-          "sharpe": 1.004,
-          "exposure_pct": 51.45
+          "sharpe": 1.187,
+          "exposure_pct": 48.64
         }
       },
       "wf_oos": {
@@ -48,10 +54,10 @@
       },
       "holdout_oos": {
         "buy_and_hold": {
-          "total_return": -52.1,
-          "cagr": -31.2,
+          "total_return": -47.6,
+          "cagr": -27.79,
           "max_drawdown": 65.44,
-          "sharpe": -0.598,
+          "sharpe": -0.488,
           "exposure_pct": 100.0
         },
         "simple_sma100": {
@@ -59,58 +65,60 @@
           "cagr": 0.8,
           "max_drawdown": 26.01,
           "sharpe": 0.134,
-          "exposure_pct": 44.44
+          "exposure_pct": 44.08
         }
       }
     },
     "us_equities": {
       "benchmark_symbol": "SPY",
+      "wf_window": "2019-01-01 → 2024-12-31",
+      "holdout_window": "2025-01-01 → 2026-12-24",
       "dev": {
         "buy_and_hold": {
-          "total_return": 46.63,
-          "cagr": 11.3,
-          "max_drawdown": 33.26,
-          "sharpe": 0.588,
+          "total_return": 136.42,
+          "cagr": 11.11,
+          "max_drawdown": 18.34,
+          "sharpe": 0.844,
           "exposure_pct": 100.0
         },
         "simple_sma200": {
-          "total_return": 19.09,
-          "cagr": 5.01,
-          "max_drawdown": 20.85,
-          "sharpe": 0.455,
-          "exposure_pct": 59.07
+          "total_return": 62.1,
+          "cagr": 6.1,
+          "max_drawdown": 16.45,
+          "sharpe": 0.604,
+          "exposure_pct": 86.42
         }
       },
       "wf_oos": {
         "buy_and_hold": {
-          "total_return": 55.7,
-          "cagr": 24.88,
-          "max_drawdown": 9.88,
-          "sharpe": 1.862,
+          "total_return": 152.78,
+          "cagr": 16.73,
+          "max_drawdown": 33.14,
+          "sharpe": 0.89,
           "exposure_pct": 100.0
         },
         "simple_sma200": {
-          "total_return": 35.53,
-          "cagr": 16.48,
-          "max_drawdown": 10.14,
-          "sharpe": 1.324,
-          "exposure_pct": 94.62
+          "total_return": 68.42,
+          "cagr": 9.08,
+          "max_drawdown": 25.04,
+          "sharpe": 0.752,
+          "exposure_pct": 77.95
         }
       },
       "holdout_oos": {
         "buy_and_hold": {
-          "total_return": 26.41,
-          "cagr": 12.66,
+          "total_return": 27.89,
+          "cagr": 13.27,
           "max_drawdown": 18.72,
-          "sharpe": 0.791,
+          "sharpe": 0.821,
           "exposure_pct": 100.0
         },
         "simple_sma200": {
           "total_return": 11.79,
-          "cagr": 5.83,
+          "cagr": 5.81,
           "max_drawdown": 11.08,
-          "sharpe": 0.579,
-          "exposure_pct": 85.02
+          "sharpe": 0.577,
+          "exposure_pct": 84.51
         }
       }
     }
@@ -128,10 +136,10 @@
       "risk_rules_ar": "مخاطرة 0.75% من رأس المال لكل صفقة (1R) عند الإبطال، بحد أقصى 15% للمركز الواحد.",
       "regimes_ar": "مناسبة: الاتجاهات الصاعدة والتوسع السعري. غير مناسبة: التذبذب العرضي الضيق.",
       "split_window": {
-        "dev": "2019-06-01 → 2022-12-31",
+        "dev": "2018-08-01 → 2022-12-31",
         "wf_oos": "2023-01-01 → 2024-12-31 (4 folds, embargo 20d)",
-        "holdout_oos": "2025-01-01 → 2026-12-21",
-        "oos_calendar_days": 1450,
+        "holdout_oos": "2025-01-01 → 2026-12-27",
+        "oos_calendar_days": 1456,
         "side_cost_bps": 25.0
       },
       "locked_params": {
@@ -141,34 +149,34 @@
       "trials_tested": 9,
       "neighbor_positive_ratio": 100.0,
       "dev_metrics": {
-        "trades_count": 192,
-        "win_rate": 46.35,
-        "avg_win_r": 2.275,
-        "avg_loss_r": 0.739,
-        "payoff_ratio": 3.079,
-        "expectancy_r": 0.658,
-        "profit_factor": 2.66,
+        "trades_count": 214,
+        "win_rate": 45.79,
+        "avg_win_r": 2.292,
+        "avg_loss_r": 0.737,
+        "payoff_ratio": 3.109,
+        "expectancy_r": 0.6502,
+        "profit_factor": 2.627,
         "max_drawdown": 17.59,
-        "total_return": 147.96,
-        "cagr": 28.84,
-        "exposure_pct": 41.33,
-        "trades_per_month": 4.46,
-        "sharpe_trade": 1.771,
-        "t_stat_r": 3.353,
-        "p_value_r": 0.00048,
+        "total_return": 171.64,
+        "cagr": 25.39,
+        "exposure_pct": 43.03,
+        "trades_per_month": 4.04,
+        "sharpe_trade": 1.661,
+        "t_stat_r": 3.49,
+        "p_value_r": 0.00029,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 4632.96,
+        "total_costs_usd": 5290.72,
         "total_dividends_usd": 0.0,
         "regimes": {
           "صعود": {
-            "trades": 169,
-            "win_rate": 46.2,
-            "expectancy_r": 0.62
+            "trades": 186,
+            "win_rate": 45.7,
+            "expectancy_r": 0.626
           },
           "تذبذب": {
-            "trades": 23,
-            "win_rate": 47.8,
-            "expectancy_r": 0.94
+            "trades": 28,
+            "win_rate": 46.4,
+            "expectancy_r": 0.813
           },
           "هبوط": {
             "trades": 0,
@@ -414,10 +422,10 @@
         "profit_factor": 1.108,
         "max_drawdown": 11.54,
         "total_return": 3.23,
-        "cagr": 1.63,
-        "exposure_pct": 40.61,
-        "trades_per_month": 4.36,
-        "sharpe_trade": 0.269,
+        "cagr": 1.62,
+        "exposure_pct": 40.28,
+        "trades_per_month": 4.32,
+        "sharpe_trade": 0.268,
         "t_stat_r": 0.378,
         "p_value_r": 0.3531,
         "intrabar_conflicts": 0,
@@ -451,10 +459,10 @@
         "profit_factor": 1.401,
         "max_drawdown": 24.59,
         "total_return": 47.02,
-        "cagr": 10.2,
-        "exposure_pct": 56.0,
-        "trades_per_month": 6.42,
-        "sharpe_trade": 0.747,
+        "cagr": 10.15,
+        "exposure_pct": 55.77,
+        "trades_per_month": 6.4,
+        "sharpe_trade": 0.746,
         "t_stat_r": 1.489,
         "p_value_r": 0.06882,
         "intrabar_conflicts": 0,
@@ -508,12 +516,28 @@
         }
       },
       "etf_subset_oos": null,
-      "deflated_sharpe_prob": 0.6315,
       "classification": "مقبولة للمتابعة التجريبية",
       "classification_reasons": [
         "اجتازت جميع معايير القبول المسبقة خارج العينة وحساسية التكاليف وثبات المعلمات وتغطية البيانات."
       ],
-      "bh_fdr_q_value": 0.27528
+      "bh_fdr_q_value": 0.27528,
+      "bonferroni_alpha": 0.000291,
+      "passes_bonferroni": false,
+      "deflated_sharpe_prob": 0.0496,
+      "dsr_diagnostics": {
+        "sr_per_trade": 0.0851,
+        "sr_annualized": 0.746,
+        "luck_bar_per_trade": 0.1553,
+        "luck_bar_annualized": 1.36,
+        "null_luck_bar_annualized": 1.36,
+        "dsr_prob": 0.0496,
+        "skewness": 6.752,
+        "kurtosis": 71.071,
+        "n_trials_used": 172,
+        "trial_sr_std_used": 0.0572,
+        "passes_dsr_95": false
+      },
+      "statistical_tier": "متابعة تجريبية فقط (Paper Only — DSR < 0.95)"
     },
     "CR_PULLBACK_EMA_1D": {
       "strategy_id": "CR_PULLBACK_EMA_1D",
@@ -527,10 +551,10 @@
       "risk_rules_ar": "وقف أسفل أدنى 5 أيام أو atr_stop*ATR (أيهما أوسع ضمن حد المخاطرة 0.75%).",
       "regimes_ar": "مناسبة: الاتجاهات الصاعدة المتدرجة. غير مناسبة: الانعكاسات الحادة والأسواق الهابطة.",
       "split_window": {
-        "dev": "2019-06-01 → 2022-12-31",
+        "dev": "2018-08-01 → 2022-12-31",
         "wf_oos": "2023-01-01 → 2024-12-31 (4 folds, embargo 20d)",
-        "holdout_oos": "2025-01-01 → 2026-12-21",
-        "oos_calendar_days": 1450,
+        "holdout_oos": "2025-01-01 → 2026-12-27",
+        "oos_calendar_days": 1456,
         "side_cost_bps": 25.0
       },
       "locked_params": {
@@ -541,34 +565,34 @@
       "trials_tested": 8,
       "neighbor_positive_ratio": 100.0,
       "dev_metrics": {
-        "trades_count": 334,
-        "win_rate": 37.43,
-        "avg_win_r": 1.258,
-        "avg_loss_r": 0.448,
-        "payoff_ratio": 2.807,
-        "expectancy_r": 0.1905,
-        "profit_factor": 1.679,
+        "trades_count": 364,
+        "win_rate": 38.74,
+        "avg_win_r": 1.315,
+        "avg_loss_r": 0.463,
+        "payoff_ratio": 2.84,
+        "expectancy_r": 0.2257,
+        "profit_factor": 1.796,
         "max_drawdown": 12.41,
-        "total_return": 59.44,
-        "cagr": 13.9,
-        "exposure_pct": 44.0,
-        "trades_per_month": 7.77,
-        "sharpe_trade": 1.75,
-        "t_stat_r": 3.313,
-        "p_value_r": 0.00051,
+        "total_return": 82.86,
+        "cagr": 14.65,
+        "exposure_pct": 43.15,
+        "trades_per_month": 6.87,
+        "sharpe_trade": 1.881,
+        "t_stat_r": 3.953,
+        "p_value_r": 5e-05,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 6733.64,
+        "total_costs_usd": 7486.69,
         "total_dividends_usd": 0.0,
         "regimes": {
           "صعود": {
-            "trades": 296,
-            "win_rate": 36.8,
-            "expectancy_r": 0.192
+            "trades": 323,
+            "win_rate": 38.1,
+            "expectancy_r": 0.221
           },
           "تذبذب": {
-            "trades": 32,
-            "win_rate": 46.9,
-            "expectancy_r": 0.331
+            "trades": 35,
+            "win_rate": 48.6,
+            "expectancy_r": 0.415
           },
           "هبوط": {
             "trades": 6,
@@ -818,9 +842,9 @@
         "profit_factor": 0.977,
         "max_drawdown": 13.48,
         "total_return": -1.56,
-        "cagr": -0.8,
-        "exposure_pct": 38.94,
-        "trades_per_month": 8.38,
+        "cagr": -0.79,
+        "exposure_pct": 38.62,
+        "trades_per_month": 8.31,
         "sharpe_trade": -0.083,
         "t_stat_r": -0.117,
         "p_value_r": 0.54655,
@@ -856,8 +880,8 @@
         "max_drawdown": 15.68,
         "total_return": -4.68,
         "cagr": -1.2,
-        "exposure_pct": 53.59,
-        "trades_per_month": 11.23,
+        "exposure_pct": 53.37,
+        "trades_per_month": 11.18,
         "sharpe_trade": -0.125,
         "t_stat_r": -0.249,
         "p_value_r": 0.59835,
@@ -912,7 +936,6 @@
         }
       },
       "etf_subset_oos": null,
-      "deflated_sharpe_prob": 0.0705,
       "classification": "مرفوضة",
       "classification_reasons": [
         "توقع Walk-Forward (-0.010R) دون الحد (+0.05R)",
@@ -920,7 +943,24 @@
         "Profit Factor خارج العينة (0.97) دون 1.15",
         "التوقع يصبح غير موجب تحت 1.5x تكاليف (-0.000R)"
       ],
-      "bh_fdr_q_value": 0.97763
+      "bh_fdr_q_value": 0.97763,
+      "bonferroni_alpha": 0.000291,
+      "passes_bonferroni": false,
+      "deflated_sharpe_prob": 0.0017,
+      "dsr_diagnostics": {
+        "sr_per_trade": -0.0108,
+        "sr_annualized": -0.125,
+        "luck_bar_per_trade": 0.1174,
+        "luck_bar_annualized": 1.36,
+        "null_luck_bar_annualized": 1.36,
+        "dsr_prob": 0.0017,
+        "skewness": 1.768,
+        "kurtosis": 5.476,
+        "n_trials_used": 172,
+        "trial_sr_std_used": 0.0432,
+        "passes_dsr_95": false
+      },
+      "statistical_tier": "مرفوضة"
     },
     "CR_VOL_SQUEEZE_4H": {
       "strategy_id": "CR_VOL_SQUEEZE_4H",
@@ -1314,7 +1354,6 @@
         }
       },
       "etf_subset_oos": null,
-      "deflated_sharpe_prob": 0.0892,
       "classification": "مرفوضة",
       "classification_reasons": [
         "توقع Walk-Forward (+0.005R) دون الحد (+0.05R)",
@@ -1323,7 +1362,24 @@
         "أقصى انخفاض (28.1%) تجاوز السقف (25%)",
         "التوقع يصبح غير موجب تحت 1.5x تكاليف (-0.038R)"
       ],
-      "bh_fdr_q_value": 0.97763
+      "bh_fdr_q_value": 0.97763,
+      "bonferroni_alpha": 0.000291,
+      "passes_bonferroni": false,
+      "deflated_sharpe_prob": 0.0024,
+      "dsr_diagnostics": {
+        "sr_per_trade": -0.0043,
+        "sr_annualized": -0.056,
+        "luck_bar_per_trade": 0.1047,
+        "luck_bar_annualized": 1.363,
+        "null_luck_bar_annualized": 1.363,
+        "dsr_prob": 0.0024,
+        "skewness": 0.95,
+        "kurtosis": 2.58,
+        "n_trials_used": 172,
+        "trial_sr_std_used": 0.0385,
+        "passes_dsr_95": false
+      },
+      "statistical_tier": "مرفوضة"
     },
     "CR_TREND_EMA_4H": {
       "strategy_id": "CR_TREND_EMA_4H",
@@ -1717,7 +1773,6 @@
         }
       },
       "etf_subset_oos": null,
-      "deflated_sharpe_prob": 0.0,
       "classification": "مرفوضة",
       "classification_reasons": [
         "توقع Walk-Forward (-0.042R) دون الحد (+0.05R)",
@@ -1727,7 +1782,24 @@
         "التوقع يصبح غير موجب تحت 1.5x تكاليف (-0.074R)",
         "ثبات المعلمات ضعيف (0% موجبة فقط)"
       ],
-      "bh_fdr_q_value": 1.0
+      "bh_fdr_q_value": 1.0,
+      "bonferroni_alpha": 0.000291,
+      "passes_bonferroni": false,
+      "deflated_sharpe_prob": 0.0,
+      "dsr_diagnostics": {
+        "sr_per_trade": -0.1642,
+        "sr_annualized": -2.416,
+        "luck_bar_per_trade": 0.0926,
+        "luck_bar_annualized": 1.363,
+        "null_luck_bar_annualized": 1.363,
+        "dsr_prob": 0.0,
+        "skewness": 0.815,
+        "kurtosis": 6.446,
+        "n_trials_used": 172,
+        "trial_sr_std_used": 0.0341,
+        "passes_dsr_95": false
+      },
+      "statistical_tier": "مرفوضة"
     },
     "CR_SWEEP_MEANREV_1H": {
       "strategy_id": "CR_SWEEP_MEANREV_1H",
@@ -2126,7 +2198,6 @@
         }
       },
       "etf_subset_oos": null,
-      "deflated_sharpe_prob": 0.0,
       "classification": "مرفوضة",
       "classification_reasons": [
         "توقع Walk-Forward (-0.097R) دون الحد (+0.05R)",
@@ -2136,7 +2207,24 @@
         "التوقع يصبح غير موجب تحت 1.5x تكاليف (-0.139R)",
         "ثبات المعلمات ضعيف (0% موجبة فقط)"
       ],
-      "bh_fdr_q_value": 1.0
+      "bh_fdr_q_value": 1.0,
+      "bonferroni_alpha": 0.000291,
+      "passes_bonferroni": false,
+      "deflated_sharpe_prob": 0.0,
+      "dsr_diagnostics": {
+        "sr_per_trade": -0.1518,
+        "sr_annualized": -2.275,
+        "luck_bar_per_trade": 0.1051,
+        "luck_bar_annualized": 1.575,
+        "null_luck_bar_annualized": 1.575,
+        "dsr_prob": 0.0,
+        "skewness": -0.259,
+        "kurtosis": 1.752,
+        "n_trials_used": 172,
+        "trial_sr_std_used": 0.0387,
+        "passes_dsr_95": false
+      },
+      "statistical_tier": "مرفوضة"
     },
     "CR_MOM_IMPULSE_15M": {
       "strategy_id": "CR_MOM_IMPULSE_15M",
@@ -2530,7 +2618,6 @@
         }
       },
       "etf_subset_oos": null,
-      "deflated_sharpe_prob": 0.0984,
       "classification": "مرفوضة",
       "classification_reasons": [
         "توقع Walk-Forward (+0.003R) دون الحد (+0.05R)",
@@ -2539,7 +2626,24 @@
         "التوقع يصبح غير موجب تحت 1.5x تكاليف (-0.062R)",
         "ثبات المعلمات ضعيف (0% موجبة فقط)"
       ],
-      "bh_fdr_q_value": 0.97763
+      "bh_fdr_q_value": 0.97763,
+      "bonferroni_alpha": 0.000291,
+      "passes_bonferroni": false,
+      "deflated_sharpe_prob": 0.0029,
+      "dsr_diagnostics": {
+        "sr_per_trade": -0.0041,
+        "sr_annualized": -0.043,
+        "luck_bar_per_trade": 0.1861,
+        "luck_bar_annualized": 1.934,
+        "null_luck_bar_annualized": 1.934,
+        "dsr_prob": 0.0029,
+        "skewness": 1.78,
+        "kurtosis": 7.804,
+        "n_trials_used": 172,
+        "trial_sr_std_used": 0.0685,
+        "passes_dsr_95": false
+      },
+      "statistical_tier": "مرفوضة"
     },
     "EQ_RS_BREAKOUT_1D": {
       "strategy_id": "EQ_RS_BREAKOUT_1D",
@@ -2553,131 +2657,131 @@
       "risk_rules_ar": "مخاطرة 0.75% لكل صفقة، حد أقصى 15% من المحفظة، مع ضبط الارتباط القطاعي.",
       "regimes_ar": "مناسبة: الأسواق الصاعدة والاتجاهات القطاعية. ضعيفة: التقلبات الحادة والأسواق الهابطة.",
       "split_window": {
-        "dev": "2019-06-01 → 2022-12-31",
-        "wf_oos": "2023-01-01 → 2024-12-31 (4 folds, embargo 20d)",
-        "holdout_oos": "2025-01-01 → 2026-12-21",
-        "oos_calendar_days": 1450,
+        "dev": "2010-11-01 → 2018-12-31",
+        "wf_oos": "2019-01-01 → 2024-12-31 (6 folds, embargo 20d)",
+        "holdout_oos": "2025-01-01 → 2026-12-24",
+        "oos_calendar_days": 2914,
         "side_cost_bps": 11.0
       },
       "locked_params": {
-        "breakout_len": 55,
-        "atr_stop": 2.0
+        "breakout_len": 40,
+        "atr_stop": 2.5
       },
       "trials_tested": 9,
       "neighbor_positive_ratio": 100.0,
       "dev_metrics": {
-        "trades_count": 233,
-        "win_rate": 45.49,
-        "avg_win_r": 1.264,
-        "avg_loss_r": 0.728,
-        "payoff_ratio": 1.736,
-        "expectancy_r": 0.1782,
-        "profit_factor": 1.449,
-        "max_drawdown": 7.86,
-        "total_return": 35.04,
-        "cagr": 8.74,
-        "exposure_pct": 40.72,
-        "trades_per_month": 5.42,
-        "sharpe_trade": 1.108,
-        "t_stat_r": 2.097,
-        "p_value_r": 0.01853,
+        "trades_count": 734,
+        "win_rate": 47.96,
+        "avg_win_r": 1.252,
+        "avg_loss_r": 0.735,
+        "payoff_ratio": 1.702,
+        "expectancy_r": 0.2175,
+        "profit_factor": 1.568,
+        "max_drawdown": 18.63,
+        "total_return": 217.54,
+        "cagr": 15.2,
+        "exposure_pct": 59.19,
+        "trades_per_month": 7.49,
+        "sharpe_trade": 1.448,
+        "t_stat_r": 4.136,
+        "p_value_r": 2e-05,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 7279.05,
-        "total_dividends_usd": 4083.45,
+        "total_costs_usd": 23437.2,
+        "total_dividends_usd": 16873.5,
         "regimes": {
           "صعود": {
-            "trades": 157,
-            "win_rate": 43.3,
-            "expectancy_r": 0.049
+            "trades": 310,
+            "win_rate": 48.1,
+            "expectancy_r": 0.235
           },
           "تذبذب": {
-            "trades": 75,
-            "win_rate": 49.3,
-            "expectancy_r": 0.451
+            "trades": 421,
+            "win_rate": 47.7,
+            "expectancy_r": 0.206
           },
           "هبوط": {
-            "trades": 1,
-            "win_rate": 100.0,
-            "expectancy_r": 0.106
+            "trades": 3,
+            "win_rate": 66.7,
+            "expectancy_r": -0.005
           }
         }
       },
       "wf_oos_metrics": {
-        "trades_count": 187,
-        "win_rate": 40.64,
-        "avg_win_r": 1.397,
-        "avg_loss_r": 0.735,
-        "payoff_ratio": 1.901,
-        "expectancy_r": 0.1316,
-        "profit_factor": 1.302,
-        "max_drawdown": 12.18,
-        "total_return": 19.1,
-        "cagr": 9.14,
-        "exposure_pct": 96.71,
-        "trades_per_month": 7.8,
-        "sharpe_trade": 0.926,
-        "t_stat_r": 1.309,
-        "p_value_r": 0.09608,
+        "trades_count": 476,
+        "win_rate": 45.59,
+        "avg_win_r": 1.131,
+        "avg_loss_r": 0.719,
+        "payoff_ratio": 1.574,
+        "expectancy_r": 0.1246,
+        "profit_factor": 1.318,
+        "max_drawdown": 15.64,
+        "total_return": 53.01,
+        "cagr": 7.35,
+        "exposure_pct": 80.28,
+        "trades_per_month": 6.61,
+        "sharpe_trade": 0.92,
+        "t_stat_r": 2.254,
+        "p_value_r": 0.01233,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 5491.25,
-        "total_dividends_usd": 2662.71,
+        "total_costs_usd": 14157.45,
+        "total_dividends_usd": 7858.8,
         "regimes": {
           "صعود": {
-            "trades": 121,
-            "win_rate": 38.8,
-            "expectancy_r": 0.097
+            "trades": 297,
+            "win_rate": 43.4,
+            "expectancy_r": 0.047
           },
           "تذبذب": {
-            "trades": 66,
-            "win_rate": 43.9,
-            "expectancy_r": 0.195
+            "trades": 178,
+            "win_rate": 48.9,
+            "expectancy_r": 0.254
           },
           "هبوط": {
-            "trades": 0,
-            "win_rate": 0.0,
-            "expectancy_r": 0.0
+            "trades": 1,
+            "win_rate": 100.0,
+            "expectancy_r": 0.093
           }
         }
       },
       "wf_folds": [
         {
           "fold": 1,
-          "train_end_before_embargo": "2022-12-12",
-          "oos_start": "2023-01-01",
-          "oos_end": "2023-07-02",
+          "train_end_before_embargo": "2018-12-12",
+          "oos_start": "2019-01-01",
+          "oos_end": "2020-01-01",
           "selected_params": {
-            "breakout_len": 20,
+            "breakout_len": 40,
             "atr_stop": 2.5
           },
           "metrics": {
-            "trades_count": 48,
-            "win_rate": 35.42,
-            "avg_win_r": 1.825,
-            "avg_loss_r": 0.711,
-            "payoff_ratio": 2.569,
-            "expectancy_r": 0.1875,
-            "profit_factor": 1.409,
-            "max_drawdown": 12.18,
-            "total_return": 6.68,
-            "cagr": 13.86,
-            "exposure_pct": 63.19,
-            "trades_per_month": 8.03,
-            "sharpe_trade": 1.259,
-            "t_stat_r": 0.889,
-            "p_value_r": 0.18933,
+            "trades_count": 89,
+            "win_rate": 52.81,
+            "avg_win_r": 0.952,
+            "avg_loss_r": 0.72,
+            "payoff_ratio": 1.321,
+            "expectancy_r": 0.1627,
+            "profit_factor": 1.479,
+            "max_drawdown": 9.32,
+            "total_return": 11.15,
+            "cagr": 11.16,
+            "exposure_pct": 61.1,
+            "trades_per_month": 7.42,
+            "sharpe_trade": 1.436,
+            "t_stat_r": 1.435,
+            "p_value_r": 0.07739,
             "intrabar_conflicts": 0,
-            "total_costs_usd": 1377.7,
-            "total_dividends_usd": 411.85,
+            "total_costs_usd": 2858.13,
+            "total_dividends_usd": 2367.6,
             "regimes": {
               "صعود": {
-                "trades": 26,
-                "win_rate": 26.9,
-                "expectancy_r": -0.09
+                "trades": 43,
+                "win_rate": 48.8,
+                "expectancy_r": 0.089
               },
               "تذبذب": {
-                "trades": 22,
-                "win_rate": 45.5,
-                "expectancy_r": 0.515
+                "trades": 46,
+                "win_rate": 56.5,
+                "expectancy_r": 0.231
               },
               "هبوط": {
                 "trades": 0,
@@ -2689,42 +2793,42 @@
         },
         {
           "fold": 2,
-          "train_end_before_embargo": "2023-06-12",
-          "oos_start": "2023-07-02",
-          "oos_end": "2023-12-31",
+          "train_end_before_embargo": "2019-12-12",
+          "oos_start": "2020-01-01",
+          "oos_end": "2020-12-31",
           "selected_params": {
-            "breakout_len": 55,
-            "atr_stop": 3.0
+            "breakout_len": 40,
+            "atr_stop": 2.5
           },
           "metrics": {
-            "trades_count": 41,
-            "win_rate": 31.71,
-            "avg_win_r": 0.941,
-            "avg_loss_r": 0.723,
-            "payoff_ratio": 1.302,
-            "expectancy_r": -0.1952,
-            "profit_factor": 0.604,
-            "max_drawdown": 11.77,
-            "total_return": -5.97,
-            "cagr": -11.61,
-            "exposure_pct": 65.38,
-            "trades_per_month": 6.86,
-            "sharpe_trade": -1.564,
-            "t_stat_r": -1.104,
-            "p_value_r": 0.86188,
+            "trades_count": 90,
+            "win_rate": 48.89,
+            "avg_win_r": 1.104,
+            "avg_loss_r": 0.663,
+            "payoff_ratio": 1.665,
+            "expectancy_r": 0.2009,
+            "profit_factor": 1.593,
+            "max_drawdown": 7.25,
+            "total_return": 14.12,
+            "cagr": 14.13,
+            "exposure_pct": 49.32,
+            "trades_per_month": 7.51,
+            "sharpe_trade": 1.629,
+            "t_stat_r": 1.628,
+            "p_value_r": 0.05352,
             "intrabar_conflicts": 0,
-            "total_costs_usd": 1063.94,
-            "total_dividends_usd": 589.85,
+            "total_costs_usd": 2488.11,
+            "total_dividends_usd": 943.81,
             "regimes": {
               "صعود": {
-                "trades": 23,
-                "win_rate": 21.7,
-                "expectancy_r": -0.227
+                "trades": 69,
+                "win_rate": 44.9,
+                "expectancy_r": 0.06
               },
               "تذبذب": {
-                "trades": 18,
-                "win_rate": 44.4,
-                "expectancy_r": -0.154
+                "trades": 21,
+                "win_rate": 61.9,
+                "expectancy_r": 0.663
               },
               "هبوط": {
                 "trades": 0,
@@ -2736,42 +2840,42 @@
         },
         {
           "fold": 3,
-          "train_end_before_embargo": "2023-12-12",
-          "oos_start": "2024-01-01",
-          "oos_end": "2024-07-01",
+          "train_end_before_embargo": "2020-12-11",
+          "oos_start": "2020-12-31",
+          "oos_end": "2021-12-31",
           "selected_params": {
-            "breakout_len": 55,
-            "atr_stop": 3.0
+            "breakout_len": 40,
+            "atr_stop": 2.5
           },
           "metrics": {
-            "trades_count": 52,
-            "win_rate": 57.69,
-            "avg_win_r": 1.304,
-            "avg_loss_r": 0.749,
-            "payoff_ratio": 1.742,
-            "expectancy_r": 0.4357,
-            "profit_factor": 2.376,
-            "max_drawdown": 4.24,
-            "total_return": 18.17,
-            "cagr": 39.8,
-            "exposure_pct": 68.13,
-            "trades_per_month": 8.7,
-            "sharpe_trade": 3.223,
-            "t_stat_r": 2.275,
-            "p_value_r": 0.01357,
+            "trades_count": 105,
+            "win_rate": 43.81,
+            "avg_win_r": 1.013,
+            "avg_loss_r": 0.72,
+            "payoff_ratio": 1.406,
+            "expectancy_r": 0.0389,
+            "profit_factor": 1.096,
+            "max_drawdown": 5.44,
+            "total_return": 2.76,
+            "cagr": 2.76,
+            "exposure_pct": 68.49,
+            "trades_per_month": 8.76,
+            "sharpe_trade": 0.368,
+            "t_stat_r": 0.368,
+            "p_value_r": 0.35688,
             "intrabar_conflicts": 0,
-            "total_costs_usd": 1563.12,
-            "total_dividends_usd": 953.69,
+            "total_costs_usd": 3080.76,
+            "total_dividends_usd": 1735.31,
             "regimes": {
               "صعود": {
-                "trades": 40,
-                "win_rate": 62.5,
-                "expectancy_r": 0.557
+                "trades": 74,
+                "win_rate": 43.2,
+                "expectancy_r": -0.061
               },
               "تذبذب": {
-                "trades": 12,
-                "win_rate": 41.7,
-                "expectancy_r": 0.031
+                "trades": 31,
+                "win_rate": 45.2,
+                "expectancy_r": 0.277
               },
               "هبوط": {
                 "trades": 0,
@@ -2783,42 +2887,136 @@
         },
         {
           "fold": 4,
-          "train_end_before_embargo": "2024-06-11",
-          "oos_start": "2024-07-01",
-          "oos_end": "2024-12-31",
+          "train_end_before_embargo": "2021-12-11",
+          "oos_start": "2021-12-31",
+          "oos_end": "2022-12-31",
           "selected_params": {
-            "breakout_len": 55,
-            "atr_stop": 2.0
+            "breakout_len": 40,
+            "atr_stop": 2.5
           },
           "metrics": {
-            "trades_count": 46,
-            "win_rate": 34.78,
-            "avg_win_r": 1.486,
-            "avg_loss_r": 0.76,
-            "payoff_ratio": 1.954,
-            "expectancy_r": 0.021,
-            "profit_factor": 1.042,
-            "max_drawdown": 5.89,
-            "total_return": 0.47,
-            "cagr": 0.94,
-            "exposure_pct": 69.23,
-            "trades_per_month": 7.69,
-            "sharpe_trade": 0.14,
-            "t_stat_r": 0.099,
-            "p_value_r": 0.46074,
+            "trades_count": 20,
+            "win_rate": 35.0,
+            "avg_win_r": 0.477,
+            "avg_loss_r": 0.617,
+            "payoff_ratio": 0.773,
+            "expectancy_r": -0.234,
+            "profit_factor": 0.416,
+            "max_drawdown": 3.47,
+            "total_return": -3.47,
+            "cagr": -3.48,
+            "exposure_pct": 13.42,
+            "trades_per_month": 1.67,
+            "sharpe_trade": -1.575,
+            "t_stat_r": -1.575,
+            "p_value_r": 0.93407,
             "intrabar_conflicts": 0,
-            "total_costs_usd": 1486.49,
-            "total_dividends_usd": 707.31,
+            "total_costs_usd": 578.68,
+            "total_dividends_usd": 322.49,
             "regimes": {
               "صعود": {
-                "trades": 32,
-                "win_rate": 31.2,
-                "expectancy_r": -0.093
+                "trades": 7,
+                "win_rate": 42.9,
+                "expectancy_r": -0.171
               },
               "تذبذب": {
-                "trades": 14,
-                "win_rate": 42.9,
-                "expectancy_r": 0.281
+                "trades": 12,
+                "win_rate": 25.0,
+                "expectancy_r": -0.298
+              },
+              "هبوط": {
+                "trades": 1,
+                "win_rate": 100.0,
+                "expectancy_r": 0.093
+              }
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "train_end_before_embargo": "2022-12-11",
+          "oos_start": "2022-12-31",
+          "oos_end": "2023-12-31",
+          "selected_params": {
+            "breakout_len": 40,
+            "atr_stop": 2.5
+          },
+          "metrics": {
+            "trades_count": 78,
+            "win_rate": 33.33,
+            "avg_win_r": 1.435,
+            "avg_loss_r": 0.77,
+            "payoff_ratio": 1.863,
+            "expectancy_r": -0.0351,
+            "profit_factor": 0.932,
+            "max_drawdown": 11.02,
+            "total_return": -2.39,
+            "cagr": -2.39,
+            "exposure_pct": 64.11,
+            "trades_per_month": 6.5,
+            "sharpe_trade": -0.238,
+            "t_stat_r": -0.238,
+            "p_value_r": 0.5938,
+            "intrabar_conflicts": 0,
+            "total_costs_usd": 2201.78,
+            "total_dividends_usd": 933.07,
+            "regimes": {
+              "صعود": {
+                "trades": 37,
+                "win_rate": 16.2,
+                "expectancy_r": -0.449
+              },
+              "تذبذب": {
+                "trades": 41,
+                "win_rate": 48.8,
+                "expectancy_r": 0.339
+              },
+              "هبوط": {
+                "trades": 0,
+                "win_rate": 0.0,
+                "expectancy_r": 0.0
+              }
+            }
+          }
+        },
+        {
+          "fold": 6,
+          "train_end_before_embargo": "2023-12-11",
+          "oos_start": "2023-12-31",
+          "oos_end": "2024-12-31",
+          "selected_params": {
+            "breakout_len": 40,
+            "atr_stop": 2.5
+          },
+          "metrics": {
+            "trades_count": 94,
+            "win_rate": 50.0,
+            "avg_win_r": 1.383,
+            "avg_loss_r": 0.743,
+            "payoff_ratio": 1.861,
+            "expectancy_r": 0.3199,
+            "profit_factor": 1.861,
+            "max_drawdown": 5.02,
+            "total_return": 24.58,
+            "cagr": 24.6,
+            "exposure_pct": 68.77,
+            "trades_per_month": 7.84,
+            "sharpe_trade": 2.131,
+            "t_stat_r": 2.131,
+            "p_value_r": 0.01788,
+            "intrabar_conflicts": 0,
+            "total_costs_usd": 2949.98,
+            "total_dividends_usd": 1556.52,
+            "regimes": {
+              "صعود": {
+                "trades": 67,
+                "win_rate": 53.7,
+                "expectancy_r": 0.422
+              },
+              "تذبذب": {
+                "trades": 27,
+                "win_rate": 40.7,
+                "expectancy_r": 0.066
               },
               "هبوط": {
                 "trades": 0,
@@ -2830,76 +3028,76 @@
         }
       ],
       "holdout_oos_metrics": {
-        "trades_count": 160,
-        "win_rate": 37.5,
-        "avg_win_r": 1.713,
-        "avg_loss_r": 0.789,
-        "payoff_ratio": 2.171,
-        "expectancy_r": 0.1491,
-        "profit_factor": 1.302,
-        "max_drawdown": 15.61,
-        "total_return": 18.0,
-        "cagr": 8.77,
-        "exposure_pct": 58.0,
-        "trades_per_month": 6.77,
-        "sharpe_trade": 0.77,
-        "t_stat_r": 1.081,
-        "p_value_r": 0.14077,
+        "trades_count": 154,
+        "win_rate": 40.91,
+        "avg_win_r": 1.404,
+        "avg_loss_r": 0.694,
+        "payoff_ratio": 2.023,
+        "expectancy_r": 0.1642,
+        "profit_factor": 1.4,
+        "max_drawdown": 10.46,
+        "total_return": 19.73,
+        "cagr": 9.54,
+        "exposure_pct": 58.31,
+        "trades_per_month": 6.49,
+        "sharpe_trade": 0.97,
+        "t_stat_r": 1.364,
+        "p_value_r": 0.08721,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 5001.62,
-        "total_dividends_usd": 2153.06,
+        "total_costs_usd": 4495.22,
+        "total_dividends_usd": 2145.55,
         "regimes": {
           "صعود": {
-            "trades": 77,
-            "win_rate": 39.0,
-            "expectancy_r": 0.183
+            "trades": 75,
+            "win_rate": 40.0,
+            "expectancy_r": 0.13
           },
           "تذبذب": {
-            "trades": 79,
-            "win_rate": 36.7,
-            "expectancy_r": 0.148
+            "trades": 74,
+            "win_rate": 43.2,
+            "expectancy_r": 0.244
           },
           "هبوط": {
-            "trades": 4,
-            "win_rate": 25.0,
-            "expectancy_r": -0.473
+            "trades": 5,
+            "win_rate": 20.0,
+            "expectancy_r": -0.495
           }
         }
       },
       "combined_oos_metrics": {
-        "trades_count": 347,
-        "win_rate": 39.19,
-        "avg_win_r": 1.536,
-        "avg_loss_r": 0.761,
-        "payoff_ratio": 2.02,
-        "expectancy_r": 0.1397,
-        "profit_factor": 1.302,
-        "max_drawdown": 15.61,
-        "total_return": 40.54,
-        "cagr": 8.95,
-        "exposure_pct": 90.07,
-        "trades_per_month": 7.28,
-        "sharpe_trade": 0.84,
-        "t_stat_r": 1.674,
-        "p_value_r": 0.04753,
+        "trades_count": 630,
+        "win_rate": 44.44,
+        "avg_win_r": 1.193,
+        "avg_loss_r": 0.713,
+        "payoff_ratio": 1.674,
+        "expectancy_r": 0.1343,
+        "profit_factor": 1.339,
+        "max_drawdown": 15.64,
+        "total_return": 83.2,
+        "cagr": 7.88,
+        "exposure_pct": 80.34,
+        "trades_per_month": 6.58,
+        "sharpe_trade": 0.931,
+        "t_stat_r": 2.631,
+        "p_value_r": 0.00436,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 10492.87,
-        "total_dividends_usd": 4815.77,
+        "total_costs_usd": 18652.67,
+        "total_dividends_usd": 10004.35,
         "regimes": {
           "صعود": {
-            "trades": 198,
-            "win_rate": 38.9,
-            "expectancy_r": 0.13
+            "trades": 372,
+            "win_rate": 42.7,
+            "expectancy_r": 0.064
           },
           "تذبذب": {
-            "trades": 145,
-            "win_rate": 40.0,
-            "expectancy_r": 0.169
+            "trades": 252,
+            "win_rate": 47.2,
+            "expectancy_r": 0.251
           },
           "هبوط": {
-            "trades": 4,
-            "win_rate": 25.0,
-            "expectancy_r": -0.473
+            "trades": 6,
+            "win_rate": 33.3,
+            "expectancy_r": -0.397
           }
         }
       },
@@ -2907,74 +3105,90 @@
         "1.0x": {
           "side_cost_bps": 11.0,
           "round_trip_bps": 22.0,
-          "trades_count": 333,
-          "expectancy_r": 0.187,
-          "profit_factor": 1.385,
-          "total_return": 55.35,
-          "max_drawdown": 15.61
+          "trades_count": 613,
+          "expectancy_r": 0.1405,
+          "profit_factor": 1.36,
+          "total_return": 85.46,
+          "max_drawdown": 14.36
         },
         "1.5x": {
           "side_cost_bps": 16.5,
           "round_trip_bps": 33.0,
-          "trades_count": 331,
-          "expectancy_r": 0.1638,
-          "profit_factor": 1.335,
-          "total_return": 46.44,
-          "max_drawdown": 15.91
+          "trades_count": 611,
+          "expectancy_r": 0.1164,
+          "profit_factor": 1.295,
+          "total_return": 66.0,
+          "max_drawdown": 15.12
         },
         "2.0x": {
           "side_cost_bps": 22.0,
           "round_trip_bps": 44.0,
-          "trades_count": 331,
-          "expectancy_r": 0.1298,
-          "profit_factor": 1.263,
-          "total_return": 34.78,
-          "max_drawdown": 16.19
+          "trades_count": 608,
+          "expectancy_r": 0.0951,
+          "profit_factor": 1.238,
+          "total_return": 50.39,
+          "max_drawdown": 16.46
         }
       },
       "etf_subset_oos": {
-        "trades_count": 126,
-        "win_rate": 42.86,
-        "avg_win_r": 1.392,
-        "avg_loss_r": 0.781,
-        "payoff_ratio": 1.782,
-        "expectancy_r": 0.1501,
-        "profit_factor": 1.336,
-        "max_drawdown": 8.18,
-        "total_return": 14.26,
-        "cagr": 3.41,
-        "exposure_pct": 77.45,
-        "trades_per_month": 2.64,
-        "sharpe_trade": 0.54,
-        "t_stat_r": 1.076,
-        "p_value_r": 0.14191,
+        "trades_count": 227,
+        "win_rate": 47.58,
+        "avg_win_r": 1.095,
+        "avg_loss_r": 0.728,
+        "payoff_ratio": 1.503,
+        "expectancy_r": 0.139,
+        "profit_factor": 1.364,
+        "max_drawdown": 9.31,
+        "total_return": 25.45,
+        "cagr": 2.88,
+        "exposure_pct": 69.94,
+        "trades_per_month": 2.37,
+        "sharpe_trade": 0.592,
+        "t_stat_r": 1.673,
+        "p_value_r": 0.0479,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 4064.03,
-        "total_dividends_usd": 1284.72,
+        "total_costs_usd": 7212.19,
+        "total_dividends_usd": 3467.89,
         "regimes": {
           "صعود": {
-            "trades": 70,
-            "win_rate": 45.7,
-            "expectancy_r": 0.137
+            "trades": 132,
+            "win_rate": 44.7,
+            "expectancy_r": 0.049
           },
           "تذبذب": {
-            "trades": 55,
-            "win_rate": 40.0,
-            "expectancy_r": 0.187
+            "trades": 93,
+            "win_rate": 51.6,
+            "expectancy_r": 0.282
           },
           "هبوط": {
-            "trades": 1,
-            "win_rate": 0.0,
-            "expectancy_r": -1.0
+            "trades": 2,
+            "win_rate": 50.0,
+            "expectancy_r": -0.52
           }
         }
       },
-      "deflated_sharpe_prob": 0.684,
       "classification": "مقبولة للمتابعة التجريبية",
       "classification_reasons": [
         "اجتازت جميع معايير القبول المسبقة خارج العينة وحساسية التكاليف وثبات المعلمات وتغطية البيانات."
       ],
-      "bh_fdr_q_value": 0.27528
+      "bh_fdr_q_value": 0.05232,
+      "bonferroni_alpha": 0.000291,
+      "passes_bonferroni": false,
+      "deflated_sharpe_prob": 0.463,
+      "dsr_diagnostics": {
+        "sr_per_trade": 0.1048,
+        "sr_annualized": 0.931,
+        "luck_bar_per_trade": 0.1082,
+        "luck_bar_annualized": 0.962,
+        "null_luck_bar_annualized": 0.962,
+        "dsr_prob": 0.463,
+        "skewness": 1.635,
+        "kurtosis": 6.786,
+        "n_trials_used": 172,
+        "trial_sr_std_used": 0.0398,
+        "passes_dsr_95": false
+      },
+      "statistical_tier": "متابعة تجريبية فقط (Paper Only — DSR < 0.95)"
     },
     "EQ_MEANREV_UPTREND_1D": {
       "strategy_id": "EQ_MEANREV_UPTREND_1D",
@@ -2988,10 +3202,10 @@
       "risk_rules_ar": "وقف صارم عند atr_stop*ATR للوقاية من صدمات الأرباح، بمخاطرة 0.75% للمركز.",
       "regimes_ar": "مناسبة: الأسواق الصاعدة والجانبية المائلة للصعود. غير مناسبة: انهيارات السوق الكلية.",
       "split_window": {
-        "dev": "2019-06-01 → 2022-12-31",
-        "wf_oos": "2023-01-01 → 2024-12-31 (4 folds, embargo 20d)",
-        "holdout_oos": "2025-01-01 → 2026-12-21",
-        "oos_calendar_days": 1450,
+        "dev": "2010-11-01 → 2018-12-31",
+        "wf_oos": "2019-01-01 → 2024-12-31 (6 folds, embargo 20d)",
+        "holdout_oos": "2025-01-01 → 2026-12-24",
+        "oos_calendar_days": 2914,
         "side_cost_bps": 11.0
       },
       "locked_params": {
@@ -3000,121 +3214,121 @@
         "exit_ema": 10
       },
       "trials_tested": 8,
-      "neighbor_positive_ratio": 75.0,
+      "neighbor_positive_ratio": 100.0,
       "dev_metrics": {
-        "trades_count": 658,
-        "win_rate": 64.59,
-        "avg_win_r": 0.423,
-        "avg_loss_r": 0.792,
-        "payoff_ratio": 0.534,
-        "expectancy_r": -0.0071,
-        "profit_factor": 0.975,
-        "max_drawdown": 27.37,
-        "total_return": -4.3,
-        "cagr": -1.22,
-        "exposure_pct": 37.28,
-        "trades_per_month": 15.3,
-        "sharpe_trade": -0.138,
-        "t_stat_r": -0.261,
-        "p_value_r": 0.60294,
+        "trades_count": 2209,
+        "win_rate": 67.0,
+        "avg_win_r": 0.395,
+        "avg_loss_r": 0.64,
+        "payoff_ratio": 0.618,
+        "expectancy_r": 0.0536,
+        "profit_factor": 1.254,
+        "max_drawdown": 22.39,
+        "total_return": 137.54,
+        "cagr": 11.18,
+        "exposure_pct": 56.37,
+        "trades_per_month": 22.55,
+        "sharpe_trade": 1.44,
+        "t_stat_r": 4.116,
+        "p_value_r": 2e-05,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 19236.13,
-        "total_dividends_usd": 1378.09,
+        "total_costs_usd": 70092.46,
+        "total_dividends_usd": 10214.54,
         "regimes": {
           "صعود": {
-            "trades": 425,
-            "win_rate": 67.8,
-            "expectancy_r": 0.018
+            "trades": 658,
+            "win_rate": 71.0,
+            "expectancy_r": 0.07
           },
           "تذبذب": {
-            "trades": 228,
-            "win_rate": 59.6,
-            "expectancy_r": -0.029
+            "trades": 1525,
+            "win_rate": 65.3,
+            "expectancy_r": 0.046
           },
           "هبوط": {
-            "trades": 5,
-            "win_rate": 20.0,
-            "expectancy_r": -1.128
+            "trades": 26,
+            "win_rate": 65.4,
+            "expectancy_r": 0.092
           }
         }
       },
       "wf_oos_metrics": {
-        "trades_count": 612,
-        "win_rate": 59.8,
-        "avg_win_r": 0.433,
-        "avg_loss_r": 0.624,
-        "payoff_ratio": 0.695,
-        "expectancy_r": 0.0085,
-        "profit_factor": 1.034,
-        "max_drawdown": 14.49,
-        "total_return": 3.18,
-        "cagr": 1.58,
-        "exposure_pct": 87.4,
-        "trades_per_month": 25.52,
-        "sharpe_trade": 0.223,
-        "t_stat_r": 0.316,
-        "p_value_r": 0.37622,
-        "intrabar_conflicts": 1,
-        "total_costs_usd": 19247.17,
-        "total_dividends_usd": 1620.96,
+        "trades_count": 1453,
+        "win_rate": 63.11,
+        "avg_win_r": 0.406,
+        "avg_loss_r": 0.721,
+        "payoff_ratio": 0.563,
+        "expectancy_r": -0.0098,
+        "profit_factor": 0.963,
+        "max_drawdown": 28.9,
+        "total_return": -11.81,
+        "cagr": -2.07,
+        "exposure_pct": 71.88,
+        "trades_per_month": 20.19,
+        "sharpe_trade": -0.228,
+        "t_stat_r": -0.559,
+        "p_value_r": 0.71176,
+        "intrabar_conflicts": 0,
+        "total_costs_usd": 43226.5,
+        "total_dividends_usd": 4130.33,
         "regimes": {
           "صعود": {
-            "trades": 301,
-            "win_rate": 59.8,
-            "expectancy_r": 0.03
+            "trades": 766,
+            "win_rate": 64.4,
+            "expectancy_r": 0.008
           },
           "تذبذب": {
-            "trades": 303,
-            "win_rate": 61.1,
-            "expectancy_r": 0.007
+            "trades": 673,
+            "win_rate": 62.7,
+            "expectancy_r": -0.012
           },
           "هبوط": {
-            "trades": 8,
-            "win_rate": 12.5,
-            "expectancy_r": -0.758
+            "trades": 14,
+            "win_rate": 14.3,
+            "expectancy_r": -0.889
           }
         }
       },
       "wf_folds": [
         {
           "fold": 1,
-          "train_end_before_embargo": "2022-12-12",
-          "oos_start": "2023-01-01",
-          "oos_end": "2023-07-02",
+          "train_end_before_embargo": "2018-12-12",
+          "oos_start": "2019-01-01",
+          "oos_end": "2020-01-01",
           "selected_params": {
-            "rsi2_thresh": 15,
-            "atr_stop": 2.0,
-            "exit_ema": 5
+            "rsi2_thresh": 10,
+            "atr_stop": 2.5,
+            "exit_ema": 10
           },
           "metrics": {
-            "trades_count": 136,
-            "win_rate": 63.24,
-            "avg_win_r": 0.382,
-            "avg_loss_r": 0.547,
-            "payoff_ratio": 0.697,
-            "expectancy_r": 0.04,
-            "profit_factor": 1.199,
-            "max_drawdown": 6.36,
-            "total_return": 4.02,
-            "cagr": 8.23,
-            "exposure_pct": 45.05,
-            "trades_per_month": 22.74,
-            "sharpe_trade": 1.11,
-            "t_stat_r": 0.784,
-            "p_value_r": 0.21727,
+            "trades_count": 239,
+            "win_rate": 60.67,
+            "avg_win_r": 0.392,
+            "avg_loss_r": 0.716,
+            "payoff_ratio": 0.547,
+            "expectancy_r": -0.0439,
+            "profit_factor": 0.844,
+            "max_drawdown": 19.4,
+            "total_return": -7.84,
+            "cagr": -7.84,
+            "exposure_pct": 52.05,
+            "trades_per_month": 19.93,
+            "sharpe_trade": -1.019,
+            "t_stat_r": -1.018,
+            "p_value_r": 0.84522,
             "intrabar_conflicts": 0,
-            "total_costs_usd": 4272.24,
-            "total_dividends_usd": 262.35,
+            "total_costs_usd": 7554.69,
+            "total_dividends_usd": 688.77,
             "regimes": {
               "صعود": {
-                "trades": 34,
-                "win_rate": 82.4,
-                "expectancy_r": 0.23
+                "trades": 56,
+                "win_rate": 57.1,
+                "expectancy_r": -0.037
               },
               "تذبذب": {
-                "trades": 102,
-                "win_rate": 56.9,
-                "expectancy_r": -0.023
+                "trades": 183,
+                "win_rate": 61.7,
+                "expectancy_r": -0.046
               },
               "هبوط": {
                 "trades": 0,
@@ -3126,91 +3340,91 @@
         },
         {
           "fold": 2,
-          "train_end_before_embargo": "2023-06-12",
-          "oos_start": "2023-07-02",
-          "oos_end": "2023-12-31",
+          "train_end_before_embargo": "2019-12-12",
+          "oos_start": "2020-01-01",
+          "oos_end": "2020-12-31",
           "selected_params": {
             "rsi2_thresh": 10,
-            "atr_stop": 2.0,
-            "exit_ema": 5
+            "atr_stop": 2.5,
+            "exit_ema": 10
           },
           "metrics": {
-            "trades_count": 114,
-            "win_rate": 47.37,
-            "avg_win_r": 0.468,
-            "avg_loss_r": 0.619,
-            "payoff_ratio": 0.755,
-            "expectancy_r": -0.1045,
-            "profit_factor": 0.679,
-            "max_drawdown": 13.74,
-            "total_return": -8.68,
-            "cagr": -16.67,
-            "exposure_pct": 61.54,
-            "trades_per_month": 19.07,
-            "sharpe_trade": -2.333,
-            "t_stat_r": -1.647,
-            "p_value_r": 0.94879,
+            "trades_count": 215,
+            "win_rate": 63.72,
+            "avg_win_r": 0.481,
+            "avg_loss_r": 0.86,
+            "payoff_ratio": 0.559,
+            "expectancy_r": -0.0056,
+            "profit_factor": 0.982,
+            "max_drawdown": 27.37,
+            "total_return": -1.28,
+            "cagr": -1.28,
+            "exposure_pct": 45.21,
+            "trades_per_month": 17.93,
+            "sharpe_trade": -0.105,
+            "t_stat_r": -0.105,
+            "p_value_r": 0.54157,
             "intrabar_conflicts": 0,
-            "total_costs_usd": 3596.67,
-            "total_dividends_usd": 229.22,
+            "total_costs_usd": 6085.58,
+            "total_dividends_usd": 260.85,
             "regimes": {
               "صعود": {
-                "trades": 50,
-                "win_rate": 58.0,
-                "expectancy_r": 0.053
+                "trades": 148,
+                "win_rate": 75.7,
+                "expectancy_r": 0.165
               },
               "تذبذب": {
-                "trades": 56,
-                "win_rate": 42.9,
-                "expectancy_r": -0.152
+                "trades": 64,
+                "win_rate": 39.1,
+                "expectancy_r": -0.324
               },
               "هبوط": {
-                "trades": 8,
-                "win_rate": 12.5,
-                "expectancy_r": -0.758
+                "trades": 3,
+                "win_rate": 0.0,
+                "expectancy_r": -1.646
               }
             }
           }
         },
         {
           "fold": 3,
-          "train_end_before_embargo": "2023-12-12",
-          "oos_start": "2024-01-01",
-          "oos_end": "2024-07-01",
+          "train_end_before_embargo": "2020-12-11",
+          "oos_start": "2020-12-31",
+          "oos_end": "2021-12-31",
           "selected_params": {
             "rsi2_thresh": 10,
-            "atr_stop": 2.0,
-            "exit_ema": 5
+            "atr_stop": 2.5,
+            "exit_ema": 10
           },
           "metrics": {
-            "trades_count": 167,
-            "win_rate": 64.07,
-            "avg_win_r": 0.433,
-            "avg_loss_r": 0.624,
-            "payoff_ratio": 0.693,
-            "expectancy_r": 0.0528,
-            "profit_factor": 1.236,
-            "max_drawdown": 7.42,
-            "total_return": 6.61,
-            "cagr": 13.71,
-            "exposure_pct": 66.48,
-            "trades_per_month": 27.93,
-            "sharpe_trade": 1.424,
-            "t_stat_r": 1.005,
-            "p_value_r": 0.15822,
+            "trades_count": 360,
+            "win_rate": 69.72,
+            "avg_win_r": 0.395,
+            "avg_loss_r": 0.764,
+            "payoff_ratio": 0.518,
+            "expectancy_r": 0.0444,
+            "profit_factor": 1.192,
+            "max_drawdown": 9.31,
+            "total_return": 12.29,
+            "cagr": 12.3,
+            "exposure_pct": 66.03,
+            "trades_per_month": 30.02,
+            "sharpe_trade": 1.34,
+            "t_stat_r": 1.339,
+            "p_value_r": 0.09068,
             "intrabar_conflicts": 0,
-            "total_costs_usd": 5302.13,
-            "total_dividends_usd": 320.19,
+            "total_costs_usd": 10621.79,
+            "total_dividends_usd": 941.96,
             "regimes": {
               "صعود": {
-                "trades": 110,
-                "win_rate": 59.1,
-                "expectancy_r": 0.05
+                "trades": 239,
+                "win_rate": 65.7,
+                "expectancy_r": -0.04
               },
               "تذبذب": {
-                "trades": 57,
-                "win_rate": 73.7,
-                "expectancy_r": 0.059
+                "trades": 121,
+                "win_rate": 77.7,
+                "expectancy_r": 0.21
               },
               "هبوط": {
                 "trades": 0,
@@ -3222,43 +3436,139 @@
         },
         {
           "fold": 4,
-          "train_end_before_embargo": "2024-06-11",
-          "oos_start": "2024-07-01",
+          "train_end_before_embargo": "2021-12-11",
+          "oos_start": "2021-12-31",
+          "oos_end": "2022-12-31",
+          "selected_params": {
+            "rsi2_thresh": 10,
+            "atr_stop": 2.5,
+            "exit_ema": 10
+          },
+          "metrics": {
+            "trades_count": 40,
+            "win_rate": 20.0,
+            "avg_win_r": 0.234,
+            "avg_loss_r": 0.963,
+            "payoff_ratio": 0.243,
+            "expectancy_r": -0.7235,
+            "profit_factor": 0.061,
+            "max_drawdown": 19.62,
+            "total_return": -19.58,
+            "cagr": -19.59,
+            "exposure_pct": 9.32,
+            "trades_per_month": 3.34,
+            "sharpe_trade": -8.76,
+            "t_stat_r": -8.757,
+            "p_value_r": 1.0,
+            "intrabar_conflicts": 0,
+            "total_costs_usd": 1128.4,
+            "total_dividends_usd": 175.27,
+            "regimes": {
+              "صعود": {
+                "trades": 19,
+                "win_rate": 26.3,
+                "expectancy_r": -0.609
+              },
+              "تذبذب": {
+                "trades": 19,
+                "win_rate": 10.5,
+                "expectancy_r": -0.877
+              },
+              "هبوط": {
+                "trades": 2,
+                "win_rate": 50.0,
+                "expectancy_r": -0.351
+              }
+            }
+          }
+        },
+        {
+          "fold": 5,
+          "train_end_before_embargo": "2022-12-11",
+          "oos_start": "2022-12-31",
+          "oos_end": "2023-12-31",
+          "selected_params": {
+            "rsi2_thresh": 15,
+            "atr_stop": 2.5,
+            "exit_ema": 10
+          },
+          "metrics": {
+            "trades_count": 275,
+            "win_rate": 60.0,
+            "avg_win_r": 0.346,
+            "avg_loss_r": 0.612,
+            "payoff_ratio": 0.566,
+            "expectancy_r": -0.0371,
+            "profit_factor": 0.849,
+            "max_drawdown": 17.44,
+            "total_return": -7.62,
+            "cagr": -7.62,
+            "exposure_pct": 56.99,
+            "trades_per_month": 22.93,
+            "sharpe_trade": -1.031,
+            "t_stat_r": -1.031,
+            "p_value_r": 0.84825,
+            "intrabar_conflicts": 0,
+            "total_costs_usd": 8161.09,
+            "total_dividends_usd": 735.31,
+            "regimes": {
+              "صعود": {
+                "trades": 103,
+                "win_rate": 66.0,
+                "expectancy_r": 0.055
+              },
+              "تذبذب": {
+                "trades": 163,
+                "win_rate": 58.9,
+                "expectancy_r": -0.056
+              },
+              "هبوط": {
+                "trades": 9,
+                "win_rate": 11.1,
+                "expectancy_r": -0.756
+              }
+            }
+          }
+        },
+        {
+          "fold": 6,
+          "train_end_before_embargo": "2023-12-11",
+          "oos_start": "2023-12-31",
           "oos_end": "2024-12-31",
           "selected_params": {
             "rsi2_thresh": 10,
-            "atr_stop": 2.0,
-            "exit_ema": 5
+            "atr_stop": 2.5,
+            "exit_ema": 10
           },
           "metrics": {
-            "trades_count": 195,
-            "win_rate": 61.03,
-            "avg_win_r": 0.456,
-            "avg_loss_r": 0.676,
-            "payoff_ratio": 0.674,
-            "expectancy_r": 0.0146,
-            "profit_factor": 1.055,
-            "max_drawdown": 13.0,
-            "total_return": 1.89,
-            "cagr": 3.83,
-            "exposure_pct": 67.58,
-            "trades_per_month": 32.61,
-            "sharpe_trade": 0.419,
-            "t_stat_r": 0.296,
-            "p_value_r": 0.38383,
-            "intrabar_conflicts": 1,
-            "total_costs_usd": 6076.14,
-            "total_dividends_usd": 809.19,
+            "trades_count": 324,
+            "win_rate": 65.12,
+            "avg_win_r": 0.433,
+            "avg_loss_r": 0.626,
+            "payoff_ratio": 0.691,
+            "expectancy_r": 0.0634,
+            "profit_factor": 1.29,
+            "max_drawdown": 8.93,
+            "total_return": 16.18,
+            "cagr": 16.2,
+            "exposure_pct": 68.49,
+            "trades_per_month": 27.02,
+            "sharpe_trade": 1.724,
+            "t_stat_r": 1.724,
+            "p_value_r": 0.04287,
+            "intrabar_conflicts": 0,
+            "total_costs_usd": 9674.95,
+            "total_dividends_usd": 1328.17,
             "regimes": {
               "صعود": {
-                "trades": 107,
-                "win_rate": 54.2,
-                "expectancy_r": -0.064
+                "trades": 201,
+                "win_rate": 59.2,
+                "expectancy_r": -0.003
               },
               "تذبذب": {
-                "trades": 88,
-                "win_rate": 69.3,
-                "expectancy_r": 0.11
+                "trades": 123,
+                "win_rate": 74.8,
+                "expectancy_r": 0.172
               },
               "هبوط": {
                 "trades": 0,
@@ -3279,10 +3589,10 @@
         "profit_factor": 1.219,
         "max_drawdown": 11.55,
         "total_return": 15.74,
-        "cagr": 7.71,
-        "exposure_pct": 60.64,
-        "trades_per_month": 20.45,
-        "sharpe_trade": 1.208,
+        "cagr": 7.67,
+        "exposure_pct": 60.39,
+        "trades_per_month": 20.36,
+        "sharpe_trade": 1.205,
         "t_stat_r": 1.694,
         "p_value_r": 0.04543,
         "intrabar_conflicts": 0,
@@ -3307,39 +3617,39 @@
         }
       },
       "combined_oos_metrics": {
-        "trades_count": 1095,
-        "win_rate": 63.29,
-        "avg_win_r": 0.39,
-        "avg_loss_r": 0.609,
-        "payoff_ratio": 0.64,
-        "expectancy_r": 0.023,
-        "profit_factor": 1.103,
-        "max_drawdown": 16.64,
-        "total_return": 19.42,
-        "cagr": 4.57,
-        "exposure_pct": 87.1,
-        "trades_per_month": 22.99,
-        "sharpe_trade": 0.625,
-        "t_stat_r": 1.244,
-        "p_value_r": 0.10679,
-        "intrabar_conflicts": 1,
-        "total_costs_usd": 33117.76,
-        "total_dividends_usd": 3464.64,
+        "trades_count": 1936,
+        "win_rate": 64.26,
+        "avg_win_r": 0.389,
+        "avg_loss_r": 0.691,
+        "payoff_ratio": 0.563,
+        "expectancy_r": 0.0029,
+        "profit_factor": 1.012,
+        "max_drawdown": 28.9,
+        "total_return": 2.06,
+        "cagr": 0.26,
+        "exposure_pct": 75.26,
+        "trades_per_month": 20.22,
+        "sharpe_trade": 0.072,
+        "t_stat_r": 0.202,
+        "p_value_r": 0.41981,
+        "intrabar_conflicts": 0,
+        "total_costs_usd": 57097.08,
+        "total_dividends_usd": 5974.01,
         "regimes": {
           "صعود": {
-            "trades": 485,
-            "win_rate": 64.1,
-            "expectancy_r": 0.059
+            "trades": 950,
+            "win_rate": 65.7,
+            "expectancy_r": 0.027
           },
           "تذبذب": {
-            "trades": 594,
-            "win_rate": 63.6,
-            "expectancy_r": 0.008
+            "trades": 964,
+            "win_rate": 63.8,
+            "expectancy_r": -0.006
           },
           "هبوط": {
-            "trades": 16,
-            "win_rate": 25.0,
-            "expectancy_r": -0.526
+            "trades": 22,
+            "win_rate": 22.7,
+            "expectancy_r": -0.672
           }
         }
       },
@@ -3347,75 +3657,93 @@
         "1.0x": {
           "side_cost_bps": 11.0,
           "round_trip_bps": 22.0,
-          "trades_count": 1001,
-          "expectancy_r": 0.0418,
-          "profit_factor": 1.202,
-          "total_return": 35.52,
-          "max_drawdown": 13.12
+          "trades_count": 1853,
+          "expectancy_r": 0.009,
+          "profit_factor": 1.037,
+          "total_return": 10.88,
+          "max_drawdown": 27.59
         },
         "1.5x": {
           "side_cost_bps": 16.5,
           "round_trip_bps": 33.0,
-          "trades_count": 1001,
-          "expectancy_r": 0.0169,
-          "profit_factor": 1.08,
-          "total_return": 12.47,
-          "max_drawdown": 14.19
+          "trades_count": 1853,
+          "expectancy_r": -0.016,
+          "profit_factor": 0.936,
+          "total_return": -21.53,
+          "max_drawdown": 33.76
         },
         "2.0x": {
           "side_cost_bps": 22.0,
           "round_trip_bps": 44.0,
-          "trades_count": 1001,
-          "expectancy_r": -0.0067,
-          "profit_factor": 0.969,
-          "total_return": -5.73,
-          "max_drawdown": 17.66
+          "trades_count": 1853,
+          "expectancy_r": -0.0395,
+          "profit_factor": 0.843,
+          "total_return": -43.36,
+          "max_drawdown": 46.4
         }
       },
       "etf_subset_oos": {
-        "trades_count": 481,
-        "win_rate": 65.49,
-        "avg_win_r": 0.366,
-        "avg_loss_r": 0.588,
-        "payoff_ratio": 0.622,
-        "expectancy_r": 0.0366,
-        "profit_factor": 1.181,
-        "max_drawdown": 9.12,
-        "total_return": 13.61,
-        "cagr": 3.27,
-        "exposure_pct": 66.55,
-        "trades_per_month": 10.1,
-        "sharpe_trade": 0.699,
-        "t_stat_r": 1.392,
-        "p_value_r": 0.08227,
+        "trades_count": 825,
+        "win_rate": 65.94,
+        "avg_win_r": 0.382,
+        "avg_loss_r": 0.696,
+        "payoff_ratio": 0.548,
+        "expectancy_r": 0.0145,
+        "profit_factor": 1.061,
+        "max_drawdown": 20.54,
+        "total_return": 8.41,
+        "cagr": 1.02,
+        "exposure_pct": 58.58,
+        "trades_per_month": 8.62,
+        "sharpe_trade": 0.236,
+        "t_stat_r": 0.667,
+        "p_value_r": 0.25242,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 15360.93,
-        "total_dividends_usd": 1490.37,
+        "total_costs_usd": 26010.52,
+        "total_dividends_usd": 2509.67,
         "regimes": {
           "صعود": {
-            "trades": 202,
-            "win_rate": 66.3,
-            "expectancy_r": 0.073
+            "trades": 372,
+            "win_rate": 67.7,
+            "expectancy_r": 0.044
           },
           "تذبذب": {
-            "trades": 273,
-            "win_rate": 65.6,
-            "expectancy_r": 0.02
+            "trades": 444,
+            "win_rate": 65.3,
+            "expectancy_r": 0.006
           },
           "هبوط": {
-            "trades": 6,
-            "win_rate": 33.3,
-            "expectancy_r": -0.443
+            "trades": 9,
+            "win_rate": 22.2,
+            "expectancy_r": -0.763
           }
         }
       },
-      "deflated_sharpe_prob": 0.5024,
-      "classification": "تحتاج بيانات إضافية",
+      "classification": "مرفوضة",
       "classification_reasons": [
-        "توقع Walk-Forward (+0.009R) دون الحد (+0.05R)",
-        "Profit Factor خارج العينة (1.10) دون 1.15"
+        "توقع Walk-Forward (-0.010R) دون الحد (+0.05R)",
+        "Profit Factor خارج العينة (1.01) دون 1.15",
+        "أقصى انخفاض (28.9%) تجاوز السقف (18%)",
+        "التوقع يصبح غير موجب تحت 1.5x تكاليف (-0.016R)"
       ],
-      "bh_fdr_q_value": 0.32037
+      "bh_fdr_q_value": 0.97763,
+      "bonferroni_alpha": 0.000291,
+      "passes_bonferroni": false,
+      "deflated_sharpe_prob": 0.006,
+      "dsr_diagnostics": {
+        "sr_per_trade": 0.0046,
+        "sr_annualized": 0.072,
+        "luck_bar_per_trade": 0.0617,
+        "luck_bar_annualized": 0.962,
+        "null_luck_bar_annualized": 0.962,
+        "dsr_prob": 0.006,
+        "skewness": -0.336,
+        "kurtosis": 3.312,
+        "n_trials_used": 172,
+        "trial_sr_std_used": 0.0227,
+        "passes_dsr_95": false
+      },
+      "statistical_tier": "مرفوضة"
     },
     "EQ_VCP_CONSOLIDATION_1D": {
       "strategy_id": "EQ_VCP_CONSOLIDATION_1D",
@@ -3429,48 +3757,48 @@
       "risk_rules_ar": "وقف ضيق هيكلي أسفل القاعدة بمخاطرة 0.75% لكل صفقة.",
       "regimes_ar": "مناسبة: موجات الصعود المؤسسية. ضعيفة: أسواق التوزيع عالية التقلب.",
       "split_window": {
-        "dev": "2019-06-01 → 2022-12-31",
-        "wf_oos": "2023-01-01 → 2024-12-31 (4 folds, embargo 20d)",
-        "holdout_oos": "2025-01-01 → 2026-12-21",
-        "oos_calendar_days": 1450,
+        "dev": "2010-11-01 → 2018-12-31",
+        "wf_oos": "2019-01-01 → 2024-12-31 (6 folds, embargo 20d)",
+        "holdout_oos": "2025-01-01 → 2026-12-24",
+        "oos_calendar_days": 2914,
         "side_cost_bps": 11.0
       },
       "locked_params": {
-        "contraction_ratio": 0.9,
+        "contraction_ratio": 0.8,
         "atr_stop": 2.2,
         "target_r": 2.5
       },
       "trials_tested": 8,
       "neighbor_positive_ratio": 100.0,
       "dev_metrics": {
-        "trades_count": 114,
-        "win_rate": 50.0,
-        "avg_win_r": 1.626,
-        "avg_loss_r": 0.988,
-        "payoff_ratio": 1.645,
-        "expectancy_r": 0.3189,
-        "profit_factor": 1.645,
-        "max_drawdown": 8.12,
-        "total_return": 30.47,
-        "cagr": 7.7,
-        "exposure_pct": 30.18,
-        "trades_per_month": 2.65,
-        "sharpe_trade": 1.267,
-        "t_stat_r": 2.399,
-        "p_value_r": 0.00905,
-        "intrabar_conflicts": 0,
-        "total_costs_usd": 3700.54,
-        "total_dividends_usd": 3284.44,
+        "trades_count": 100,
+        "win_rate": 54.0,
+        "avg_win_r": 1.476,
+        "avg_loss_r": 0.985,
+        "payoff_ratio": 1.498,
+        "expectancy_r": 0.3438,
+        "profit_factor": 1.759,
+        "max_drawdown": 12.81,
+        "total_return": 28.73,
+        "cagr": 3.14,
+        "exposure_pct": 19.15,
+        "trades_per_month": 1.02,
+        "sharpe_trade": 0.892,
+        "t_stat_r": 2.549,
+        "p_value_r": 0.00616,
+        "intrabar_conflicts": 1,
+        "total_costs_usd": 3313.48,
+        "total_dividends_usd": 2198.05,
         "regimes": {
           "صعود": {
-            "trades": 90,
-            "win_rate": 54.4,
-            "expectancy_r": 0.455
+            "trades": 69,
+            "win_rate": 63.8,
+            "expectancy_r": 0.584
           },
           "تذبذب": {
-            "trades": 24,
-            "win_rate": 33.3,
-            "expectancy_r": -0.192
+            "trades": 31,
+            "win_rate": 32.3,
+            "expectancy_r": -0.19
           },
           "هبوط": {
             "trades": 0,
@@ -3480,34 +3808,34 @@
         }
       },
       "wf_oos_metrics": {
-        "trades_count": 34,
-        "win_rate": 47.06,
-        "avg_win_r": 1.674,
-        "avg_loss_r": 0.956,
-        "payoff_ratio": 1.752,
-        "expectancy_r": 0.282,
-        "profit_factor": 1.557,
-        "max_drawdown": 5.03,
-        "total_return": 7.23,
-        "cagr": 3.56,
-        "exposure_pct": 44.11,
-        "trades_per_month": 1.42,
-        "sharpe_trade": 0.791,
-        "t_stat_r": 1.118,
-        "p_value_r": 0.13581,
+        "trades_count": 66,
+        "win_rate": 42.42,
+        "avg_win_r": 1.954,
+        "avg_loss_r": 0.999,
+        "payoff_ratio": 1.955,
+        "expectancy_r": 0.2537,
+        "profit_factor": 1.441,
+        "max_drawdown": 7.47,
+        "total_return": 12.89,
+        "cagr": 2.04,
+        "exposure_pct": 26.75,
+        "trades_per_month": 0.92,
+        "sharpe_trade": 0.551,
+        "t_stat_r": 1.35,
+        "p_value_r": 0.09091,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 1124.91,
-        "total_dividends_usd": 751.91,
+        "total_costs_usd": 2163.91,
+        "total_dividends_usd": 936.86,
         "regimes": {
           "صعود": {
-            "trades": 16,
-            "win_rate": 43.8,
-            "expectancy_r": 0.053
+            "trades": 49,
+            "win_rate": 44.9,
+            "expectancy_r": 0.332
           },
           "تذبذب": {
-            "trades": 18,
-            "win_rate": 50.0,
-            "expectancy_r": 0.485
+            "trades": 17,
+            "win_rate": 35.3,
+            "expectancy_r": 0.029
           },
           "هبوط": {
             "trades": 0,
@@ -3519,43 +3847,43 @@
       "wf_folds": [
         {
           "fold": 1,
-          "train_end_before_embargo": "2022-12-12",
-          "oos_start": "2023-01-01",
-          "oos_end": "2023-07-02",
+          "train_end_before_embargo": "2018-12-12",
+          "oos_start": "2019-01-01",
+          "oos_end": "2020-01-01",
           "selected_params": {
             "contraction_ratio": 0.8,
-            "atr_stop": 1.8,
-            "target_r": 3.0
+            "atr_stop": 2.2,
+            "target_r": 2.5
           },
           "metrics": {
-            "trades_count": 4,
-            "win_rate": 25.0,
-            "avg_win_r": 2.687,
-            "avg_loss_r": 0.964,
-            "payoff_ratio": 2.786,
-            "expectancy_r": -0.0516,
-            "profit_factor": 0.929,
-            "max_drawdown": 2.15,
-            "total_return": -0.18,
-            "cagr": -0.37,
-            "exposure_pct": 14.29,
-            "trades_per_month": 0.67,
-            "sharpe_trade": -0.08,
-            "t_stat_r": -0.056,
-            "p_value_r": 0.52072,
+            "trades_count": 32,
+            "win_rate": 40.62,
+            "avg_win_r": 1.974,
+            "avg_loss_r": 1.019,
+            "payoff_ratio": 1.938,
+            "expectancy_r": 0.1971,
+            "profit_factor": 1.326,
+            "max_drawdown": 7.47,
+            "total_return": 4.62,
+            "cagr": 4.63,
+            "exposure_pct": 35.34,
+            "trades_per_month": 2.67,
+            "sharpe_trade": 0.722,
+            "t_stat_r": 0.722,
+            "p_value_r": 0.23799,
             "intrabar_conflicts": 0,
-            "total_costs_usd": 131.98,
-            "total_dividends_usd": 56.3,
+            "total_costs_usd": 1051.17,
+            "total_dividends_usd": 606.22,
             "regimes": {
               "صعود": {
-                "trades": 1,
-                "win_rate": 100.0,
-                "expectancy_r": 2.687
+                "trades": 22,
+                "win_rate": 40.9,
+                "expectancy_r": 0.224
               },
               "تذبذب": {
-                "trades": 3,
-                "win_rate": 0.0,
-                "expectancy_r": -0.964
+                "trades": 10,
+                "win_rate": 40.0,
+                "expectancy_r": 0.138
               },
               "هبوط": {
                 "trades": 0,
@@ -3567,43 +3895,43 @@
         },
         {
           "fold": 2,
-          "train_end_before_embargo": "2023-06-12",
-          "oos_start": "2023-07-02",
-          "oos_end": "2023-12-31",
+          "train_end_before_embargo": "2019-12-12",
+          "oos_start": "2020-01-01",
+          "oos_end": "2020-12-31",
           "selected_params": {
-            "contraction_ratio": 0.9,
+            "contraction_ratio": 0.8,
             "atr_stop": 2.2,
             "target_r": 2.5
           },
           "metrics": {
-            "trades_count": 19,
-            "win_rate": 52.63,
-            "avg_win_r": 1.532,
-            "avg_loss_r": 0.923,
-            "payoff_ratio": 1.66,
-            "expectancy_r": 0.3691,
-            "profit_factor": 1.844,
-            "max_drawdown": 4.86,
-            "total_return": 5.29,
-            "cagr": 10.89,
-            "exposure_pct": 44.51,
-            "trades_per_month": 3.18,
-            "sharpe_trade": 1.606,
-            "t_stat_r": 1.134,
-            "p_value_r": 0.13591,
+            "trades_count": 20,
+            "win_rate": 45.0,
+            "avg_win_r": 1.954,
+            "avg_loss_r": 0.977,
+            "payoff_ratio": 2.0,
+            "expectancy_r": 0.3419,
+            "profit_factor": 1.636,
+            "max_drawdown": 4.95,
+            "total_return": 5.12,
+            "cagr": 5.12,
+            "exposure_pct": 39.45,
+            "trades_per_month": 1.67,
+            "sharpe_trade": 0.979,
+            "t_stat_r": 0.979,
+            "p_value_r": 0.16998,
             "intrabar_conflicts": 0,
-            "total_costs_usd": 629.1,
-            "total_dividends_usd": 513.5,
+            "total_costs_usd": 648.17,
+            "total_dividends_usd": 274.34,
             "regimes": {
               "صعود": {
-                "trades": 9,
-                "win_rate": 33.3,
-                "expectancy_r": -0.455
+                "trades": 19,
+                "win_rate": 47.4,
+                "expectancy_r": 0.413
               },
               "تذبذب": {
-                "trades": 10,
-                "win_rate": 70.0,
-                "expectancy_r": 1.111
+                "trades": 1,
+                "win_rate": 0.0,
+                "expectancy_r": -1.0
               },
               "هبوط": {
                 "trades": 0,
@@ -3615,43 +3943,43 @@
         },
         {
           "fold": 3,
-          "train_end_before_embargo": "2023-12-12",
-          "oos_start": "2024-01-01",
-          "oos_end": "2024-07-01",
+          "train_end_before_embargo": "2020-12-11",
+          "oos_start": "2020-12-31",
+          "oos_end": "2021-12-31",
           "selected_params": {
-            "contraction_ratio": 0.9,
-            "atr_stop": 1.8,
-            "target_r": 3.0
+            "contraction_ratio": 0.8,
+            "atr_stop": 2.2,
+            "target_r": 2.5
           },
           "metrics": {
-            "trades_count": 6,
-            "win_rate": 66.67,
-            "avg_win_r": 1.857,
+            "trades_count": 8,
+            "win_rate": 50.0,
+            "avg_win_r": 1.747,
             "avg_loss_r": 1.0,
-            "payoff_ratio": 1.857,
-            "expectancy_r": 0.9044,
-            "profit_factor": 3.713,
-            "max_drawdown": 0.75,
-            "total_return": 4.1,
-            "cagr": 8.39,
-            "exposure_pct": 26.92,
-            "trades_per_month": 1.0,
-            "sharpe_trade": 1.845,
-            "t_stat_r": 1.302,
-            "p_value_r": 0.12483,
+            "payoff_ratio": 1.747,
+            "expectancy_r": 0.3735,
+            "profit_factor": 1.747,
+            "max_drawdown": 1.49,
+            "total_return": 2.21,
+            "cagr": 2.22,
+            "exposure_pct": 15.89,
+            "trades_per_month": 0.67,
+            "sharpe_trade": 0.679,
+            "t_stat_r": 0.679,
+            "p_value_r": 0.25957,
             "intrabar_conflicts": 0,
-            "total_costs_usd": 200.13,
-            "total_dividends_usd": 182.12,
+            "total_costs_usd": 266.22,
+            "total_dividends_usd": 0.0,
             "regimes": {
               "صعود": {
-                "trades": 3,
-                "win_rate": 66.7,
-                "expectancy_r": 0.968
+                "trades": 6,
+                "win_rate": 50.0,
+                "expectancy_r": 0.369
               },
               "تذبذب": {
-                "trades": 3,
-                "win_rate": 66.7,
-                "expectancy_r": 0.841
+                "trades": 2,
+                "win_rate": 50.0,
+                "expectancy_r": 0.386
               },
               "هبوط": {
                 "trades": 0,
@@ -3663,43 +3991,75 @@
         },
         {
           "fold": 4,
-          "train_end_before_embargo": "2024-06-11",
-          "oos_start": "2024-07-01",
-          "oos_end": "2024-12-31",
+          "train_end_before_embargo": "2021-12-11",
+          "oos_start": "2021-12-31",
+          "oos_end": "2022-12-31",
           "selected_params": {
-            "contraction_ratio": 0.9,
-            "atr_stop": 1.8,
-            "target_r": 3.0
+            "contraction_ratio": 0.8,
+            "atr_stop": 2.2,
+            "target_r": 2.5
           },
           "metrics": {
-            "trades_count": 5,
-            "win_rate": 20.0,
-            "avg_win_r": 1.356,
-            "avg_loss_r": 1.0,
-            "payoff_ratio": 1.356,
-            "expectancy_r": -0.5288,
-            "profit_factor": 0.339,
-            "max_drawdown": 2.97,
-            "total_return": -1.98,
-            "cagr": -3.93,
-            "exposure_pct": 17.58,
-            "trades_per_month": 0.84,
-            "sharpe_trade": -1.59,
-            "t_stat_r": -1.122,
-            "p_value_r": 0.83769,
+            "trades_count": 0,
+            "win_rate": 0.0,
+            "avg_win_r": 0.0,
+            "avg_loss_r": 0.0,
+            "payoff_ratio": 0.0,
+            "expectancy_r": 0.0,
+            "profit_factor": 0.0,
+            "max_drawdown": 0.0,
+            "total_return": 0.0,
+            "cagr": 0.0,
+            "exposure_pct": 0.0,
+            "trades_per_month": 0.0,
+            "sharpe_trade": 0.0,
+            "t_stat_r": 0.0,
+            "p_value_r": 1.0,
             "intrabar_conflicts": 0,
-            "total_costs_usd": 163.7,
+            "total_costs_usd": 0.0,
             "total_dividends_usd": 0.0,
+            "regimes": {}
+          }
+        },
+        {
+          "fold": 5,
+          "train_end_before_embargo": "2022-12-11",
+          "oos_start": "2022-12-31",
+          "oos_end": "2023-12-31",
+          "selected_params": {
+            "contraction_ratio": 0.8,
+            "atr_stop": 2.2,
+            "target_r": 2.5
+          },
+          "metrics": {
+            "trades_count": 6,
+            "win_rate": 33.33,
+            "avg_win_r": 2.239,
+            "avg_loss_r": 0.967,
+            "payoff_ratio": 2.315,
+            "expectancy_r": 0.1016,
+            "profit_factor": 1.158,
+            "max_drawdown": 2.14,
+            "total_return": 0.42,
+            "cagr": 0.42,
+            "exposure_pct": 13.97,
+            "trades_per_month": 0.5,
+            "sharpe_trade": 0.15,
+            "t_stat_r": 0.15,
+            "p_value_r": 0.4432,
+            "intrabar_conflicts": 0,
+            "total_costs_usd": 198.34,
+            "total_dividends_usd": 56.3,
             "regimes": {
               "صعود": {
-                "trades": 3,
-                "win_rate": 33.3,
-                "expectancy_r": -0.215
+                "trades": 2,
+                "win_rate": 50.0,
+                "expectancy_r": 0.636
               },
               "تذبذب": {
-                "trades": 2,
-                "win_rate": 0.0,
-                "expectancy_r": -1.0
+                "trades": 4,
+                "win_rate": 25.0,
+                "expectancy_r": -0.165
               },
               "هبوط": {
                 "trades": 0,
@@ -3708,37 +4068,69 @@
               }
             }
           }
+        },
+        {
+          "fold": 6,
+          "train_end_before_embargo": "2023-12-11",
+          "oos_start": "2023-12-31",
+          "oos_end": "2024-12-31",
+          "selected_params": {
+            "contraction_ratio": 0.8,
+            "atr_stop": 2.2,
+            "target_r": 2.5
+          },
+          "metrics": {
+            "trades_count": 0,
+            "win_rate": 0.0,
+            "avg_win_r": 0.0,
+            "avg_loss_r": 0.0,
+            "payoff_ratio": 0.0,
+            "expectancy_r": 0.0,
+            "profit_factor": 0.0,
+            "max_drawdown": 0.0,
+            "total_return": 0.0,
+            "cagr": 0.0,
+            "exposure_pct": 0.0,
+            "trades_per_month": 0.0,
+            "sharpe_trade": 0.0,
+            "t_stat_r": 0.0,
+            "p_value_r": 1.0,
+            "intrabar_conflicts": 0,
+            "total_costs_usd": 0.0,
+            "total_dividends_usd": 0.0,
+            "regimes": {}
+          }
         }
       ],
       "holdout_oos_metrics": {
-        "trades_count": 48,
-        "win_rate": 47.92,
-        "avg_win_r": 1.737,
-        "avg_loss_r": 0.98,
-        "payoff_ratio": 1.772,
-        "expectancy_r": 0.3217,
-        "profit_factor": 1.63,
-        "max_drawdown": 5.67,
-        "total_return": 11.95,
-        "cagr": 5.9,
-        "exposure_pct": 23.92,
-        "trades_per_month": 2.03,
-        "sharpe_trade": 1.093,
-        "t_stat_r": 1.533,
-        "p_value_r": 0.06601,
+        "trades_count": 19,
+        "win_rate": 73.68,
+        "avg_win_r": 1.426,
+        "avg_loss_r": 0.988,
+        "payoff_ratio": 1.443,
+        "expectancy_r": 0.7909,
+        "profit_factor": 4.041,
+        "max_drawdown": 1.5,
+        "total_return": 11.8,
+        "cagr": 5.81,
+        "exposure_pct": 14.4,
+        "trades_per_month": 0.8,
+        "sharpe_trade": 1.952,
+        "t_stat_r": 2.744,
+        "p_value_r": 0.00667,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 1533.32,
-        "total_dividends_usd": 705.8,
+        "total_costs_usd": 613.67,
+        "total_dividends_usd": 105.06,
         "regimes": {
           "صعود": {
-            "trades": 38,
-            "win_rate": 44.7,
-            "expectancy_r": 0.264
+            "trades": 17,
+            "win_rate": 82.4,
+            "expectancy_r": 1.002
           },
           "تذبذب": {
-            "trades": 10,
-            "win_rate": 60.0,
-            "expectancy_r": 0.541
+            "trades": 2,
+            "win_rate": 0.0,
+            "expectancy_r": -1.0
           },
           "هبوط": {
             "trades": 0,
@@ -3748,34 +4140,34 @@
         }
       },
       "combined_oos_metrics": {
-        "trades_count": 82,
-        "win_rate": 47.56,
-        "avg_win_r": 1.711,
-        "avg_loss_r": 0.97,
-        "payoff_ratio": 1.764,
-        "expectancy_r": 0.3053,
-        "profit_factor": 1.6,
-        "max_drawdown": 5.67,
-        "total_return": 20.05,
-        "cagr": 4.71,
-        "exposure_pct": 39.17,
-        "trades_per_month": 1.72,
-        "sharpe_trade": 0.955,
-        "t_stat_r": 1.904,
-        "p_value_r": 0.03026,
+        "trades_count": 85,
+        "win_rate": 49.41,
+        "avg_win_r": 1.778,
+        "avg_loss_r": 0.998,
+        "payoff_ratio": 1.782,
+        "expectancy_r": 0.3738,
+        "profit_factor": 1.74,
+        "max_drawdown": 7.47,
+        "total_return": 26.21,
+        "cagr": 2.96,
+        "exposure_pct": 25.29,
+        "trades_per_month": 0.89,
+        "sharpe_trade": 0.824,
+        "t_stat_r": 2.327,
+        "p_value_r": 0.01119,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 2658.23,
-        "total_dividends_usd": 1457.72,
+        "total_costs_usd": 2777.58,
+        "total_dividends_usd": 1041.92,
         "regimes": {
           "صعود": {
-            "trades": 54,
-            "win_rate": 44.4,
-            "expectancy_r": 0.202
+            "trades": 66,
+            "win_rate": 54.5,
+            "expectancy_r": 0.504
           },
           "تذبذب": {
-            "trades": 28,
-            "win_rate": 53.6,
-            "expectancy_r": 0.505
+            "trades": 19,
+            "win_rate": 31.6,
+            "expectancy_r": -0.08
           },
           "هبوط": {
             "trades": 0,
@@ -3788,60 +4180,60 @@
         "1.0x": {
           "side_cost_bps": 11.0,
           "round_trip_bps": 22.0,
-          "trades_count": 90,
-          "expectancy_r": 0.406,
-          "profit_factor": 1.873,
-          "total_return": 30.81,
-          "max_drawdown": 5.67
+          "trades_count": 84,
+          "expectancy_r": 0.3517,
+          "profit_factor": 1.688,
+          "total_return": 24.14,
+          "max_drawdown": 7.47
         },
         "1.5x": {
           "side_cost_bps": 16.5,
           "round_trip_bps": 33.0,
-          "trades_count": 90,
-          "expectancy_r": 0.3798,
-          "profit_factor": 1.816,
-          "total_return": 28.55,
-          "max_drawdown": 6.18
+          "trades_count": 84,
+          "expectancy_r": 0.3053,
+          "profit_factor": 1.598,
+          "total_return": 20.61,
+          "max_drawdown": 7.46
         },
         "2.0x": {
           "side_cost_bps": 22.0,
           "round_trip_bps": 44.0,
-          "trades_count": 90,
-          "expectancy_r": 0.3347,
-          "profit_factor": 1.718,
-          "total_return": 24.75,
-          "max_drawdown": 6.24
+          "trades_count": 84,
+          "expectancy_r": 0.2811,
+          "profit_factor": 1.55,
+          "total_return": 18.81,
+          "max_drawdown": 7.45
         }
       },
       "etf_subset_oos": {
-        "trades_count": 52,
+        "trades_count": 46,
         "win_rate": 50.0,
-        "avg_win_r": 1.678,
-        "avg_loss_r": 0.98,
-        "payoff_ratio": 1.712,
-        "expectancy_r": 0.3489,
-        "profit_factor": 1.712,
-        "max_drawdown": 4.75,
-        "total_return": 14.21,
-        "cagr": 3.4,
-        "exposure_pct": 34.28,
-        "trades_per_month": 1.09,
-        "sharpe_trade": 0.864,
-        "t_stat_r": 1.722,
-        "p_value_r": 0.04554,
+        "avg_win_r": 1.691,
+        "avg_loss_r": 0.999,
+        "payoff_ratio": 1.692,
+        "expectancy_r": 0.3457,
+        "profit_factor": 1.692,
+        "max_drawdown": 5.14,
+        "total_return": 12.36,
+        "cagr": 1.47,
+        "exposure_pct": 19.15,
+        "trades_per_month": 0.48,
+        "sharpe_trade": 0.574,
+        "t_stat_r": 1.622,
+        "p_value_r": 0.05588,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 1712.22,
-        "total_dividends_usd": 1107.69,
+        "total_costs_usd": 1519.42,
+        "total_dividends_usd": 504.19,
         "regimes": {
           "صعود": {
-            "trades": 35,
-            "win_rate": 45.7,
-            "expectancy_r": 0.196
+            "trades": 37,
+            "win_rate": 54.1,
+            "expectancy_r": 0.442
           },
           "تذبذب": {
-            "trades": 17,
-            "win_rate": 58.8,
-            "expectancy_r": 0.663
+            "trades": 9,
+            "win_rate": 33.3,
+            "expectancy_r": -0.049
           },
           "هبوط": {
             "trades": 0,
@@ -3850,12 +4242,28 @@
           }
         }
       },
-      "deflated_sharpe_prob": 0.7551,
       "classification": "مقبولة للمتابعة التجريبية",
       "classification_reasons": [
         "اجتازت جميع معايير القبول المسبقة خارج العينة وحساسية التكاليف وثبات المعلمات وتغطية البيانات."
       ],
-      "bh_fdr_q_value": 0.27528
+      "bh_fdr_q_value": 0.06714,
+      "bonferroni_alpha": 0.000291,
+      "passes_bonferroni": false,
+      "deflated_sharpe_prob": 0.3459,
+      "dsr_diagnostics": {
+        "sr_per_trade": 0.2524,
+        "sr_annualized": 0.824,
+        "luck_bar_per_trade": 0.2946,
+        "luck_bar_annualized": 0.962,
+        "null_luck_bar_annualized": 0.962,
+        "dsr_prob": 0.3459,
+        "skewness": 0.218,
+        "kurtosis": 1.33,
+        "n_trials_used": 172,
+        "trial_sr_std_used": 0.1085,
+        "passes_dsr_95": false
+      },
+      "statistical_tier": "متابعة تجريبية فقط (Paper Only — DSR < 0.95)"
     },
     "EQ_TREND_BREAKOUT_4H": {
       "strategy_id": "EQ_TREND_BREAKOUT_4H",
@@ -4285,7 +4693,6 @@
           }
         }
       },
-      "deflated_sharpe_prob": 0.0266,
       "classification": "مرفوضة",
       "classification_reasons": [
         "توقع Walk-Forward (-0.018R) دون الحد (+0.05R)",
@@ -4293,7 +4700,24 @@
         "التوقع يصبح غير موجب تحت 1.5x تكاليف (-0.027R)",
         "ثبات المعلمات ضعيف (0% موجبة فقط)"
       ],
-      "bh_fdr_q_value": 1.0
+      "bh_fdr_q_value": 1.0,
+      "bonferroni_alpha": 0.000291,
+      "passes_bonferroni": false,
+      "deflated_sharpe_prob": 0.0003,
+      "dsr_diagnostics": {
+        "sr_per_trade": -0.0342,
+        "sr_annualized": -0.543,
+        "luck_bar_per_trade": 0.1301,
+        "luck_bar_annualized": 2.07,
+        "null_luck_bar_annualized": 2.07,
+        "dsr_prob": 0.0003,
+        "skewness": 0.433,
+        "kurtosis": 8.457,
+        "n_trials_used": 172,
+        "trial_sr_std_used": 0.0479,
+        "passes_dsr_95": false
+      },
+      "statistical_tier": "مرفوضة"
     },
     "EQ_PULLBACK_VWAP_1H": {
       "strategy_id": "EQ_PULLBACK_VWAP_1H",
@@ -4723,7 +5147,6 @@
           }
         }
       },
-      "deflated_sharpe_prob": 0.0574,
       "classification": "مرفوضة",
       "classification_reasons": [
         "توقع Walk-Forward (-0.000R) دون الحد (+0.05R)",
@@ -4733,7 +5156,24 @@
         "التوقع يصبح غير موجب تحت 1.5x تكاليف (-0.048R)",
         "ثبات المعلمات ضعيف (17% موجبة فقط)"
       ],
-      "bh_fdr_q_value": 0.97763
+      "bh_fdr_q_value": 0.97763,
+      "bonferroni_alpha": 0.000291,
+      "passes_bonferroni": false,
+      "deflated_sharpe_prob": 0.0013,
+      "dsr_diagnostics": {
+        "sr_per_trade": -0.0229,
+        "sr_annualized": -0.298,
+        "luck_bar_per_trade": 0.1592,
+        "luck_bar_annualized": 2.07,
+        "null_luck_bar_annualized": 2.07,
+        "dsr_prob": 0.0013,
+        "skewness": 2.627,
+        "kurtosis": 27.919,
+        "n_trials_used": 172,
+        "trial_sr_std_used": 0.0586,
+        "passes_dsr_95": false
+      },
+      "statistical_tier": "مرفوضة"
     },
     "EQ_ORB_MOMENTUM_15M": {
       "strategy_id": "EQ_ORB_MOMENTUM_15M",
@@ -5069,7 +5509,6 @@
           }
         }
       },
-      "deflated_sharpe_prob": 0.0101,
       "classification": "مرفوضة",
       "classification_reasons": [
         "تغطية بيانات خارج العينة غير كافية (50 يومًا فقط < 180 يومًا المطلوب لاختبار أنظمة سوق متعددة)",
@@ -5080,7 +5519,24 @@
         "التوقع يصبح غير موجب تحت 1.5x تكاليف (-0.196R)",
         "ثبات المعلمات ضعيف (0% موجبة فقط)"
       ],
-      "bh_fdr_q_value": 1.0
+      "bh_fdr_q_value": 1.0,
+      "bonferroni_alpha": 0.000291,
+      "passes_bonferroni": false,
+      "deflated_sharpe_prob": 0.0002,
+      "dsr_diagnostics": {
+        "sr_per_trade": -0.2058,
+        "sr_annualized": -4.125,
+        "luck_bar_per_trade": 0.3662,
+        "luck_bar_annualized": 7.34,
+        "null_luck_bar_annualized": 7.34,
+        "dsr_prob": 0.0002,
+        "skewness": 1.622,
+        "kurtosis": 6.481,
+        "n_trials_used": 172,
+        "trial_sr_std_used": 0.1348,
+        "passes_dsr_95": false
+      },
+      "statistical_tier": "مرفوضة"
     }
   },
   "portfolio": {
@@ -5090,124 +5546,124 @@
       "EQ_VCP_CONSOLIDATION_1D"
     ],
     "selection_note": "الاستراتيجيات المقبولة للمتابعة التجريبية فقط",
-    "candidate_signals_total": 735,
-    "executed_trades_total": 253,
+    "candidate_signals_total": 1021,
+    "executed_trades_total": 384,
     "rejected_by_constraints": {
-      "duplicate_symbol": 21,
-      "max_open_positions": 332,
+      "duplicate_symbol": 24,
+      "max_open_positions": 302,
       "max_portfolio_heat": 0,
-      "max_market_exposure": 108,
-      "correlation_limit": 21,
+      "max_market_exposure": 283,
+      "correlation_limit": 28,
       "insufficient_cash": 0
     },
     "wf_oos": {
-      "trades_count": 139,
-      "win_rate": 43.88,
-      "avg_win_r": 1.496,
-      "avg_loss_r": 0.719,
-      "payoff_ratio": 2.081,
-      "expectancy_r": 0.2531,
-      "profit_factor": 1.628,
-      "max_drawdown": 11.53,
-      "total_return": 29.07,
-      "cagr": 13.62,
-      "exposure_pct": 98.63,
-      "trades_per_month": 5.8,
-      "sharpe_trade": 1.415,
-      "t_stat_r": 2.001,
-      "p_value_r": 0.0237,
+      "trades_count": 279,
+      "win_rate": 46.59,
+      "avg_win_r": 1.231,
+      "avg_loss_r": 0.745,
+      "payoff_ratio": 1.651,
+      "expectancy_r": 0.1755,
+      "profit_factor": 1.441,
+      "max_drawdown": 10.89,
+      "total_return": 42.4,
+      "cagr": 19.35,
+      "exposure_pct": 100.0,
+      "trades_per_month": 11.63,
+      "sharpe_trade": 1.57,
+      "t_stat_r": 2.22,
+      "p_value_r": 0.01362,
       "intrabar_conflicts": 0,
-      "total_costs_usd": 4324.37,
-      "total_dividends_usd": 1086.66,
+      "total_costs_usd": 8442.64,
+      "total_dividends_usd": 3200.2,
       "regimes": {
         "صعود": {
-          "trades": 87,
-          "win_rate": 48.3,
-          "expectancy_r": 0.429
+          "trades": 165,
+          "win_rate": 46.7,
+          "expectancy_r": 0.19
         },
         "تذبذب": {
-          "trades": 51,
-          "win_rate": 35.3,
-          "expectancy_r": -0.043
+          "trades": 112,
+          "win_rate": 45.5,
+          "expectancy_r": 0.155
         },
         "هبوط": {
-          "trades": 1,
+          "trades": 2,
           "win_rate": 100.0,
-          "expectancy_r": 0.061
+          "expectancy_r": 0.077
         }
       }
     },
     "holdout_oos": {
-      "trades_count": 114,
-      "win_rate": 39.47,
-      "avg_win_r": 1.313,
-      "avg_loss_r": 0.737,
-      "payoff_ratio": 1.781,
-      "expectancy_r": 0.0722,
-      "profit_factor": 1.162,
-      "max_drawdown": 9.83,
-      "total_return": 5.66,
-      "cagr": 2.88,
-      "exposure_pct": 85.75,
-      "trades_per_month": 4.89,
-      "sharpe_trade": 0.38,
-      "t_stat_r": 0.53,
-      "p_value_r": 0.29868,
+      "trades_count": 105,
+      "win_rate": 43.81,
+      "avg_win_r": 1.286,
+      "avg_loss_r": 0.681,
+      "payoff_ratio": 1.889,
+      "expectancy_r": 0.1808,
+      "profit_factor": 1.473,
+      "max_drawdown": 7.19,
+      "total_return": 14.6,
+      "cagr": 7.27,
+      "exposure_pct": 88.15,
+      "trades_per_month": 4.51,
+      "sharpe_trade": 0.921,
+      "t_stat_r": 1.283,
+      "p_value_r": 0.10114,
       "intrabar_conflicts": 0,
-      "total_costs_usd": 3746.49,
-      "total_dividends_usd": 1015.46,
+      "total_costs_usd": 3238.92,
+      "total_dividends_usd": 1507.13,
       "regimes": {
         "صعود": {
-          "trades": 63,
-          "win_rate": 38.1,
-          "expectancy_r": -0.009
+          "trades": 62,
+          "win_rate": 41.9,
+          "expectancy_r": 0.037
         },
         "تذبذب": {
-          "trades": 49,
-          "win_rate": 42.9,
-          "expectancy_r": 0.201
+          "trades": 40,
+          "win_rate": 50.0,
+          "expectancy_r": 0.473
         },
         "هبوط": {
-          "trades": 2,
+          "trades": 3,
           "win_rate": 0.0,
-          "expectancy_r": -0.534
+          "expectancy_r": -0.73
         }
       }
     },
     "combined_oos": {
-      "trades_count": 253,
-      "win_rate": 41.9,
-      "avg_win_r": 1.418,
+      "trades_count": 384,
+      "win_rate": 45.83,
+      "avg_win_r": 1.245,
       "avg_loss_r": 0.727,
-      "payoff_ratio": 1.95,
-      "expectancy_r": 0.1716,
-      "profit_factor": 1.406,
-      "max_drawdown": 11.53,
-      "total_return": 36.38,
-      "cagr": 8.19,
-      "exposure_pct": 92.22,
-      "trades_per_month": 5.35,
-      "sharpe_trade": 0.932,
-      "t_stat_r": 1.85,
-      "p_value_r": 0.03272,
+      "payoff_ratio": 1.713,
+      "expectancy_r": 0.1769,
+      "profit_factor": 1.449,
+      "max_drawdown": 10.89,
+      "total_return": 63.19,
+      "cagr": 13.23,
+      "exposure_pct": 100.0,
+      "trades_per_month": 8.12,
+      "sharpe_trade": 1.29,
+      "t_stat_r": 2.562,
+      "p_value_r": 0.0054,
       "intrabar_conflicts": 0,
-      "total_costs_usd": 8070.86,
-      "total_dividends_usd": 2102.13,
+      "total_costs_usd": 11681.56,
+      "total_dividends_usd": 4707.33,
       "regimes": {
         "صعود": {
-          "trades": 150,
-          "win_rate": 44.0,
-          "expectancy_r": 0.245
+          "trades": 227,
+          "win_rate": 45.4,
+          "expectancy_r": 0.148
         },
         "تذبذب": {
-          "trades": 100,
-          "win_rate": 39.0,
-          "expectancy_r": 0.077
+          "trades": 152,
+          "win_rate": 46.7,
+          "expectancy_r": 0.239
         },
         "هبوط": {
-          "trades": 3,
-          "win_rate": 33.3,
-          "expectancy_r": -0.336
+          "trades": 5,
+          "win_rate": 40.0,
+          "expectancy_r": -0.407
         }
       }
     },
@@ -5217,1016 +5673,1540 @@
         "equity": 100000.0
       },
       {
+        "date": "2019-03-01",
+        "equity": 99586.11
+      },
+      {
+        "date": "2019-03-06",
+        "equity": 98839.22
+      },
+      {
+        "date": "2019-03-07",
+        "equity": 98428.07
+      },
+      {
+        "date": "2019-03-22",
+        "equity": 98411.43
+      },
+      {
+        "date": "2019-04-10",
+        "equity": 99056.46
+      },
+      {
+        "date": "2019-04-23",
+        "equity": 98830.27
+      },
+      {
+        "date": "2019-04-25",
+        "equity": 98243.09
+      },
+      {
+        "date": "2019-04-26",
+        "equity": 99493.45
+      },
+      {
+        "date": "2019-04-30",
+        "equity": 98415.42
+      },
+      {
+        "date": "2019-05-07",
+        "equity": 98072.58
+      },
+      {
+        "date": "2019-05-09",
+        "equity": 97370.89
+      },
+      {
+        "date": "2019-05-10",
+        "equity": 98094.45
+      },
+      {
+        "date": "2019-05-28",
+        "equity": 97876.85
+      },
+      {
+        "date": "2019-07-01",
+        "equity": 98403.67
+      },
+      {
+        "date": "2019-07-05",
+        "equity": 98911.02
+      },
+      {
+        "date": "2019-07-24",
+        "equity": 98950.65
+      },
+      {
+        "date": "2019-07-24",
+        "equity": 98286.96
+      },
+      {
+        "date": "2019-07-31",
+        "equity": 98809.08
+      },
+      {
+        "date": "2019-07-31",
+        "equity": 98313.38
+      },
+      {
+        "date": "2019-08-01",
+        "equity": 97618.17
+      },
+      {
+        "date": "2019-09-05",
+        "equity": 98008.62
+      },
+      {
+        "date": "2019-09-09",
+        "equity": 98839.48
+      },
+      {
+        "date": "2019-09-20",
+        "equity": 99189.46
+      },
+      {
+        "date": "2019-10-01",
+        "equity": 98981.53
+      },
+      {
+        "date": "2019-10-02",
+        "equity": 99019.67
+      },
+      {
+        "date": "2019-10-31",
+        "equity": 100602.04
+      },
+      {
+        "date": "2019-11-19",
+        "equity": 100025.34
+      },
+      {
+        "date": "2019-11-29",
+        "equity": 100076.6
+      },
+      {
+        "date": "2019-12-03",
+        "equity": 101195.81
+      },
+      {
+        "date": "2019-12-03",
+        "equity": 101199.71
+      },
+      {
+        "date": "2019-12-03",
+        "equity": 100862.29
+      },
+      {
+        "date": "2019-12-03",
+        "equity": 100468.59
+      },
+      {
+        "date": "2020-01-24",
+        "equity": 100586.9
+      },
+      {
+        "date": "2020-01-27",
+        "equity": 102640.68
+      },
+      {
+        "date": "2020-01-27",
+        "equity": 103648.48
+      },
+      {
+        "date": "2020-01-27",
+        "equity": 103799.8
+      },
+      {
+        "date": "2020-01-27",
+        "equity": 103195.73
+      },
+      {
+        "date": "2020-01-31",
+        "equity": 102620.98
+      },
+      {
+        "date": "2020-02-04",
+        "equity": 102361.48
+      },
+      {
+        "date": "2020-02-21",
+        "equity": 102749.21
+      },
+      {
+        "date": "2020-02-21",
+        "equity": 102723.38
+      },
+      {
+        "date": "2020-02-21",
+        "equity": 103593.78
+      },
+      {
+        "date": "2020-02-24",
+        "equity": 102869.95
+      },
+      {
+        "date": "2020-02-25",
+        "equity": 102894.53
+      },
+      {
+        "date": "2020-02-25",
+        "equity": 102755.87
+      },
+      {
+        "date": "2020-02-28",
+        "equity": 103156.12
+      },
+      {
+        "date": "2020-06-11",
+        "equity": 102382.45
+      },
+      {
+        "date": "2020-06-11",
+        "equity": 101649.3
+      },
+      {
+        "date": "2020-06-12",
+        "equity": 101004.28
+      },
+      {
+        "date": "2020-06-15",
+        "equity": 101105.99
+      },
+      {
+        "date": "2020-07-13",
+        "equity": 102746.02
+      },
+      {
+        "date": "2020-07-23",
+        "equity": 102931.49
+      },
+      {
+        "date": "2020-07-23",
+        "equity": 103725.14
+      },
+      {
+        "date": "2020-07-27",
+        "equity": 103269.34
+      },
+      {
+        "date": "2020-08-11",
+        "equity": 103366.91
+      },
+      {
+        "date": "2020-08-21",
+        "equity": 104567.08
+      },
+      {
+        "date": "2020-09-03",
+        "equity": 105693.5
+      },
+      {
+        "date": "2020-09-03",
+        "equity": 107024.53
+      },
+      {
+        "date": "2020-09-03",
+        "equity": 108407.16
+      },
+      {
+        "date": "2020-09-04",
+        "equity": 107631.91
+      },
+      {
+        "date": "2020-09-04",
+        "equity": 107090.65
+      },
+      {
+        "date": "2020-10-28",
+        "equity": 107690.5
+      },
+      {
+        "date": "2020-10-28",
+        "equity": 106822.46
+      },
+      {
+        "date": "2020-10-28",
+        "equity": 106258.04
+      },
+      {
+        "date": "2020-10-29",
+        "equity": 106228.99
+      },
+      {
+        "date": "2020-10-29",
+        "equity": 105567.4
+      },
+      {
+        "date": "2020-11-24",
+        "equity": 105004.83
+      },
+      {
+        "date": "2020-12-11",
+        "equity": 106115.03
+      },
+      {
+        "date": "2020-12-21",
+        "equity": 105937.82
+      },
+      {
+        "date": "2020-12-22",
+        "equity": 105358.0
+      },
+      {
+        "date": "2021-01-04",
+        "equity": 107334.56
+      },
+      {
+        "date": "2021-01-04",
+        "equity": 107408.78
+      },
+      {
+        "date": "2021-01-05",
+        "equity": 107180.43
+      },
+      {
+        "date": "2021-01-27",
+        "equity": 107635.36
+      },
+      {
+        "date": "2021-01-27",
+        "equity": 108421.14
+      },
+      {
+        "date": "2021-01-27",
+        "equity": 108286.95
+      },
+      {
+        "date": "2021-01-29",
+        "equity": 108198.62
+      },
+      {
+        "date": "2021-02-22",
+        "equity": 108120.68
+      },
+      {
+        "date": "2021-02-23",
+        "equity": 108883.75
+      },
+      {
+        "date": "2021-02-23",
+        "equity": 108072.26
+      },
+      {
+        "date": "2021-03-05",
+        "equity": 107713.8
+      },
+      {
+        "date": "2021-03-18",
+        "equity": 109611.78
+      },
+      {
+        "date": "2021-03-23",
+        "equity": 110249.36
+      },
+      {
+        "date": "2021-03-24",
+        "equity": 109441.51
+      },
+      {
+        "date": "2021-04-07",
+        "equity": 109373.69
+      },
+      {
+        "date": "2021-05-04",
+        "equity": 110041.75
+      },
+      {
+        "date": "2021-05-06",
+        "equity": 109849.88
+      },
+      {
+        "date": "2021-05-10",
+        "equity": 109883.45
+      },
+      {
+        "date": "2021-05-10",
+        "equity": 109063.15
+      },
+      {
+        "date": "2021-05-12",
+        "equity": 110343.58
+      },
+      {
+        "date": "2021-05-13",
+        "equity": 109682.03
+      },
+      {
+        "date": "2021-05-19",
+        "equity": 108874.34
+      },
+      {
+        "date": "2021-06-03",
+        "equity": 110620.48
+      },
+      {
+        "date": "2021-06-11",
+        "equity": 110842.42
+      },
+      {
+        "date": "2021-06-14",
+        "equity": 110194.84
+      },
+      {
+        "date": "2021-07-06",
+        "equity": 111693.43
+      },
+      {
+        "date": "2021-07-06",
+        "equity": 113070.91
+      },
+      {
+        "date": "2021-07-07",
+        "equity": 112859.25
+      },
+      {
+        "date": "2021-07-15",
+        "equity": 114795.9
+      },
+      {
+        "date": "2021-07-19",
+        "equity": 115073.38
+      },
+      {
+        "date": "2021-07-19",
+        "equity": 114847.92
+      },
+      {
+        "date": "2021-07-19",
+        "equity": 115128.57
+      },
+      {
+        "date": "2021-08-03",
+        "equity": 114265.1
+      },
+      {
+        "date": "2021-08-18",
+        "equity": 113661.62
+      },
+      {
+        "date": "2021-08-19",
+        "equity": 113502.06
+      },
+      {
+        "date": "2021-08-25",
+        "equity": 116313.69
+      },
+      {
+        "date": "2021-09-10",
+        "equity": 117236.71
+      },
+      {
+        "date": "2021-09-10",
+        "equity": 116935.21
+      },
+      {
+        "date": "2021-09-13",
+        "equity": 116844.43
+      },
+      {
+        "date": "2021-09-20",
+        "equity": 116901.99
+      },
+      {
+        "date": "2021-09-20",
+        "equity": 116326.79
+      },
+      {
+        "date": "2021-09-20",
+        "equity": 115859.21
+      },
+      {
+        "date": "2021-09-24",
+        "equity": 115523.59
+      },
+      {
+        "date": "2021-11-09",
+        "equity": 115960.85
+      },
+      {
+        "date": "2021-11-18",
+        "equity": 115714.71
+      },
+      {
+        "date": "2021-11-19",
+        "equity": 116391.59
+      },
+      {
+        "date": "2021-12-01",
+        "equity": 116006.75
+      },
+      {
+        "date": "2021-12-06",
+        "equity": 118028.12
+      },
+      {
+        "date": "2021-12-08",
+        "equity": 117801.44
+      },
+      {
+        "date": "2021-12-17",
+        "equity": 120146.27
+      },
+      {
+        "date": "2021-12-20",
+        "equity": 121282.53
+      },
+      {
+        "date": "2021-12-20",
+        "equity": 120352.12
+      },
+      {
+        "date": "2021-12-20",
+        "equity": 119865.17
+      },
+      {
+        "date": "2022-01-04",
+        "equity": 120032.01
+      },
+      {
+        "date": "2022-01-06",
+        "equity": 119478.14
+      },
+      {
+        "date": "2022-01-24",
+        "equity": 119988.4
+      },
+      {
+        "date": "2022-01-24",
+        "equity": 119857.79
+      },
+      {
+        "date": "2022-01-24",
+        "equity": 119355.98
+      },
+      {
+        "date": "2022-01-28",
+        "equity": 120534.35
+      },
+      {
+        "date": "2022-02-15",
+        "equity": 120724.38
+      },
+      {
+        "date": "2022-02-22",
+        "equity": 121118.05
+      },
+      {
+        "date": "2022-02-22",
+        "equity": 121177.45
+      },
+      {
+        "date": "2022-04-11",
+        "equity": 120268.62
+      },
+      {
+        "date": "2022-04-13",
+        "equity": 120770.32
+      },
+      {
+        "date": "2022-04-13",
+        "equity": 120675.0
+      },
+      {
+        "date": "2022-04-13",
+        "equity": 120220.45
+      },
+      {
+        "date": "2022-12-05",
+        "equity": 119318.8
+      },
+      {
+        "date": "2022-12-07",
+        "equity": 119197.04
+      },
+      {
+        "date": "2022-12-07",
+        "equity": 118779.05
+      },
+      {
+        "date": "2022-12-07",
+        "equity": 118383.7
+      },
+      {
         "date": "2023-01-18",
-        "equity": 99720.24
+        "equity": 118052.51
       },
       {
         "date": "2023-02-09",
-        "equity": 100365.82
+        "equity": 118816.77
       },
       {
         "date": "2023-02-10",
-        "equity": 101119.75
+        "equity": 119709.3
       },
       {
         "date": "2023-02-13",
-        "equity": 101458.76
+        "equity": 120110.63
       },
       {
         "date": "2023-02-13",
-        "equity": 101629.3
+        "equity": 120312.52
+      },
+      {
+        "date": "2023-02-13",
+        "equity": 119427.13
       },
       {
         "date": "2023-02-22",
-        "equity": 102704.93
-      },
-      {
-        "date": "2023-02-22",
-        "equity": 101910.35
+        "equity": 118493.4
       },
       {
         "date": "2023-02-24",
-        "equity": 101148.13
+        "equity": 117597.7
       },
       {
         "date": "2023-03-03",
-        "equity": 100385.91
+        "equity": 116701.99
       },
       {
         "date": "2023-03-03",
-        "equity": 99623.69
+        "equity": 115806.29
+      },
+      {
+        "date": "2023-03-03",
+        "equity": 114910.58
       },
       {
         "date": "2023-03-04",
-        "equity": 100485.42
+        "equity": 115930.74
       },
       {
         "date": "2023-03-10",
-        "equity": 100014.47
+        "equity": 115387.4
       },
       {
         "date": "2023-04-20",
-        "equity": 100161.73
+        "equity": 115557.29
       },
       {
         "date": "2023-04-21",
-        "equity": 100374.95
+        "equity": 115646.63
       },
       {
         "date": "2023-04-25",
-        "equity": 100310.74
+        "equity": 115572.56
       },
       {
         "date": "2023-04-25",
-        "equity": 100715.0
+        "equity": 116038.95
       },
       {
         "date": "2023-05-02",
-        "equity": 99959.64
+        "equity": 115168.66
       },
       {
         "date": "2023-05-17",
-        "equity": 99557.58
+        "equity": 114704.81
       },
       {
-        "date": "2023-05-17",
-        "equity": 99100.61
-      },
-      {
-        "date": "2023-05-22",
-        "equity": 98800.36
+        "date": "2023-05-18",
+        "equity": 114111.36
       },
       {
         "date": "2023-05-23",
-        "equity": 101196.35
+        "equity": 116897.01
+      },
+      {
+        "date": "2023-05-23",
+        "equity": 116467.7
       },
       {
         "date": "2023-05-30",
-        "equity": 102319.06
-      },
-      {
-        "date": "2023-06-06",
-        "equity": 101830.7
+        "equity": 117773.44
       },
       {
         "date": "2023-06-07",
-        "equity": 103003.08
+        "equity": 119124.21
       },
       {
         "date": "2023-06-10",
-        "equity": 103662.53
+        "equity": 119883.26
       },
       {
         "date": "2023-06-21",
-        "equity": 103561.69
+        "equity": 119766.64
       },
       {
         "date": "2023-06-26",
-        "equity": 104950.79
+        "equity": 121367.1
       },
       {
         "date": "2023-06-26",
-        "equity": 105405.69
+        "equity": 121890.64
       },
       {
         "date": "2023-07-10",
-        "equity": 104615.14
+        "equity": 120976.46
       },
       {
         "date": "2023-07-15",
-        "equity": 103824.6
+        "equity": 120062.28
       },
       {
         "date": "2023-07-20",
-        "equity": 105261.64
-      },
-      {
-        "date": "2023-07-20",
-        "equity": 104964.27
+        "equity": 121716.37
       },
       {
         "date": "2023-07-24",
-        "equity": 104810.09
+        "equity": 121538.06
       },
       {
         "date": "2023-08-04",
-        "equity": 104793.0
+        "equity": 121518.3
+      },
+      {
+        "date": "2023-08-04",
+        "equity": 120584.54
       },
       {
         "date": "2023-08-05",
-        "equity": 104006.93
+        "equity": 119673.01
       },
       {
         "date": "2023-08-15",
-        "equity": 104823.13
+        "equity": 120616.86
       },
       {
         "date": "2023-08-15",
-        "equity": 104037.06
+        "equity": 119705.33
       },
       {
         "date": "2023-08-17",
-        "equity": 104021.09
+        "equity": 119686.86
       },
       {
         "date": "2023-09-12",
-        "equity": 103499.59
+        "equity": 118974.76
       },
       {
-        "date": "2023-09-18",
-        "equity": 103017.78
+        "date": "2023-09-19",
+        "equity": 118733.66
+      },
+      {
+        "date": "2023-09-21",
+        "equity": 118025.94
       },
       {
         "date": "2023-10-02",
-        "equity": 102660.39
+        "equity": 117614.73
+      },
+      {
+        "date": "2023-10-02",
+        "equity": 116781.81
       },
       {
         "date": "2023-10-03",
-        "equity": 102297.45
-      },
-      {
-        "date": "2023-10-06",
-        "equity": 101708.49
+        "equity": 116311.4
       },
       {
         "date": "2023-10-25",
-        "equity": 100662.67
+        "equity": 116014.97
       },
       {
         "date": "2023-10-25",
-        "equity": 99899.85
+        "equity": 114603.56
       },
       {
         "date": "2023-10-27",
-        "equity": 100244.65
+        "equity": 114995.59
       },
       {
         "date": "2023-11-09",
-        "equity": 100662.62
+        "equity": 115475.07
       },
       {
         "date": "2023-11-14",
-        "equity": 103807.64
+        "equity": 119071.63
       },
       {
         "date": "2023-11-14",
-        "equity": 105422.09
+        "equity": 120923.65
       },
       {
         "date": "2023-11-21",
-        "equity": 111654.2
+        "equity": 128050.54
       },
       {
         "date": "2023-11-21",
-        "equity": 112194.38
+        "equity": 128670.2
       },
       {
         "date": "2023-12-04",
-        "equity": 112369.54
+        "equity": 128898.72
       },
       {
         "date": "2023-12-04",
-        "equity": 112928.33
+        "equity": 129656.54
       },
       {
         "date": "2023-12-11",
-        "equity": 114983.6
+        "equity": 132006.89
       },
       {
         "date": "2023-12-11",
-        "equity": 114567.73
+        "equity": 131529.43
       },
       {
-        "date": "2023-12-13",
-        "equity": 115019.8
+        "date": "2023-12-11",
+        "equity": 132063.97
+      },
+      {
+        "date": "2023-12-18",
+        "equity": 131676.87
       },
       {
         "date": "2024-01-02",
-        "equity": 115424.05
+        "equity": 132174.5
+      },
+      {
+        "date": "2024-01-02",
+        "equity": 132632.51
       },
       {
         "date": "2024-01-03",
-        "equity": 114561.4
+        "equity": 131642.03
       },
       {
         "date": "2024-01-03",
-        "equity": 114079.66
+        "equity": 132448.68
       },
       {
         "date": "2024-01-03",
-        "equity": 113224.07
+        "equity": 131455.32
       },
       {
         "date": "2024-01-04",
-        "equity": 113077.93
+        "equity": 131252.45
       },
       {
         "date": "2024-01-12",
-        "equity": 112151.27
+        "equity": 130035.09
       },
       {
         "date": "2024-01-12",
-        "equity": 111303.19
+        "equity": 129050.7
       },
       {
         "date": "2024-01-16",
-        "equity": 112459.81
+        "equity": 128327.47
       },
       {
         "date": "2024-01-17",
-        "equity": 112696.53
+        "equity": 128599.27
       },
       {
         "date": "2024-01-23",
-        "equity": 111848.44
+        "equity": 127614.87
       },
       {
         "date": "2024-02-20",
-        "equity": 114934.77
+        "equity": 131862.65
       },
       {
         "date": "2024-02-20",
-        "equity": 115275.56
+        "equity": 132251.53
       },
       {
         "date": "2024-02-20",
-        "equity": 115585.31
+        "equity": 132604.99
+      },
+      {
+        "date": "2024-02-23",
+        "equity": 132798.95
       },
       {
         "date": "2024-03-01",
-        "equity": 117513.06
+        "equity": 135034.09
       },
       {
         "date": "2024-03-05",
-        "equity": 117599.1
+        "equity": 135132.8
       },
       {
         "date": "2024-03-05",
-        "equity": 116717.75
+        "equity": 134120.04
+      },
+      {
+        "date": "2024-03-11",
+        "equity": 134488.61
       },
       {
         "date": "2024-03-15",
-        "equity": 118633.45
+        "equity": 136689.93
+      },
+      {
+        "date": "2024-03-19",
+        "equity": 135681.26
       },
       {
         "date": "2024-04-02",
-        "equity": 119055.99
+        "equity": 136166.03
       },
       {
         "date": "2024-04-05",
-        "equity": 118927.53
+        "equity": 136018.44
+      },
+      {
+        "date": "2024-04-05",
+        "equity": 135000.83
       },
       {
         "date": "2024-04-11",
-        "equity": 121539.25
+        "equity": 138594.58
       },
       {
         "date": "2024-04-11",
-        "equity": 122051.33
+        "equity": 139296.95
       },
       {
         "date": "2024-04-12",
-        "equity": 122148.18
+        "equity": 139407.72
       },
       {
-        "date": "2024-04-16",
-        "equity": 124701.41
-      },
-      {
-        "date": "2024-04-19",
-        "equity": 123785.3
+        "date": "2024-04-17",
+        "equity": 138534.92
       },
       {
         "date": "2024-04-30",
-        "equity": 123983.85
+        "equity": 138762.0
       },
       {
         "date": "2024-05-03",
-        "equity": 123170.13
+        "equity": 137977.54
+      },
+      {
+        "date": "2024-05-03",
+        "equity": 137090.48
       },
       {
         "date": "2024-05-13",
-        "equity": 123226.78
-      },
-      {
-        "date": "2024-05-23",
-        "equity": 122722.82
+        "equity": 137153.53
       },
       {
         "date": "2024-05-24",
-        "equity": 122713.41
+        "equity": 137143.01
       },
       {
         "date": "2024-05-28",
-        "equity": 122763.75
+        "equity": 137199.35
       },
       {
-        "date": "2024-05-30",
-        "equity": 122101.65
-      },
-      {
-        "date": "2024-06-07",
-        "equity": 121177.44
+        "date": "2024-05-31",
+        "equity": 137382.65
       },
       {
         "date": "2024-06-07",
-        "equity": 120256.72
+        "equity": 136354.0
+      },
+      {
+        "date": "2024-06-07",
+        "equity": 135325.0
       },
       {
         "date": "2024-06-10",
-        "equity": 119340.95
+        "equity": 134294.63
       },
       {
-        "date": "2024-06-12",
-        "equity": 118765.04
+        "date": "2024-06-11",
+        "equity": 133401.46
       },
       {
         "date": "2024-06-17",
-        "equity": 118112.15
+        "equity": 132674.79
       },
       {
         "date": "2024-06-24",
-        "equity": 119524.87
+        "equity": 134542.23
       },
       {
         "date": "2024-06-24",
-        "equity": 119609.05
+        "equity": 134642.3
       },
       {
         "date": "2024-07-01",
-        "equity": 119269.07
+        "equity": 134259.73
       },
       {
         "date": "2024-07-12",
-        "equity": 119637.92
-      },
-      {
-        "date": "2024-07-16",
-        "equity": 120725.52
-      },
-      {
-        "date": "2024-07-17",
-        "equity": 120275.07
+        "equity": 134681.89
       },
       {
         "date": "2024-07-18",
-        "equity": 119378.0
-      },
-      {
-        "date": "2024-07-19",
-        "equity": 119007.69
+        "equity": 133672.08
       },
       {
         "date": "2024-07-22",
-        "equity": 118743.7
+        "equity": 133036.44
+      },
+      {
+        "date": "2024-07-24",
+        "equity": 132511.96
       },
       {
         "date": "2024-07-25",
-        "equity": 117853.12
+        "equity": 131514.19
       },
       {
         "date": "2024-08-01",
-        "equity": 117474.06
+        "equity": 131091.31
       },
       {
         "date": "2024-08-01",
-        "equity": 117446.7
+        "equity": 131060.79
       },
       {
         "date": "2024-08-01",
-        "equity": 117188.35
+        "equity": 130772.57
       },
       {
         "date": "2024-08-03",
-        "equity": 116717.98
+        "equity": 130245.86
       },
       {
         "date": "2024-08-03",
-        "equity": 115825.43
-      },
-      {
-        "date": "2024-08-03",
-        "equity": 114941.53
+        "equity": 129259.5
       },
       {
         "date": "2024-08-04",
-        "equity": 114444.16
+        "equity": 128704.48
       },
       {
         "date": "2024-08-27",
-        "equity": 113585.83
+        "equity": 127739.2
       },
       {
         "date": "2024-08-29",
-        "equity": 112994.5
+        "equity": 127074.18
       },
       {
-        "date": "2024-09-05",
-        "equity": 112660.52
-      },
-      {
-        "date": "2024-09-19",
-        "equity": 113824.45
+        "date": "2024-09-11",
+        "equity": 126605.47
       },
       {
         "date": "2024-09-19",
-        "equity": 113693.63
+        "equity": 127914.43
       },
       {
         "date": "2024-10-01",
-        "equity": 113532.96
+        "equity": 127733.66
       },
       {
         "date": "2024-10-01",
-        "equity": 113281.64
-      },
-      {
-        "date": "2024-10-01",
-        "equity": 113203.6
+        "equity": 127450.91
       },
       {
         "date": "2024-10-09",
-        "equity": 114214.2
+        "equity": 128578.65
       },
       {
         "date": "2024-10-22",
-        "equity": 114475.0
+        "equity": 128830.84
       },
       {
-        "date": "2024-10-30",
-        "equity": 113967.98
+        "date": "2024-10-22",
+        "equity": 128151.05
+      },
+      {
+        "date": "2024-10-24",
+        "equity": 128668.26
       },
       {
         "date": "2024-10-31",
-        "equity": 113513.99
-      },
-      {
-        "date": "2024-10-31",
-        "equity": 113050.74
+        "equity": 128030.77
       },
       {
         "date": "2024-11-03",
-        "equity": 112202.85
+        "equity": 127070.54
       },
       {
         "date": "2024-11-04",
-        "equity": 112081.07
-      },
-      {
-        "date": "2024-11-04",
-        "equity": 111224.46
+        "equity": 126106.2
       },
       {
         "date": "2024-11-05",
-        "equity": 111401.78
+        "equity": 126305.81
       },
       {
         "date": "2024-11-06",
-        "equity": 112516.89
+        "equity": 127559.88
       },
       {
         "date": "2024-11-15",
-        "equity": 112961.91
+        "equity": 128007.71
       },
       {
         "date": "2024-12-02",
-        "equity": 114077.79
+        "equity": 129272.77
       },
       {
         "date": "2024-12-05",
-        "equity": 115911.45
+        "equity": 131351.59
       },
       {
         "date": "2024-12-09",
-        "equity": 118661.07
+        "equity": 134468.82
       },
       {
         "date": "2024-12-09",
-        "equity": 119467.5
+        "equity": 135382.66
       },
       {
         "date": "2024-12-10",
-        "equity": 123191.77
+        "equity": 139604.85
       },
       {
         "date": "2024-12-18",
-        "equity": 122735.75
-      },
-      {
-        "date": "2024-12-19",
-        "equity": 121811.81
+        "equity": 139740.16
       },
       {
         "date": "2024-12-20",
-        "equity": 123723.44
+        "equity": 141888.8
       },
       {
         "date": "2024-12-20",
-        "equity": 123642.26
+        "equity": 140919.26
       },
       {
         "date": "2024-12-20",
-        "equity": 122729.85
+        "equity": 140827.26
       },
       {
-        "date": "2024-12-31",
-        "equity": 123443.63
+        "date": "2025-01-02",
+        "equity": 140953.89
       },
       {
-        "date": "2025-01-08",
-        "equity": 122517.81
+        "date": "2025-01-10",
+        "equity": 139896.73
       },
       {
         "date": "2025-01-19",
-        "equity": 122003.81
+        "equity": 139309.83
       },
       {
         "date": "2025-01-27",
-        "equity": 122333.21
+        "equity": 139685.95
       },
       {
         "date": "2025-01-27",
-        "equity": 121418.18
+        "equity": 138641.13
       },
       {
         "date": "2025-02-02",
-        "equity": 120499.3
+        "equity": 137591.9
       },
       {
         "date": "2025-02-03",
-        "equity": 121262.89
+        "equity": 136542.68
       },
       {
-        "date": "2025-02-03",
-        "equity": 120344.0
+        "date": "2025-02-05",
+        "equity": 136149.4
+      },
+      {
+        "date": "2025-02-19",
+        "equity": 135128.28
       },
       {
         "date": "2025-02-20",
-        "equity": 121399.34
+        "equity": 136189.06
       },
       {
         "date": "2025-02-21",
-        "equity": 123288.45
+        "equity": 138346.13
       },
       {
-        "date": "2025-02-21",
-        "equity": 123045.95
-      },
-      {
-        "date": "2025-02-27",
-        "equity": 122855.34
+        "date": "2025-03-04",
+        "equity": 137675.16
       },
       {
         "date": "2025-05-30",
-        "equity": 123912.72
+        "equity": 138860.09
       },
       {
         "date": "2025-06-05",
-        "equity": 124089.01
+        "equity": 139057.65
       },
       {
         "date": "2025-06-12",
-        "equity": 124820.28
+        "equity": 139877.13
       },
       {
         "date": "2025-06-12",
-        "equity": 124910.5
+        "equity": 139960.53
       },
       {
         "date": "2025-06-13",
-        "equity": 125743.33
+        "equity": 140893.84
       },
       {
-        "date": "2025-06-16",
-        "equity": 125381.37
-      },
-      {
-        "date": "2025-06-25",
-        "equity": 124733.81
-      },
-      {
-        "date": "2025-07-01",
-        "equity": 126317.44
+        "date": "2025-06-24",
+        "equity": 140162.93
       },
       {
         "date": "2025-07-09",
-        "equity": 127463.12
+        "equity": 141446.81
       },
       {
-        "date": "2025-07-14",
-        "equity": 126843.94
-      },
-      {
-        "date": "2025-07-16",
-        "equity": 126472.44
-      },
-      {
-        "date": "2025-07-28",
-        "equity": 125869.78
+        "date": "2025-07-21",
+        "equity": 143735.38
       },
       {
         "date": "2025-07-30",
-        "equity": 126665.34
+        "equity": 144626.91
       },
       {
         "date": "2025-08-01",
-        "equity": 128002.92
+        "equity": 146111.1
       },
       {
         "date": "2025-08-01",
-        "equity": 128191.54
+        "equity": 146320.41
+      },
+      {
+        "date": "2025-08-01",
+        "equity": 145535.45
+      },
+      {
+        "date": "2025-08-15",
+        "equity": 147400.1
       },
       {
         "date": "2025-08-19",
-        "equity": 129590.41
+        "equity": 148967.52
       },
       {
         "date": "2025-08-19",
-        "equity": 129972.17
-      },
-      {
-        "date": "2025-08-20",
-        "equity": 129500.01
+        "equity": 149400.93
       },
       {
         "date": "2025-08-25",
-        "equity": 129649.93
+        "equity": 149572.11
       },
       {
         "date": "2025-08-25",
-        "equity": 129323.03
+        "equity": 148882.11
+      },
+      {
+        "date": "2025-08-29",
+        "equity": 147761.6
       },
       {
         "date": "2025-09-01",
-        "equity": 128644.39
+        "equity": 148133.3
       },
       {
         "date": "2025-09-01",
-        "equity": 128161.59
+        "equity": 147350.38
+      },
+      {
+        "date": "2025-09-03",
+        "equity": 148307.16
       },
       {
         "date": "2025-09-05",
-        "equity": 127829.49
+        "equity": 147897.1
+      },
+      {
+        "date": "2025-09-10",
+        "equity": 146784.79
+      },
+      {
+        "date": "2025-09-11",
+        "equity": 146018.84
       },
       {
         "date": "2025-09-22",
-        "equity": 128071.27
+        "equity": 146295.02
       },
       {
         "date": "2025-09-22",
-        "equity": 127861.54
+        "equity": 146055.45
       },
       {
-        "date": "2025-09-25",
-        "equity": 132268.4
+        "date": "2025-10-02",
+        "equity": 146565.36
       },
       {
-        "date": "2025-09-30",
-        "equity": 131708.5
-      },
-      {
-        "date": "2025-10-10",
-        "equity": 131290.48
+        "date": "2025-10-08",
+        "equity": 146437.28
       },
       {
         "date": "2025-10-10",
-        "equity": 131674.83
+        "equity": 146919.61
       },
       {
         "date": "2025-10-10",
-        "equity": 131045.53
+        "equity": 146809.95
       },
       {
         "date": "2025-10-10",
-        "equity": 130864.52
+        "equity": 146608.53
       },
       {
         "date": "2025-10-10",
-        "equity": 131499.32
+        "equity": 145508.97
       },
       {
-        "date": "2025-10-10",
-        "equity": 130513.07
+        "date": "2025-10-22",
+        "equity": 146035.33
       },
       {
-        "date": "2025-10-15",
-        "equity": 129913.31
-      },
-      {
-        "date": "2025-10-28",
-        "equity": 129118.34
+        "date": "2025-10-29",
+        "equity": 144944.01
       },
       {
         "date": "2025-10-30",
-        "equity": 129099.12
+        "equity": 144922.58
       },
       {
         "date": "2025-11-04",
-        "equity": 128547.44
+        "equity": 148579.25
       },
       {
         "date": "2025-11-05",
-        "equity": 127852.23
+        "equity": 147876.92
+      },
+      {
+        "date": "2025-11-06",
+        "equity": 147021.4
+      },
+      {
+        "date": "2025-11-06",
+        "equity": 146228.19
       },
       {
         "date": "2025-11-14",
-        "equity": 127929.14
+        "equity": 145205.2
       },
       {
-        "date": "2025-11-14",
-        "equity": 127184.46
+        "date": "2025-11-21",
+        "equity": 144278.56
       },
       {
-        "date": "2025-11-19",
-        "equity": 126531.31
+        "date": "2025-11-26",
+        "equity": 143606.19
       },
       {
-        "date": "2025-11-25",
-        "equity": 125916.41
+        "date": "2025-12-04",
+        "equity": 144816.48
       },
       {
-        "date": "2025-12-10",
-        "equity": 124972.04
+        "date": "2025-12-09",
+        "equity": 145622.55
       },
       {
-        "date": "2025-12-15",
-        "equity": 125856.41
-      },
-      {
-        "date": "2025-12-17",
-        "equity": 125733.29
+        "date": "2025-12-12",
+        "equity": 144545.5
       },
       {
         "date": "2025-12-17",
-        "equity": 125538.64
+        "equity": 144366.41
       },
       {
         "date": "2025-12-23",
-        "equity": 125165.31
+        "equity": 143937.05
       },
       {
         "date": "2025-12-29",
-        "equity": 124522.13
-      },
-      {
-        "date": "2026-01-07",
-        "equity": 123835.46
+        "equity": 144125.47
       },
       {
         "date": "2026-01-12",
-        "equity": 123396.83
-      },
-      {
-        "date": "2026-01-12",
-        "equity": 122990.46
+        "equity": 144508.16
       },
       {
         "date": "2026-01-23",
-        "equity": 123743.59
+        "equity": 145164.55
       },
       {
         "date": "2026-01-29",
-        "equity": 125765.19
-      },
-      {
-        "date": "2026-02-03",
-        "equity": 126206.33
-      },
-      {
-        "date": "2026-02-03",
-        "equity": 125523.98
+        "equity": 145697.13
       },
       {
         "date": "2026-03-05",
-        "equity": 127126.25
+        "equity": 147551.64
       },
       {
         "date": "2026-03-05",
-        "equity": 128002.01
-      },
-      {
-        "date": "2026-03-05",
-        "equity": 127964.98
-      },
-      {
-        "date": "2026-03-05",
-        "equity": 127604.94
+        "equity": 147533.65
       },
       {
         "date": "2026-03-27",
-        "equity": 128713.51
+        "equity": 154331.78
+      },
+      {
+        "date": "2026-03-27",
+        "equity": 158621.93
       },
       {
         "date": "2026-05-15",
-        "equity": 137357.81
+        "equity": 167020.63
       },
       {
         "date": "2026-05-17",
-        "equity": 137315.75
+        "equity": 166968.8
       },
       {
         "date": "2026-05-17",
-        "equity": 136350.4
+        "equity": 165779.13
       },
       {
         "date": "2026-05-18",
-        "equity": 137452.97
+        "equity": 166886.08
       },
       {
         "date": "2026-05-18",
-        "equity": 137468.23
+        "equity": 166904.89
       },
       {
-        "date": "2026-05-29",
-        "equity": 139199.58
-      },
-      {
-        "date": "2026-06-05",
-        "equity": 138767.4
+        "date": "2026-05-21",
+        "equity": 166031.83
       },
       {
         "date": "2026-06-09",
-        "equity": 137971.27
+        "equity": 164840.18
       },
       {
-        "date": "2026-06-09",
-        "equity": 136930.52
+        "date": "2026-06-10",
+        "equity": 163594.94
       },
       {
-        "date": "2026-06-15",
-        "equity": 136142.82
-      },
-      {
-        "date": "2026-06-29",
-        "equity": 135121.75
+        "date": "2026-06-17",
+        "equity": 162510.54
       },
       {
         "date": "2026-07-02",
-        "equity": 135202.39
+        "equity": 162590.25
+      },
+      {
+        "date": "2026-07-02",
+        "equity": 161371.42
       },
       {
         "date": "2026-07-07",
-        "equity": 134181.32
+        "equity": 160152.59
       },
       {
         "date": "2026-07-27",
-        "equity": 133981.1
+        "equity": 159949.62
       },
       {
         "date": "2026-07-31",
-        "equity": 133285.28
+        "equity": 157872.29
       },
       {
         "date": "2026-08-04",
-        "equity": 133043.71
+        "equity": 157638.29
       },
       {
-        "date": "2026-08-14",
-        "equity": 132138.92
-      },
-      {
-        "date": "2026-08-20",
-        "equity": 132364.33
+        "date": "2026-08-17",
+        "equity": 156456.01
       },
       {
         "date": "2026-08-20",
-        "equity": 131614.24
-      },
-      {
-        "date": "2026-08-31",
-        "equity": 131056.78
+        "equity": 156682.57
       },
       {
         "date": "2026-09-09",
-        "equity": 132268.13
-      },
-      {
-        "date": "2026-09-10",
-        "equity": 134401.51
-      },
-      {
-        "date": "2026-09-10",
-        "equity": 133510.48
+        "equity": 157954.2
       },
       {
         "date": "2026-09-15",
-        "equity": 134957.16
+        "equity": 157513.26
+      },
+      {
+        "date": "2026-09-15",
+        "equity": 159235.49
+      },
+      {
+        "date": "2026-09-21",
+        "equity": 160684.11
       },
       {
         "date": "2026-10-01",
-        "equity": 134359.09
+        "equity": 160097.03
       },
       {
         "date": "2026-10-07",
-        "equity": 135927.91
+        "equity": 161964.66
       },
       {
         "date": "2026-10-07",
-        "equity": 136356.12
+        "equity": 162469.91
       },
       {
         "date": "2026-10-08",
-        "equity": 136161.47
+        "equity": 162240.24
+      },
+      {
+        "date": "2026-10-08",
+        "equity": 161035.1
+      },
+      {
+        "date": "2026-10-08",
+        "equity": 160503.76
       },
       {
         "date": "2026-10-14",
-        "equity": 135153.78
-      },
-      {
-        "date": "2026-10-15",
-        "equity": 134497.85
-      },
-      {
-        "date": "2026-10-15",
-        "equity": 133601.14
+        "equity": 159303.03
       },
       {
         "date": "2026-10-28",
-        "equity": 133651.84
+        "equity": 159360.06
       },
       {
         "date": "2026-10-30",
-        "equity": 132741.89
+        "equity": 158275.07
       },
       {
         "date": "2026-11-03",
-        "equity": 131601.34
-      },
-      {
-        "date": "2026-11-03",
-        "equity": 131411.46
+        "equity": 158084.82
       },
       {
         "date": "2026-11-04",
-        "equity": 131344.09
+        "equity": 157868.26
       },
       {
-        "date": "2026-11-05",
-        "equity": 130513.04
+        "date": "2026-11-04",
+        "equity": 157794.57
       },
       {
-        "date": "2026-11-19",
-        "equity": 130557.2
+        "date": "2026-11-06",
+        "equity": 157706.8
+      },
+      {
+        "date": "2026-11-06",
+        "equity": 156390.0
+      },
+      {
+        "date": "2026-11-11",
+        "equity": 155206.54
       },
       {
         "date": "2026-11-20",
-        "equity": 130739.22
+        "equity": 155425.52
       },
       {
         "date": "2026-11-20",
-        "equity": 131423.67
-      },
-      {
-        "date": "2026-11-20",
-        "equity": 131356.29
+        "equity": 155357.17
       },
       {
         "date": "2026-12-11",
-        "equity": 131582.2
+        "equity": 155582.97
       },
       {
         "date": "2026-12-11",
-        "equity": 131218.9
+        "equity": 155171.43
       }
     ]
   }

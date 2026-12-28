@@ -43,7 +43,8 @@ function statusBadge(status) {
 }
 
 function classBadge(cls) {
-  if (cls === "مقبولة للمتابعة التجريبية") return `<span class="badge badge-accepted">${cls}</span>`;
+  if (cls && cls.includes("معتمدة إحصائيًا")) return `<span class="badge badge-accepted">${cls}</span>`;
+  if (cls && (cls.includes("متابعة تجريبية") || cls === "مقبولة للمتابعة التجريبية")) return `<span class="badge badge-watch">${cls}</span>`;
   if (cls === "تحتاج بيانات إضافية") return `<span class="badge badge-needs">${cls}</span>`;
   return `<span class="badge badge-rejected">${cls}</span>`;
 }
@@ -282,12 +283,15 @@ function openDrawer(row) {
     </div>
 
     <div class="drawer-section">
-      <h4>الأداء التاريخي خارج العينة للاستراتيجية الأساسية (بعد التكاليف)</h4>
+      <h4>الأداء التاريخي خارج العينة ومستوى اليقين الإحصائي (بعد التكاليف)</h4>
+      <div style="margin-bottom:8px;">${classBadge(row.oos_summary.statistical_tier || "متابعة تجريبية")}</div>
       <div class="kv-grid">
         <div class="kv-item"><span class="k">التوقع لكل صفقة (R)</span><span class="v">${toneSigned(row.oos_summary.expectancy_r, "R")}</span></div>
         <div class="kv-item"><span class="k">Profit Factor</span><span class="v mono">${row.oos_summary.profit_factor}</span></div>
         <div class="kv-item"><span class="k">عدد صفقات العينة OOS</span><span class="v mono">${row.oos_summary.trades_count}</span></div>
         <div class="kv-item"><span class="k">أقصى انخفاض تاريخي OOS</span><span class="v mono">${row.oos_summary.max_drawdown}%</span></div>
+        <div class="kv-item"><span class="k">Deflated Sharpe (الحد 0.95)</span><span class="v mono">${row.oos_summary.dsr_prob != null ? Number(row.oos_summary.dsr_prob).toFixed(2) : "—"}</span></div>
+        <div class="kv-item"><span class="k">Sharpe / عتبة الحظ (Luck Bar)</span><span class="v mono">${row.oos_summary.sr_annualized != null ? `${row.oos_summary.sr_annualized} / ${row.oos_summary.luck_bar_annualized}` : "—"}</span></div>
       </div>
     </div>
 
@@ -327,10 +331,12 @@ function renderBacktests() {
     `فترة التطوير: <span class="mono">${bt.splits.dev}</span> &nbsp;|&nbsp; التحقق المتدحرج: <span class="mono">${bt.splits.wf_oos}</span> &nbsp;|&nbsp; الاختبار النهائي المستقل: <span class="mono">${bt.splits.holdout_oos}</span>`;
 
   const mt = bt.multiple_testing_summary;
+  const cumTrials = mt.cumulative_trials_all_time || mt.total_parameter_trials;
+  const bonfStr = mt.bonferroni_alpha != null ? mt.bonferroni_alpha.toFixed(5) : "—";
   document.getElementById("btMultipleTesting").innerHTML = `
-    <span class="meta-pill">إجمالي التجارب المسجلة: <strong class="mono">${mt.total_parameter_trials}</strong></span>
-    <span class="meta-pill">دالة قبل التصحيح (p&lt;0.05): <strong class="mono">${mt.dev_raw_p_lt_005}</strong></span>
-    <span class="meta-pill">بعد تصحيح BH-FDR: <strong class="mono">${mt.dev_bh_fdr_lt_005}</strong></span>
+    <span class="meta-pill">عداد التجارب التراكمي: <strong class="mono">${cumTrials}</strong> (الحالية ${mt.total_parameter_trials})</span>
+    <span class="meta-pill">عتبة Bonferroni: <strong class="mono">p &lt; ${bonfStr}</strong></span>
+    <span class="meta-pill">شرط اليقين: <strong class="mono">DSR ≥ ${mt.dsr_certified_threshold || 0.95}</strong> &amp; <strong class="mono">q &lt; 0.05</strong></span>
   `;
 
   const tbody = document.getElementById("btStrategyBody");
@@ -341,11 +347,16 @@ function renderBacktests() {
       const h = s.holdout_oos_metrics;
       const mktLbl = s.market === "crypto_spot" ? "كريبتو Spot" : "أسهم أمريكية";
       const cs15 = s.cost_stress["1.5x"].expectancy_r;
+      const ddiag = s.dsr_diagnostics || {};
+      const srAnn = ddiag.sr_annualized != null ? ddiag.sr_annualized.toFixed(2) : "—";
+      const luckAnn = ddiag.luck_bar_annualized != null ? ddiag.luck_bar_annualized.toFixed(2) : "—";
+      const tierLabel = s.statistical_tier || s.classification;
+      const dsrTone = s.deflated_sharpe_prob >= 0.95 ? "tone-green" : s.deflated_sharpe_prob >= 0.6 ? "tone-amber" : "tone-red";
       return `
         <tr>
           <td><strong>${s.name_ar}</strong><div class="mono" style="font-size:11px; color:var(--ink-muted);">${s.strategy_id}</div></td>
           <td>${mktLbl} / ${s.timeframe}</td>
-          <td>${classBadge(s.classification)}</td>
+          <td>${classBadge(tierLabel)}</td>
           <td class="mono">${c.trades_count} (${h.trades_count})</td>
           <td class="mono">${c.win_rate}%</td>
           <td class="mono">${c.payoff_ratio.toFixed(2)}</td>
@@ -353,10 +364,9 @@ function renderBacktests() {
           <td class="mono">${c.profit_factor.toFixed(2)}</td>
           <td class="mono">${c.max_drawdown.toFixed(1)}%</td>
           <td>${toneSigned(c.total_return.toFixed(1), "%")}</td>
-          <td class="mono">${c.exposure_pct.toFixed(1)}%</td>
-          <td class="mono">${c.trades_per_month.toFixed(1)}</td>
           <td>${toneSigned(cs15.toFixed(3), "R")}</td>
-          <td class="mono">${s.deflated_sharpe_prob.toFixed(2)} / ${s.bh_fdr_q_value.toFixed(3)}</td>
+          <td class="mono">${srAnn} / ${luckAnn}</td>
+          <td class="mono"><span class="${dsrTone}"><strong>${s.deflated_sharpe_prob.toFixed(2)}</strong></span> / ${s.bh_fdr_q_value.toFixed(3)}</td>
         </tr>
       `;
     })

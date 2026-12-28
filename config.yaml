@@ -37,8 +37,8 @@ costs:
 
 # Chronological validation splits per timeframe (Holdout always strictly untouched during tuning)
 splits:
-  history_start: "2019-01-01"
-  dev_start: "2019-06-01"
+  history_start: "2010-01-01"
+  dev_start: "2018-08-01"
   dev_end: "2022-12-31"
   wf_start: "2023-01-01"
   wf_end: "2024-12-31"
@@ -47,11 +47,11 @@ splits:
   embargo_bars_4h: 60
   holdout_start: "2025-01-01"
 
-  # Intraday timeframe-specific split definitions (reflecting real API coverage windows)
+  # Intraday & extended-history split definitions (reflecting real API coverage windows)
   by_market_timeframe:
     crypto_spot:1d:
-      fetch_start: "2019-01-01"
-      dev_start: "2019-06-01"
+      fetch_start: "2018-01-01"
+      dev_start: "2018-08-01"
       dev_end: "2022-12-31"
       wf_start: "2023-01-01"
       wf_end: "2024-12-31"
@@ -86,14 +86,15 @@ splits:
       embargo_days: 2
       wf_folds: 4
     us_equities:1d:
-      fetch_start: "2019-01-01"
-      dev_start: "2019-06-01"
-      dev_end: "2022-12-31"
-      wf_start: "2023-01-01"
+      # Extended 17-year US equity history (2010-2026): 8+ yrs IS, 6 yrs Walk-Forward OOS, 2 yrs untouched Holdout
+      fetch_start: "2010-01-01"
+      dev_start: "2010-11-01"
+      dev_end: "2018-12-31"
+      wf_start: "2019-01-01"
       wf_end: "2024-12-31"
       holdout_start: "2025-01-01"
       embargo_days: 20
-      wf_folds: 4
+      wf_folds: 6
     us_equities:4h:
       fetch_start: "2024-01-25"
       dev_start: "2024-03-15"
@@ -136,6 +137,9 @@ acceptance:
   max_oos_drawdown_equities: 0.18
   cost_stress_multiplier: 1.5
   min_neighbor_positive_ratio: 0.50
+  # Institutional statistical certainty bar (Bailey & Lopez de Prado DSR >= 0.95 & BH-FDR q < 0.05)
+  dsr_certified_threshold: 0.95
+  bh_fdr_certified_threshold: 0.05
 
 # Automatic Paper Trading degradation kill-switch thresholds
 kill_switch:

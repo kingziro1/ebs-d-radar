@@ -96,3 +96,21 @@ def test_gap_through_stop_fills_at_worse_open_and_credits_dividends():
     assert t.dividends_usd > 0
     # Gross loss = -10/sh, dividend = +2/sh -> net = -8/sh
     assert abs((t.net_pnl_usd / t.shares) - (-8.0)) < 1e-6
+
+
+def test_deflated_sharpe_penalizes_coin_flips_and_passes_real_edge():
+    from ebs_radar.backtest.metrics import deflated_sharpe_diagnostics
+
+    rng = np.random.default_rng(42)
+    # Reproduce video benchmark: 26 years daily (6500 obs), 1000 random tries -> Luck Bar ~ 0.61 annualized
+    coin = rng.normal(loc=0.0, scale=0.01, size=6500)
+    diag_coin = deflated_sharpe_diagnostics(coin, n_trials=1000, trades_per_year=250)
+    assert diag_coin["passes_dsr_95"] is False
+    assert 0.58 <= diag_coin["luck_bar_annualized"] <= 0.64
+
+    # Strong persistent edge across large sample clears DSR >= 0.95
+    strong = rng.normal(loc=0.0025, scale=0.01, size=600)
+    diag_strong = deflated_sharpe_diagnostics(strong, n_trials=172, trades_per_year=80)
+    assert diag_strong["dsr_prob"] >= 0.95
+    assert diag_strong["passes_dsr_95"] is True
+

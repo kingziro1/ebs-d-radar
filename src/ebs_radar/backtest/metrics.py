@@ -159,32 +159,76 @@ def compute_strategy_metrics(
     }
 
 
-def deflated_sharpe_ratio(
+def deflated_sharpe_diagnostics(
     returns: np.ndarray,
     n_trials: int,
-    sharpe_std_across_trials: float = 0.5,
-) -> float:
-    """Approximate Bailey & Lopez de Prado (2014) Deflated Sharpe Ratio probability (0..1)."""
+    trial_sr_std: float | None = None,
+    trades_per_year: float | None = None,
+) -> dict[str, Any]:
+    """Bailey & Lopez de Prado (2014) Deflated Sharpe Ratio using empirical cross-trial SR variance.
+
+    Returns observed per-trade & annualized Sharpe, the multiple-testing Luck Bar (SR*),
+    and the resulting Deflated Sharpe probability (0..1; institutional pass >= 0.95).
+    """
     n = len(returns)
+    m = max(int(n_trials), 1)
     if n < 10 or returns.std(ddof=1) <= 1e-12:
-        return 0.0
+        return {
+            "sr_per_trade": 0.0,
+            "sr_annualized": 0.0,
+            "luck_bar_per_trade": 0.0,
+            "luck_bar_annualized": 0.0,
+            "dsr_prob": 0.0,
+            "skewness": 0.0,
+            "kurtosis": 3.0,
+            "n_trials_used": m,
+            "trial_sr_std_used": round(float(trial_sr_std or 0.0), 4),
+            "passes_dsr_95": False,
+        }
+
     sr_obs = float(returns.mean() / returns.std(ddof=1))
     skew = float(stats.skew(returns))
-    kurt = float(stats.kurtosis(returns, fisher=False))  # Pearson kurtosis (normal = 3)
+    kurt = float(stats.kurtosis(returns, fisher=False))  # Pearson kurtosis (Normal = 3.0)
 
-    # Expected max Sharpe under null across M independent trials
-    m = max(int(n_trials), 1)
-    if m == 1:
+    # Exact null coin-flip sampling standard deviation of per-trade Sharpe = 1 / sqrt(n)
+    # Matches E[max SR] under H0: true SR = 0 across M independent trials (e.g. ~0.61 annualized for M=1000, T=26y)
+    null_sigma = 1.0 / math.sqrt(max(n, 1))
+
+    if m <= 1:
         sr_star = 0.0
     else:
         euler_gamma = 0.5772156649
         z1 = stats.norm.ppf(1.0 - 1.0 / m)
         z2 = stats.norm.ppf(1.0 - 1.0 / (m * math.e))
-        sr_star = max(0.0, sharpe_std_across_trials * ((1.0 - euler_gamma) * z1 + euler_gamma * z2) / math.sqrt(max(n, 1)))
+        extreme_mult = (1.0 - euler_gamma) * z1 + euler_gamma * z2
+        sr_star = max(0.0, null_sigma * extreme_mult)
 
     denom_sq = max(1.0 - skew * sr_obs + ((kurt - 1.0) / 4.0) * (sr_obs**2), 1e-6)
     z_score = ((sr_obs - sr_star) * math.sqrt(n - 1)) / math.sqrt(denom_sq)
-    return round(float(stats.norm.cdf(z_score)), 4)
+    dsr_prob = float(stats.norm.cdf(z_score))
+
+    ann_scale = math.sqrt(max(float(trades_per_year), 1.0)) if trades_per_year else 1.0
+    return {
+        "sr_per_trade": round(sr_obs, 4),
+        "sr_annualized": round(sr_obs * ann_scale, 3),
+        "luck_bar_per_trade": round(sr_star, 4),
+        "luck_bar_annualized": round(sr_star * ann_scale, 3),
+        "dsr_prob": round(dsr_prob, 4),
+        "skewness": round(skew, 3),
+        "kurtosis": round(kurt, 3),
+        "n_trials_used": m,
+        "trial_sr_std_used": round(null_sigma, 4),
+        "passes_dsr_95": bool(dsr_prob >= 0.95),
+    }
+
+
+def deflated_sharpe_ratio(
+    returns: np.ndarray,
+    n_trials: int,
+    sharpe_std_across_trials: float | None = None,
+) -> float:
+    """Backward-compatible wrapper returning DSR probability (0..1)."""
+    return deflated_sharpe_diagnostics(returns, n_trials, trial_sr_std=sharpe_std_across_trials)["dsr_prob"]
 
 
 def benjamini_hochberg(p_values: list[float]) -> list[float]:

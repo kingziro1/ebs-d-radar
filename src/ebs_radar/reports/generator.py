@@ -27,27 +27,30 @@ def generate_markdown_report(config: dict[str, Any], report: dict[str, Any]) -> 
         f"- **فترة التطوير (IS)**: `{splits['dev']}`",
         f"- **التحقق المتدحرج (Walk-Forward OOS)**: `{splits['wf_oos']}`",
         f"- **الاختبار النهائي المستقل (Final Holdout OOS)**: `{splits['holdout_oos']}`",
-        f"- **إجمالي التجارب المسجلة**: `{mt['total_parameter_trials']}` تجربة (دالة إحصائيًا قبل التصحيح: `{mt['dev_raw_p_lt_005']}`، وبعد تصحيح Benjamini-Hochberg FDR: `{mt['dev_bh_fdr_lt_005']}`)",
+        f"- **عداد التجارب التراكمي الدائم**: `{mt.get('cumulative_trials_all_time', mt['total_parameter_trials'])}` تجربة تراكمية (`{mt['total_parameter_trials']}` في الدورة الحالية) | عتبة Bonferroni: `p < {mt.get('bonferroni_alpha', 0.0005)}` | معيار اليقين الإحصائي: `DSR ≥ {mt.get('dsr_certified_threshold', 0.95)}` و`BH-FDR q < 0.05`.",
         "",
-        "> **تنبيه منهجي**: جميع النتائج أدناه مبنية على بيانات تاريخية حقيقية بعد احتساب التكاليف الواقعية والانزلاق والسبريد والافتراض المحافظ لتعارض الوقف والهدف داخل نفس الشمعة (افتراض ضرب الوقف أولًا). الأداء التاريخي لا يضمن أرباحًا مستقبلية.",
+        "> **تنبيه منهجي**: جميع النتائج أدناه مبنية على بيانات تاريخية حقيقية بعد احتساب التكاليف الواقعية والانزلاق والسبريد والافتراض المحافظ لتعارض الوقف والهدف داخل نفس الشمعة (افتراض ضرب الوقف أولًا). أي استراتيجية تجتاز OOS لكن `DSR < 0.95` تُصنَّف **متابعة تجريبية فقط (Paper Only)**. الأداء التاريخي لا يضمن أرباحًا مستقبلية.",
         "",
         "---",
         "",
-        "## 1. ملخص التصنيف النهائي للاستراتيجيات (خارج العينة)",
+        "## 1. ملخص التصنيف النهائي ومستوى اليقين الإحصائي (خارج العينة)",
         "",
-        "| الاستراتيجية | السوق / الفريم | التصنيف | صفقات OOS (Holdout) | نسبة النجاح | ربح/خسارة | التوقع (R) | Profit Factor | أقصى انخفاض | العائد OOS | التعرض | معدل الفرص/شهر | DSR | BH-FDR q |",
-        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| الاستراتيجية | السوق / الفريم | مستوى اليقين الإحصائي | صفقات OOS (Holdout) | نجاح % | ربح/خسارة | التوقع (R) | PF | أقصى انخفاض | العائد OOS | Sharpe / Luck Bar | DSR (الحد 0.95) | BH-FDR q |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
 
     for sid, s in report["strategies"].items():
         c = s["combined_oos_metrics"]
         h = s["holdout_oos_metrics"]
         mkt_lbl = "كريبتو Spot" if s["market"] == "crypto_spot" else "أسهم أمريكية"
+        tier = s.get("statistical_tier", s["classification"])
+        ddiag = s.get("dsr_diagnostics", {})
+        sr_vs_luck = f"{ddiag.get('sr_annualized', 0):.2f} / {ddiag.get('luck_bar_annualized', 0):.2f}"
         lines.append(
-            f"| `{sid}` ({s['name_ar']}) | {mkt_lbl} / {s['timeframe']} | **{s['classification']}** "
+            f"| `{sid}` ({s['name_ar']}) | {mkt_lbl} / {s['timeframe']} | **{tier}** "
             f"| {c['trades_count']} ({h['trades_count']}) | {c['win_rate']}% | {c['payoff_ratio']:.2f} "
             f"| {c['expectancy_r']:+.3f}R | {c['profit_factor']:.2f} | {c['max_drawdown']:.1f}% "
-            f"| {c['total_return']:+.1f}% | {c['exposure_pct']:.1f}% | {c['trades_per_month']:.1f} "
+            f"| {c['total_return']:+.1f}% | {sr_vs_luck} "
             f"| {s['deflated_sharpe_prob']:.2f} | {s['bh_fdr_q_value']:.3f} |"
         )
 
@@ -62,14 +65,19 @@ def generate_markdown_report(config: dict[str, Any], report: dict[str, Any]) -> 
         h = s["holdout_oos_metrics"]
         cs = s["cost_stress"]
         sw = s.get("split_window", {})
+        ddiag = s.get("dsr_diagnostics", {})
         sw_line = (
             f"- **نطاق الاختبار والتكاليف**: IS `{sw.get('dev')}` | WF `{sw.get('wf_oos')}` | Holdout `{sw.get('holdout_oos')}` | أيام OOS `{sw.get('oos_calendar_days')}` | تكلفة `{sw.get('side_cost_bps', 0)*2:.0f} bps` ذهابًا وإيابًا."
             if sw
             else ""
         )
+        dsr_line = (
+            f"- **اختبار تعدد المحاولات (Luck Bar & DSR)**: `Sharpe = {ddiag.get('sr_annualized', 0):.2f}` مقابل عتبة الحظ `Luck Bar = {ddiag.get('luck_bar_annualized', 0):.2f}` (بناءً على `{ddiag.get('n_trials_used', 0)}` محاولة تراكمية) ← **`DSR = {s['deflated_sharpe_prob']:.2f}`** | `BH-FDR q = {s['bh_fdr_q_value']:.3f}` | مستوى اليقين: **{s.get('statistical_tier', s['classification'])}**."
+        )
         lines += [
-            f"### `{sid}` — {s['name_ar']} ({s['timeframe']}) (`{s['classification']}`)",
+            f"### `{sid}` — {s['name_ar']} ({s['timeframe']}) (`{s.get('statistical_tier', s['classification'])}`)",
             sw_line,
+            dsr_line,
             f"- **المعلمات المقفلة قبل Holdout**: `{s['locked_params']}` (نسبة المعلمات المجاورة الموجبة في التطوير: `{s['neighbor_positive_ratio']}%`).",
             f"- **سبب التصنيف**: {' ؛ '.join(s['classification_reasons'])}",
             "",

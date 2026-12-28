@@ -1,10 +1,14 @@
 {
-  "total_trials": 86,
-  "significant_raw_p_005": 36,
-  "significant_bh_fdr_005": 30,
+  "current_run_trials": 86,
+  "cumulative_trials_all_time": 172,
+  "empirical_trial_sr_std": 0.1567,
+  "bonferroni_alpha_005": 0.000291,
+  "significant_raw_p_005": 45,
+  "significant_bh_fdr_005": 44,
   "experiments": [
     {
       "trial_id": "CR_MOM_DONCHIAN_1D_T1",
+      "trial_signature": "CR_MOM_DONCHIAN_1D|{\"atr_stop\": 2.0, \"breakout_len\": 20}|2018-08-01_2022-12-31",
       "strategy_id": "CR_MOM_DONCHIAN_1D",
       "market": "crypto_spot",
       "timeframe": "1d",
@@ -12,427 +16,36 @@
         "breakout_len": 20,
         "atr_stop": 2.0
       },
+      "dev_sr_per_trade": 0.1984,
       "dev_metrics": {
-        "trades_count": 210,
-        "win_rate": 40.95,
-        "avg_win_r": 2.723,
-        "avg_loss_r": 0.829,
-        "payoff_ratio": 3.284,
-        "expectancy_r": 0.6256,
-        "profit_factor": 2.278,
+        "trades_count": 233,
+        "win_rate": 40.77,
+        "avg_win_r": 2.753,
+        "avg_loss_r": 0.828,
+        "payoff_ratio": 3.325,
+        "expectancy_r": 0.6321,
+        "profit_factor": 2.289,
         "max_drawdown": 17.03,
-        "total_return": 153.08,
-        "cagr": 29.58,
-        "exposure_pct": 39.5,
-        "trades_per_month": 4.88,
-        "sharpe_trade": 1.509,
-        "t_stat_r": 2.858,
-        "p_value_r": 0.00235,
+        "total_return": 183.2,
+        "cagr": 26.58,
+        "exposure_pct": 40.73,
+        "trades_per_month": 4.4,
+        "sharpe_trade": 1.441,
+        "t_stat_r": 3.028,
+        "p_value_r": 0.00137,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 6224.88,
+        "total_costs_usd": 7070.76,
         "total_dividends_usd": 0.0,
         "regimes": {
           "صعود": {
-            "trades": 186,
-            "win_rate": 40.9,
-            "expectancy_r": 0.557
+            "trades": 204,
+            "win_rate": 40.7,
+            "expectancy_r": 0.576
           },
           "تذبذب": {
-            "trades": 24,
-            "win_rate": 41.7,
-            "expectancy_r": 1.154
-          },
-          "هبوط": {
-            "trades": 0,
-            "win_rate": 0.0,
-            "expectancy_r": 0.0
-          }
-        }
-      },
-      "dev_score": 0.6427,
-      "dev_bh_fdr_q": 0.01505
-    },
-    {
-      "trial_id": "CR_MOM_DONCHIAN_1D_T2",
-      "strategy_id": "CR_MOM_DONCHIAN_1D",
-      "market": "crypto_spot",
-      "timeframe": "1d",
-      "params": {
-        "breakout_len": 20,
-        "atr_stop": 2.5
-      },
-      "dev_metrics": {
-        "trades_count": 192,
-        "win_rate": 46.35,
-        "avg_win_r": 2.275,
-        "avg_loss_r": 0.739,
-        "payoff_ratio": 3.079,
-        "expectancy_r": 0.658,
-        "profit_factor": 2.66,
-        "max_drawdown": 17.59,
-        "total_return": 147.96,
-        "cagr": 28.84,
-        "exposure_pct": 41.33,
-        "trades_per_month": 4.46,
-        "sharpe_trade": 1.771,
-        "t_stat_r": 3.353,
-        "p_value_r": 0.00048,
-        "intrabar_conflicts": 0,
-        "total_costs_usd": 4632.96,
-        "total_dividends_usd": 0.0,
-        "regimes": {
-          "صعود": {
-            "trades": 169,
-            "win_rate": 46.2,
-            "expectancy_r": 0.62
-          },
-          "تذبذب": {
-            "trades": 23,
-            "win_rate": 47.8,
-            "expectancy_r": 0.94
-          },
-          "هبوط": {
-            "trades": 0,
-            "win_rate": 0.0,
-            "expectancy_r": 0.0
-          }
-        }
-      },
-      "dev_score": 0.6901,
-      "dev_bh_fdr_q": 0.00929
-    },
-    {
-      "trial_id": "CR_MOM_DONCHIAN_1D_T3",
-      "strategy_id": "CR_MOM_DONCHIAN_1D",
-      "market": "crypto_spot",
-      "timeframe": "1d",
-      "params": {
-        "breakout_len": 20,
-        "atr_stop": 3.0
-      },
-      "dev_metrics": {
-        "trades_count": 180,
-        "win_rate": 51.11,
-        "avg_win_r": 1.891,
-        "avg_loss_r": 0.714,
-        "payoff_ratio": 2.649,
-        "expectancy_r": 0.6175,
-        "profit_factor": 2.77,
-        "max_drawdown": 15.47,
-        "total_return": 123.51,
-        "cagr": 25.16,
-        "exposure_pct": 44.31,
-        "trades_per_month": 4.19,
-        "sharpe_trade": 1.82,
-        "t_stat_r": 3.446,
-        "p_value_r": 0.00036,
-        "intrabar_conflicts": 0,
-        "total_costs_usd": 3669.31,
-        "total_dividends_usd": 0.0,
-        "regimes": {
-          "صعود": {
-            "trades": 158,
-            "win_rate": 51.3,
-            "expectancy_r": 0.589
-          },
-          "تذبذب": {
-            "trades": 22,
-            "win_rate": 50.0,
-            "expectancy_r": 0.819
-          },
-          "هبوط": {
-            "trades": 0,
-            "win_rate": 0.0,
-            "expectancy_r": 0.0
-          }
-        }
-      },
-      "dev_score": 0.6602,
-      "dev_bh_fdr_q": 0.00929
-    },
-    {
-      "trial_id": "CR_MOM_DONCHIAN_1D_T4",
-      "strategy_id": "CR_MOM_DONCHIAN_1D",
-      "market": "crypto_spot",
-      "timeframe": "1d",
-      "params": {
-        "breakout_len": 30,
-        "atr_stop": 2.0
-      },
-      "dev_metrics": {
-        "trades_count": 195,
-        "win_rate": 43.59,
-        "avg_win_r": 2.578,
-        "avg_loss_r": 0.848,
-        "payoff_ratio": 3.039,
-        "expectancy_r": 0.6454,
-        "profit_factor": 2.349,
-        "max_drawdown": 15.07,
-        "total_return": 143.44,
-        "cagr": 28.18,
-        "exposure_pct": 38.58,
-        "trades_per_month": 4.53,
-        "sharpe_trade": 1.48,
-        "t_stat_r": 2.801,
-        "p_value_r": 0.0028,
-        "intrabar_conflicts": 0,
-        "total_costs_usd": 5787.3,
-        "total_dividends_usd": 0.0,
-        "regimes": {
-          "صعود": {
-            "trades": 178,
-            "win_rate": 42.7,
-            "expectancy_r": 0.547
-          },
-          "تذبذب": {
-            "trades": 17,
-            "win_rate": 52.9,
-            "expectancy_r": 1.671
-          },
-          "هبوط": {
-            "trades": 0,
-            "win_rate": 0.0,
-            "expectancy_r": 0.0
-          }
-        }
-      },
-      "dev_score": 0.678,
-      "dev_bh_fdr_q": 0.01605
-    },
-    {
-      "trial_id": "CR_MOM_DONCHIAN_1D_T5",
-      "strategy_id": "CR_MOM_DONCHIAN_1D",
-      "market": "crypto_spot",
-      "timeframe": "1d",
-      "params": {
-        "breakout_len": 30,
-        "atr_stop": 2.5
-      },
-      "dev_metrics": {
-        "trades_count": 178,
-        "win_rate": 49.44,
-        "avg_win_r": 2.163,
-        "avg_loss_r": 0.755,
-        "payoff_ratio": 2.866,
-        "expectancy_r": 0.6878,
-        "profit_factor": 2.802,
-        "max_drawdown": 15.82,
-        "total_return": 141.18,
-        "cagr": 27.85,
-        "exposure_pct": 40.34,
-        "trades_per_month": 4.14,
-        "sharpe_trade": 1.756,
-        "t_stat_r": 3.324,
-        "p_value_r": 0.00054,
-        "intrabar_conflicts": 0,
-        "total_costs_usd": 4302.55,
-        "total_dividends_usd": 0.0,
-        "regimes": {
-          "صعود": {
-            "trades": 162,
-            "win_rate": 48.8,
-            "expectancy_r": 0.621
-          },
-          "تذبذب": {
-            "trades": 16,
-            "win_rate": 56.2,
-            "expectancy_r": 1.366
-          },
-          "هبوط": {
-            "trades": 0,
-            "win_rate": 0.0,
-            "expectancy_r": 0.0
-          }
-        }
-      },
-      "dev_score": 0.7287,
-      "dev_bh_fdr_q": 0.00929
-    },
-    {
-      "trial_id": "CR_MOM_DONCHIAN_1D_T6",
-      "strategy_id": "CR_MOM_DONCHIAN_1D",
-      "market": "crypto_spot",
-      "timeframe": "1d",
-      "params": {
-        "breakout_len": 30,
-        "atr_stop": 3.0
-      },
-      "dev_metrics": {
-        "trades_count": 167,
-        "win_rate": 54.49,
-        "avg_win_r": 1.803,
-        "avg_loss_r": 0.718,
-        "payoff_ratio": 2.511,
-        "expectancy_r": 0.6559,
-        "profit_factor": 3.007,
-        "max_drawdown": 14.35,
-        "total_return": 121.11,
-        "cagr": 24.78,
-        "exposure_pct": 43.16,
-        "trades_per_month": 3.88,
-        "sharpe_trade": 1.837,
-        "t_stat_r": 3.477,
-        "p_value_r": 0.00032,
-        "intrabar_conflicts": 0,
-        "total_costs_usd": 3416.4,
-        "total_dividends_usd": 0.0,
-        "regimes": {
-          "صعود": {
-            "trades": 151,
-            "win_rate": 54.3,
-            "expectancy_r": 0.609
-          },
-          "تذبذب": {
-            "trades": 16,
-            "win_rate": 56.2,
-            "expectancy_r": 1.096
-          },
-          "هبوط": {
-            "trades": 0,
-            "win_rate": 0.0,
-            "expectancy_r": 0.0
-          }
-        }
-      },
-      "dev_score": 0.7042,
-      "dev_bh_fdr_q": 0.00929
-    },
-    {
-      "trial_id": "CR_MOM_DONCHIAN_1D_T7",
-      "strategy_id": "CR_MOM_DONCHIAN_1D",
-      "market": "crypto_spot",
-      "timeframe": "1d",
-      "params": {
-        "breakout_len": 50,
-        "atr_stop": 2.0
-      },
-      "dev_metrics": {
-        "trades_count": 179,
-        "win_rate": 42.46,
-        "avg_win_r": 2.558,
-        "avg_loss_r": 0.864,
-        "payoff_ratio": 2.959,
-        "expectancy_r": 0.5886,
-        "profit_factor": 2.183,
-        "max_drawdown": 16.75,
-        "total_return": 109.83,
-        "cagr": 22.97,
-        "exposure_pct": 37.59,
-        "trades_per_month": 4.16,
-        "sharpe_trade": 1.295,
-        "t_stat_r": 2.452,
-        "p_value_r": 0.00758,
-        "intrabar_conflicts": 0,
-        "total_costs_usd": 5292.29,
-        "total_dividends_usd": 0.0,
-        "regimes": {
-          "صعود": {
-            "trades": 166,
-            "win_rate": 41.6,
-            "expectancy_r": 0.515
-          },
-          "تذبذب": {
-            "trades": 13,
-            "win_rate": 53.8,
-            "expectancy_r": 1.531
-          },
-          "هبوط": {
-            "trades": 0,
-            "win_rate": 0.0,
-            "expectancy_r": 0.0
-          }
-        }
-      },
-      "dev_score": 0.5995,
-      "dev_bh_fdr_q": 0.02924
-    },
-    {
-      "trial_id": "CR_MOM_DONCHIAN_1D_T8",
-      "strategy_id": "CR_MOM_DONCHIAN_1D",
-      "market": "crypto_spot",
-      "timeframe": "1d",
-      "params": {
-        "breakout_len": 50,
-        "atr_stop": 2.5
-      },
-      "dev_metrics": {
-        "trades_count": 163,
-        "win_rate": 47.85,
-        "avg_win_r": 2.166,
-        "avg_loss_r": 0.779,
-        "payoff_ratio": 2.781,
-        "expectancy_r": 0.6302,
-        "profit_factor": 2.552,
-        "max_drawdown": 15.84,
-        "total_return": 108.78,
-        "cagr": 22.8,
-        "exposure_pct": 39.34,
-        "trades_per_month": 3.79,
-        "sharpe_trade": 1.537,
-        "t_stat_r": 2.909,
-        "p_value_r": 0.00207,
-        "intrabar_conflicts": 0,
-        "total_costs_usd": 3920.19,
-        "total_dividends_usd": 0.0,
-        "regimes": {
-          "صعود": {
-            "trades": 151,
-            "win_rate": 46.4,
-            "expectancy_r": 0.57
-          },
-          "تذبذب": {
-            "trades": 12,
-            "win_rate": 66.7,
-            "expectancy_r": 1.384
-          },
-          "هبوط": {
-            "trades": 0,
-            "win_rate": 0.0,
-            "expectancy_r": 0.0
-          }
-        }
-      },
-      "dev_score": 0.671,
-      "dev_bh_fdr_q": 0.01483
-    },
-    {
-      "trial_id": "CR_MOM_DONCHIAN_1D_T9",
-      "strategy_id": "CR_MOM_DONCHIAN_1D",
-      "market": "crypto_spot",
-      "timeframe": "1d",
-      "params": {
-        "breakout_len": 50,
-        "atr_stop": 3.0
-      },
-      "dev_metrics": {
-        "trades_count": 154,
-        "win_rate": 52.6,
-        "avg_win_r": 1.803,
-        "avg_loss_r": 0.725,
-        "payoff_ratio": 2.487,
-        "expectancy_r": 0.6047,
-        "profit_factor": 2.76,
-        "max_drawdown": 14.92,
-        "total_return": 95.97,
-        "cagr": 20.65,
-        "exposure_pct": 42.93,
-        "trades_per_month": 3.58,
-        "sharpe_trade": 1.624,
-        "t_stat_r": 3.075,
-        "p_value_r": 0.00125,
-        "intrabar_conflicts": 0,
-        "total_costs_usd": 3132.99,
-        "total_dividends_usd": 0.0,
-        "regimes": {
-          "صعود": {
-            "trades": 142,
-            "win_rate": 51.4,
-            "expectancy_r": 0.561
-          },
-          "تذبذب": {
-            "trades": 12,
-            "win_rate": 66.7,
-            "expectancy_r": 1.12
+            "trades": 29,
+            "win_rate": 41.4,
+            "expectancy_r": 1.029
           },
           "هبوط": {
             "trades": 0,
@@ -442,10 +55,419 @@
         }
       },
       "dev_score": 0.6501,
-      "dev_bh_fdr_q": 0.01271
+      "dev_bh_fdr_q": 0.00421
+    },
+    {
+      "trial_id": "CR_MOM_DONCHIAN_1D_T2",
+      "trial_signature": "CR_MOM_DONCHIAN_1D|{\"atr_stop\": 2.5, \"breakout_len\": 20}|2018-08-01_2022-12-31",
+      "strategy_id": "CR_MOM_DONCHIAN_1D",
+      "market": "crypto_spot",
+      "timeframe": "1d",
+      "params": {
+        "breakout_len": 20,
+        "atr_stop": 2.5
+      },
+      "dev_sr_per_trade": 0.2386,
+      "dev_metrics": {
+        "trades_count": 214,
+        "win_rate": 45.79,
+        "avg_win_r": 2.292,
+        "avg_loss_r": 0.737,
+        "payoff_ratio": 3.109,
+        "expectancy_r": 0.6502,
+        "profit_factor": 2.627,
+        "max_drawdown": 17.59,
+        "total_return": 171.64,
+        "cagr": 25.39,
+        "exposure_pct": 43.03,
+        "trades_per_month": 4.04,
+        "sharpe_trade": 1.661,
+        "t_stat_r": 3.49,
+        "p_value_r": 0.00029,
+        "intrabar_conflicts": 0,
+        "total_costs_usd": 5290.72,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 186,
+            "win_rate": 45.7,
+            "expectancy_r": 0.626
+          },
+          "تذبذب": {
+            "trades": 28,
+            "win_rate": 46.4,
+            "expectancy_r": 0.813
+          },
+          "هبوط": {
+            "trades": 0,
+            "win_rate": 0.0,
+            "expectancy_r": 0.0
+          }
+        }
+      },
+      "dev_score": 0.6823,
+      "dev_bh_fdr_q": 0.00125
+    },
+    {
+      "trial_id": "CR_MOM_DONCHIAN_1D_T3",
+      "trial_signature": "CR_MOM_DONCHIAN_1D|{\"atr_stop\": 3.0, \"breakout_len\": 20}|2018-08-01_2022-12-31",
+      "strategy_id": "CR_MOM_DONCHIAN_1D",
+      "market": "crypto_spot",
+      "timeframe": "1d",
+      "params": {
+        "breakout_len": 20,
+        "atr_stop": 3.0
+      },
+      "dev_sr_per_trade": 0.2532,
+      "dev_metrics": {
+        "trades_count": 201,
+        "win_rate": 50.25,
+        "avg_win_r": 1.915,
+        "avg_loss_r": 0.709,
+        "payoff_ratio": 2.702,
+        "expectancy_r": 0.6095,
+        "profit_factor": 2.729,
+        "max_drawdown": 15.47,
+        "total_return": 142.54,
+        "cagr": 22.22,
+        "exposure_pct": 45.44,
+        "trades_per_month": 3.79,
+        "sharpe_trade": 1.708,
+        "t_stat_r": 3.59,
+        "p_value_r": 0.00021,
+        "intrabar_conflicts": 0,
+        "total_costs_usd": 4205.47,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 175,
+            "win_rate": 50.3,
+            "expectancy_r": 0.585
+          },
+          "تذبذب": {
+            "trades": 26,
+            "win_rate": 50.0,
+            "expectancy_r": 0.775
+          },
+          "هبوط": {
+            "trades": 0,
+            "win_rate": 0.0,
+            "expectancy_r": 0.0
+          }
+        }
+      },
+      "dev_score": 0.6522,
+      "dev_bh_fdr_q": 0.001
+    },
+    {
+      "trial_id": "CR_MOM_DONCHIAN_1D_T4",
+      "trial_signature": "CR_MOM_DONCHIAN_1D|{\"atr_stop\": 2.0, \"breakout_len\": 30}|2018-08-01_2022-12-31",
+      "strategy_id": "CR_MOM_DONCHIAN_1D",
+      "market": "crypto_spot",
+      "timeframe": "1d",
+      "params": {
+        "breakout_len": 30,
+        "atr_stop": 2.0
+      },
+      "dev_sr_per_trade": 0.1999,
+      "dev_metrics": {
+        "trades_count": 217,
+        "win_rate": 43.32,
+        "avg_win_r": 2.599,
+        "avg_loss_r": 0.847,
+        "payoff_ratio": 3.069,
+        "expectancy_r": 0.6458,
+        "profit_factor": 2.345,
+        "max_drawdown": 15.07,
+        "total_return": 169.17,
+        "cagr": 25.13,
+        "exposure_pct": 39.43,
+        "trades_per_month": 4.09,
+        "sharpe_trade": 1.401,
+        "t_stat_r": 2.945,
+        "p_value_r": 0.00179,
+        "intrabar_conflicts": 0,
+        "total_costs_usd": 6586.95,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 195,
+            "win_rate": 42.6,
+            "expectancy_r": 0.562
+          },
+          "تذبذب": {
+            "trades": 22,
+            "win_rate": 50.0,
+            "expectancy_r": 1.388
+          },
+          "هبوط": {
+            "trades": 0,
+            "win_rate": 0.0,
+            "expectancy_r": 0.0
+          }
+        }
+      },
+      "dev_score": 0.6781,
+      "dev_bh_fdr_q": 0.00531
+    },
+    {
+      "trial_id": "CR_MOM_DONCHIAN_1D_T5",
+      "trial_signature": "CR_MOM_DONCHIAN_1D|{\"atr_stop\": 2.5, \"breakout_len\": 30}|2018-08-01_2022-12-31",
+      "strategy_id": "CR_MOM_DONCHIAN_1D",
+      "market": "crypto_spot",
+      "timeframe": "1d",
+      "params": {
+        "breakout_len": 30,
+        "atr_stop": 2.5
+      },
+      "dev_sr_per_trade": 0.2467,
+      "dev_metrics": {
+        "trades_count": 198,
+        "win_rate": 48.99,
+        "avg_win_r": 2.179,
+        "avg_loss_r": 0.753,
+        "payoff_ratio": 2.894,
+        "expectancy_r": 0.6835,
+        "profit_factor": 2.779,
+        "max_drawdown": 15.82,
+        "total_return": 164.48,
+        "cagr": 24.64,
+        "exposure_pct": 41.54,
+        "trades_per_month": 3.74,
+        "sharpe_trade": 1.652,
+        "t_stat_r": 3.471,
+        "p_value_r": 0.00032,
+        "intrabar_conflicts": 0,
+        "total_costs_usd": 4906.64,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 177,
+            "win_rate": 48.6,
+            "expectancy_r": 0.635
+          },
+          "تذبذب": {
+            "trades": 21,
+            "win_rate": 52.4,
+            "expectancy_r": 1.094
+          },
+          "هبوط": {
+            "trades": 0,
+            "win_rate": 0.0,
+            "expectancy_r": 0.0
+          }
+        }
+      },
+      "dev_score": 0.7244,
+      "dev_bh_fdr_q": 0.00125
+    },
+    {
+      "trial_id": "CR_MOM_DONCHIAN_1D_T6",
+      "trial_signature": "CR_MOM_DONCHIAN_1D|{\"atr_stop\": 3.0, \"breakout_len\": 30}|2018-08-01_2022-12-31",
+      "strategy_id": "CR_MOM_DONCHIAN_1D",
+      "market": "crypto_spot",
+      "timeframe": "1d",
+      "params": {
+        "breakout_len": 30,
+        "atr_stop": 3.0
+      },
+      "dev_sr_per_trade": 0.266,
+      "dev_metrics": {
+        "trades_count": 186,
+        "win_rate": 53.76,
+        "avg_win_r": 1.825,
+        "avg_loss_r": 0.715,
+        "payoff_ratio": 2.552,
+        "expectancy_r": 0.6505,
+        "profit_factor": 2.967,
+        "max_drawdown": 14.35,
+        "total_return": 140.13,
+        "cagr": 21.94,
+        "exposure_pct": 43.83,
+        "trades_per_month": 3.51,
+        "sharpe_trade": 1.727,
+        "t_stat_r": 3.628,
+        "p_value_r": 0.00018,
+        "intrabar_conflicts": 0,
+        "total_costs_usd": 3907.57,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 166,
+            "win_rate": 53.6,
+            "expectancy_r": 0.61
+          },
+          "تذبذب": {
+            "trades": 20,
+            "win_rate": 55.0,
+            "expectancy_r": 0.984
+          },
+          "هبوط": {
+            "trades": 0,
+            "win_rate": 0.0,
+            "expectancy_r": 0.0
+          }
+        }
+      },
+      "dev_score": 0.6987,
+      "dev_bh_fdr_q": 0.001
+    },
+    {
+      "trial_id": "CR_MOM_DONCHIAN_1D_T7",
+      "trial_signature": "CR_MOM_DONCHIAN_1D|{\"atr_stop\": 2.0, \"breakout_len\": 50}|2018-08-01_2022-12-31",
+      "strategy_id": "CR_MOM_DONCHIAN_1D",
+      "market": "crypto_spot",
+      "timeframe": "1d",
+      "params": {
+        "breakout_len": 50,
+        "atr_stop": 2.0
+      },
+      "dev_sr_per_trade": 0.1868,
+      "dev_metrics": {
+        "trades_count": 198,
+        "win_rate": 42.93,
+        "avg_win_r": 2.498,
+        "avg_loss_r": 0.857,
+        "payoff_ratio": 2.913,
+        "expectancy_r": 0.5829,
+        "profit_factor": 2.191,
+        "max_drawdown": 16.75,
+        "total_return": 125.73,
+        "cagr": 20.25,
+        "exposure_pct": 38.62,
+        "trades_per_month": 3.74,
+        "sharpe_trade": 1.251,
+        "t_stat_r": 2.629,
+        "p_value_r": 0.00462,
+        "intrabar_conflicts": 0,
+        "total_costs_usd": 5961.56,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 181,
+            "win_rate": 42.0,
+            "expectancy_r": 0.51
+          },
+          "تذبذب": {
+            "trades": 17,
+            "win_rate": 52.9,
+            "expectancy_r": 1.354
+          },
+          "هبوط": {
+            "trades": 0,
+            "win_rate": 0.0,
+            "expectancy_r": 0.0
+          }
+        }
+      },
+      "dev_score": 0.5944,
+      "dev_bh_fdr_q": 0.01242
+    },
+    {
+      "trial_id": "CR_MOM_DONCHIAN_1D_T8",
+      "trial_signature": "CR_MOM_DONCHIAN_1D|{\"atr_stop\": 2.5, \"breakout_len\": 50}|2018-08-01_2022-12-31",
+      "strategy_id": "CR_MOM_DONCHIAN_1D",
+      "market": "crypto_spot",
+      "timeframe": "1d",
+      "params": {
+        "breakout_len": 50,
+        "atr_stop": 2.5
+      },
+      "dev_sr_per_trade": 0.2288,
+      "dev_metrics": {
+        "trades_count": 181,
+        "win_rate": 48.07,
+        "avg_win_r": 2.115,
+        "avg_loss_r": 0.776,
+        "payoff_ratio": 2.727,
+        "expectancy_r": 0.6138,
+        "profit_factor": 2.524,
+        "max_drawdown": 15.84,
+        "total_return": 121.94,
+        "cagr": 19.78,
+        "exposure_pct": 40.73,
+        "trades_per_month": 3.42,
+        "sharpe_trade": 1.465,
+        "t_stat_r": 3.078,
+        "p_value_r": 0.0012,
+        "intrabar_conflicts": 0,
+        "total_costs_usd": 4442.47,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 165,
+            "win_rate": 46.7,
+            "expectancy_r": 0.56
+          },
+          "تذبذب": {
+            "trades": 16,
+            "win_rate": 62.5,
+            "expectancy_r": 1.171
+          },
+          "هبوط": {
+            "trades": 0,
+            "win_rate": 0.0,
+            "expectancy_r": 0.0
+          }
+        }
+      },
+      "dev_score": 0.6546,
+      "dev_bh_fdr_q": 0.00382
+    },
+    {
+      "trial_id": "CR_MOM_DONCHIAN_1D_T9",
+      "trial_signature": "CR_MOM_DONCHIAN_1D|{\"atr_stop\": 3.0, \"breakout_len\": 50}|2018-08-01_2022-12-31",
+      "strategy_id": "CR_MOM_DONCHIAN_1D",
+      "market": "crypto_spot",
+      "timeframe": "1d",
+      "params": {
+        "breakout_len": 50,
+        "atr_stop": 3.0
+      },
+      "dev_sr_per_trade": 0.249,
+      "dev_metrics": {
+        "trades_count": 171,
+        "win_rate": 52.63,
+        "avg_win_r": 1.771,
+        "avg_loss_r": 0.722,
+        "payoff_ratio": 2.451,
+        "expectancy_r": 0.5899,
+        "profit_factor": 2.724,
+        "max_drawdown": 14.92,
+        "total_return": 107.45,
+        "cagr": 17.97,
+        "exposure_pct": 43.65,
+        "trades_per_month": 3.23,
+        "sharpe_trade": 1.55,
+        "t_stat_r": 3.256,
+        "p_value_r": 0.00068,
+        "intrabar_conflicts": 0,
+        "total_costs_usd": 3555.5,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 156,
+            "win_rate": 51.3,
+            "expectancy_r": 0.54
+          },
+          "تذبذب": {
+            "trades": 15,
+            "win_rate": 66.7,
+            "expectancy_r": 1.105
+          },
+          "هبوط": {
+            "trades": 0,
+            "win_rate": 0.0,
+            "expectancy_r": 0.0
+          }
+        }
+      },
+      "dev_score": 0.6353,
+      "dev_bh_fdr_q": 0.00254
     },
     {
       "trial_id": "CR_PULLBACK_EMA_1D_T1",
+      "trial_signature": "CR_PULLBACK_EMA_1D|{\"atr_stop\": 1.8, \"rsi_thresh\": 35, \"target_r\": 2.0}|2018-08-01_2022-12-31",
       "strategy_id": "CR_PULLBACK_EMA_1D",
       "market": "crypto_spot",
       "timeframe": "1d",
@@ -454,35 +476,36 @@
         "atr_stop": 1.8,
         "target_r": 2.0
       },
+      "dev_sr_per_trade": 0.1821,
       "dev_metrics": {
-        "trades_count": 262,
-        "win_rate": 37.79,
-        "avg_win_r": 1.267,
-        "avg_loss_r": 0.508,
-        "payoff_ratio": 2.496,
-        "expectancy_r": 0.163,
-        "profit_factor": 1.516,
-        "max_drawdown": 10.16,
-        "total_return": 36.67,
-        "cagr": 9.11,
-        "exposure_pct": 39.65,
-        "trades_per_month": 6.09,
-        "sharpe_trade": 1.362,
-        "t_stat_r": 2.578,
-        "p_value_r": 0.00524,
+        "trades_count": 286,
+        "win_rate": 38.81,
+        "avg_win_r": 1.303,
+        "avg_loss_r": 0.516,
+        "payoff_ratio": 2.526,
+        "expectancy_r": 0.1901,
+        "profit_factor": 1.602,
+        "max_drawdown": 10.44,
+        "total_return": 49.0,
+        "cagr": 9.45,
+        "exposure_pct": 37.94,
+        "trades_per_month": 5.4,
+        "sharpe_trade": 1.466,
+        "t_stat_r": 3.08,
+        "p_value_r": 0.00113,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 6126.51,
+        "total_costs_usd": 6820.87,
         "total_dividends_usd": 0.0,
         "regimes": {
           "صعود": {
-            "trades": 233,
-            "win_rate": 37.3,
-            "expectancy_r": 0.181
+            "trades": 255,
+            "win_rate": 38.4,
+            "expectancy_r": 0.204
           },
           "تذبذب": {
-            "trades": 24,
-            "win_rate": 45.8,
-            "expectancy_r": 0.136
+            "trades": 26,
+            "win_rate": 46.2,
+            "expectancy_r": 0.197
           },
           "هبوط": {
             "trades": 5,
@@ -491,11 +514,12 @@
           }
         }
       },
-      "dev_score": 0.1535,
-      "dev_bh_fdr_q": 0.02651
+      "dev_score": 0.1861,
+      "dev_bh_fdr_q": 0.00374
     },
     {
       "trial_id": "CR_PULLBACK_EMA_1D_T2",
+      "trial_signature": "CR_PULLBACK_EMA_1D|{\"atr_stop\": 1.8, \"rsi_thresh\": 35, \"target_r\": 2.5}|2018-08-01_2022-12-31",
       "strategy_id": "CR_PULLBACK_EMA_1D",
       "market": "crypto_spot",
       "timeframe": "1d",
@@ -504,35 +528,36 @@
         "atr_stop": 1.8,
         "target_r": 2.5
       },
+      "dev_sr_per_trade": 0.2142,
       "dev_metrics": {
-        "trades_count": 257,
-        "win_rate": 37.74,
-        "avg_win_r": 1.367,
-        "avg_loss_r": 0.495,
-        "payoff_ratio": 2.762,
-        "expectancy_r": 0.2079,
-        "profit_factor": 1.675,
-        "max_drawdown": 10.16,
-        "total_return": 47.92,
-        "cagr": 11.54,
-        "exposure_pct": 40.41,
-        "trades_per_month": 5.98,
-        "sharpe_trade": 1.575,
-        "t_stat_r": 2.982,
-        "p_value_r": 0.00157,
+        "trades_count": 281,
+        "win_rate": 38.79,
+        "avg_win_r": 1.432,
+        "avg_loss_r": 0.504,
+        "payoff_ratio": 2.842,
+        "expectancy_r": 0.247,
+        "profit_factor": 1.801,
+        "max_drawdown": 11.17,
+        "total_return": 66.49,
+        "cagr": 12.24,
+        "exposure_pct": 38.75,
+        "trades_per_month": 5.3,
+        "sharpe_trade": 1.709,
+        "t_stat_r": 3.59,
+        "p_value_r": 0.00019,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 6029.11,
+        "total_costs_usd": 6731.59,
         "total_dividends_usd": 0.0,
         "regimes": {
           "صعود": {
-            "trades": 231,
-            "win_rate": 36.8,
-            "expectancy_r": 0.218
+            "trades": 253,
+            "win_rate": 37.9,
+            "expectancy_r": 0.253
           },
           "تذبذب": {
-            "trades": 22,
+            "trades": 24,
             "win_rate": 50.0,
-            "expectancy_r": 0.234
+            "expectancy_r": 0.312
           },
           "هبوط": {
             "trades": 4,
@@ -541,11 +566,12 @@
           }
         }
       },
-      "dev_score": 0.2111,
-      "dev_bh_fdr_q": 0.0135
+      "dev_score": 0.2552,
+      "dev_bh_fdr_q": 0.001
     },
     {
       "trial_id": "CR_PULLBACK_EMA_1D_T3",
+      "trial_signature": "CR_PULLBACK_EMA_1D|{\"atr_stop\": 2.2, \"rsi_thresh\": 35, \"target_r\": 2.0}|2018-08-01_2022-12-31",
       "strategy_id": "CR_PULLBACK_EMA_1D",
       "market": "crypto_spot",
       "timeframe": "1d",
@@ -554,35 +580,36 @@
         "atr_stop": 2.2,
         "target_r": 2.0
       },
+      "dev_sr_per_trade": 0.2169,
       "dev_metrics": {
-        "trades_count": 251,
-        "win_rate": 39.04,
-        "avg_win_r": 1.106,
-        "avg_loss_r": 0.426,
-        "payoff_ratio": 2.598,
-        "expectancy_r": 0.1724,
-        "profit_factor": 1.664,
-        "max_drawdown": 8.38,
-        "total_return": 37.47,
-        "cagr": 9.29,
-        "exposure_pct": 40.57,
-        "trades_per_month": 5.84,
-        "sharpe_trade": 1.548,
-        "t_stat_r": 2.931,
-        "p_value_r": 0.00185,
+        "trades_count": 273,
+        "win_rate": 40.29,
+        "avg_win_r": 1.158,
+        "avg_loss_r": 0.432,
+        "payoff_ratio": 2.678,
+        "expectancy_r": 0.2083,
+        "profit_factor": 1.807,
+        "max_drawdown": 8.92,
+        "total_return": 52.08,
+        "cagr": 9.96,
+        "exposure_pct": 38.93,
+        "trades_per_month": 5.15,
+        "sharpe_trade": 1.705,
+        "t_stat_r": 3.584,
+        "p_value_r": 0.0002,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 4852.66,
+        "total_costs_usd": 5387.71,
         "total_dividends_usd": 0.0,
         "regimes": {
           "صعود": {
-            "trades": 224,
-            "win_rate": 37.5,
-            "expectancy_r": 0.172
+            "trades": 244,
+            "win_rate": 38.9,
+            "expectancy_r": 0.206
           },
           "تذبذب": {
-            "trades": 23,
-            "win_rate": 56.5,
-            "expectancy_r": 0.287
+            "trades": 25,
+            "win_rate": 56.0,
+            "expectancy_r": 0.339
           },
           "هبوط": {
             "trades": 4,
@@ -591,11 +618,12 @@
           }
         }
       },
-      "dev_score": 0.1836,
-      "dev_bh_fdr_q": 0.01446
+      "dev_score": 0.2283,
+      "dev_bh_fdr_q": 0.001
     },
     {
       "trial_id": "CR_PULLBACK_EMA_1D_T4",
+      "trial_signature": "CR_PULLBACK_EMA_1D|{\"atr_stop\": 2.2, \"rsi_thresh\": 35, \"target_r\": 2.5}|2018-08-01_2022-12-31",
       "strategy_id": "CR_PULLBACK_EMA_1D",
       "market": "crypto_spot",
       "timeframe": "1d",
@@ -604,35 +632,36 @@
         "atr_stop": 2.2,
         "target_r": 2.5
       },
+      "dev_sr_per_trade": 0.2384,
       "dev_metrics": {
-        "trades_count": 250,
-        "win_rate": 38.8,
-        "avg_win_r": 1.204,
-        "avg_loss_r": 0.423,
-        "payoff_ratio": 2.847,
-        "expectancy_r": 0.2082,
-        "profit_factor": 1.805,
-        "max_drawdown": 8.38,
-        "total_return": 46.65,
-        "cagr": 11.28,
-        "exposure_pct": 40.72,
-        "trades_per_month": 5.81,
-        "sharpe_trade": 1.7,
-        "t_stat_r": 3.218,
-        "p_value_r": 0.00073,
+        "trades_count": 272,
+        "win_rate": 40.07,
+        "avg_win_r": 1.275,
+        "avg_loss_r": 0.429,
+        "payoff_ratio": 2.97,
+        "expectancy_r": 0.2538,
+        "profit_factor": 1.986,
+        "max_drawdown": 8.59,
+        "total_return": 66.31,
+        "cagr": 12.21,
+        "exposure_pct": 39.37,
+        "trades_per_month": 5.13,
+        "sharpe_trade": 1.871,
+        "t_stat_r": 3.932,
+        "p_value_r": 5e-05,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 4856.45,
+        "total_costs_usd": 5397.81,
         "total_dividends_usd": 0.0,
         "regimes": {
           "صعود": {
-            "trades": 223,
-            "win_rate": 37.2,
-            "expectancy_r": 0.208
+            "trades": 243,
+            "win_rate": 38.7,
+            "expectancy_r": 0.251
           },
           "تذبذب": {
-            "trades": 23,
-            "win_rate": 56.5,
-            "expectancy_r": 0.329
+            "trades": 25,
+            "win_rate": 56.0,
+            "expectancy_r": 0.398
           },
           "هبوط": {
             "trades": 4,
@@ -641,11 +670,12 @@
           }
         }
       },
-      "dev_score": 0.2307,
-      "dev_bh_fdr_q": 0.01046
+      "dev_score": 0.2897,
+      "dev_bh_fdr_q": 0.00043
     },
     {
       "trial_id": "CR_PULLBACK_EMA_1D_T5",
+      "trial_signature": "CR_PULLBACK_EMA_1D|{\"atr_stop\": 1.8, \"rsi_thresh\": 45, \"target_r\": 2.0}|2018-08-01_2022-12-31",
       "strategy_id": "CR_PULLBACK_EMA_1D",
       "market": "crypto_spot",
       "timeframe": "1d",
@@ -654,35 +684,36 @@
         "atr_stop": 1.8,
         "target_r": 2.0
       },
+      "dev_sr_per_trade": 0.1613,
       "dev_metrics": {
-        "trades_count": 355,
-        "win_rate": 37.46,
-        "avg_win_r": 1.298,
-        "avg_loss_r": 0.527,
-        "payoff_ratio": 2.463,
-        "expectancy_r": 0.1568,
-        "profit_factor": 1.476,
+        "trades_count": 390,
+        "win_rate": 37.95,
+        "avg_win_r": 1.337,
+        "avg_loss_r": 0.541,
+        "payoff_ratio": 2.47,
+        "expectancy_r": 0.1715,
+        "profit_factor": 1.511,
         "max_drawdown": 16.71,
-        "total_return": 50.15,
-        "cagr": 12.01,
-        "exposure_pct": 42.93,
-        "trades_per_month": 8.25,
-        "sharpe_trade": 1.496,
-        "t_stat_r": 2.832,
-        "p_value_r": 0.00245,
+        "total_return": 63.08,
+        "cagr": 11.71,
+        "exposure_pct": 40.98,
+        "trades_per_month": 7.36,
+        "sharpe_trade": 1.515,
+        "t_stat_r": 3.185,
+        "p_value_r": 0.00078,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 8537.49,
+        "total_costs_usd": 9565.91,
         "total_dividends_usd": 0.0,
         "regimes": {
           "صعود": {
-            "trades": 317,
-            "win_rate": 37.5,
-            "expectancy_r": 0.174
+            "trades": 349,
+            "win_rate": 37.8,
+            "expectancy_r": 0.179
           },
           "تذبذب": {
-            "trades": 32,
-            "win_rate": 40.6,
-            "expectancy_r": 0.136
+            "trades": 35,
+            "win_rate": 42.9,
+            "expectancy_r": 0.232
           },
           "هبوط": {
             "trades": 6,
@@ -691,11 +722,12 @@
           }
         }
       },
-      "dev_score": 0.1113,
-      "dev_bh_fdr_q": 0.01505
+      "dev_score": 0.1288,
+      "dev_bh_fdr_q": 0.0028
     },
     {
       "trial_id": "CR_PULLBACK_EMA_1D_T6",
+      "trial_signature": "CR_PULLBACK_EMA_1D|{\"atr_stop\": 1.8, \"rsi_thresh\": 45, \"target_r\": 2.5}|2018-08-01_2022-12-31",
       "strategy_id": "CR_PULLBACK_EMA_1D",
       "market": "crypto_spot",
       "timeframe": "1d",
@@ -704,35 +736,36 @@
         "atr_stop": 1.8,
         "target_r": 2.5
       },
+      "dev_sr_per_trade": 0.1809,
       "dev_metrics": {
-        "trades_count": 346,
-        "win_rate": 36.42,
-        "avg_win_r": 1.403,
-        "avg_loss_r": 0.514,
-        "payoff_ratio": 2.729,
-        "expectancy_r": 0.184,
-        "profit_factor": 1.563,
+        "trades_count": 381,
+        "win_rate": 37.27,
+        "avg_win_r": 1.463,
+        "avg_loss_r": 0.532,
+        "payoff_ratio": 2.748,
+        "expectancy_r": 0.2112,
+        "profit_factor": 1.632,
         "max_drawdown": 14.64,
-        "total_return": 59.18,
-        "cagr": 13.85,
-        "exposure_pct": 43.39,
-        "trades_per_month": 8.05,
-        "sharpe_trade": 1.598,
-        "t_stat_r": 3.026,
-        "p_value_r": 0.00133,
+        "total_return": 80.16,
+        "cagr": 14.26,
+        "exposure_pct": 42.1,
+        "trades_per_month": 7.19,
+        "sharpe_trade": 1.68,
+        "t_stat_r": 3.531,
+        "p_value_r": 0.00023,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 8311.25,
+        "total_costs_usd": 9350.23,
         "total_dividends_usd": 0.0,
         "regimes": {
           "صعود": {
-            "trades": 307,
-            "win_rate": 36.5,
-            "expectancy_r": 0.204
+            "trades": 339,
+            "win_rate": 37.2,
+            "expectancy_r": 0.22
           },
           "تذبذب": {
-            "trades": 32,
-            "win_rate": 40.6,
-            "expectancy_r": 0.183
+            "trades": 35,
+            "win_rate": 42.9,
+            "expectancy_r": 0.302
           },
           "هبوط": {
             "trades": 7,
@@ -741,11 +774,12 @@
           }
         }
       },
-      "dev_score": 0.1558,
-      "dev_bh_fdr_q": 0.01271
+      "dev_score": 0.1886,
+      "dev_bh_fdr_q": 0.00104
     },
     {
       "trial_id": "CR_PULLBACK_EMA_1D_T7",
+      "trial_signature": "CR_PULLBACK_EMA_1D|{\"atr_stop\": 2.2, \"rsi_thresh\": 45, \"target_r\": 2.0}|2018-08-01_2022-12-31",
       "strategy_id": "CR_PULLBACK_EMA_1D",
       "market": "crypto_spot",
       "timeframe": "1d",
@@ -754,35 +788,36 @@
         "atr_stop": 2.2,
         "target_r": 2.0
       },
+      "dev_sr_per_trade": 0.1891,
       "dev_metrics": {
-        "trades_count": 337,
-        "win_rate": 37.98,
-        "avg_win_r": 1.15,
-        "avg_loss_r": 0.446,
-        "payoff_ratio": 2.579,
-        "expectancy_r": 0.1602,
-        "profit_factor": 1.58,
+        "trades_count": 367,
+        "win_rate": 39.24,
+        "avg_win_r": 1.186,
+        "avg_loss_r": 0.461,
+        "payoff_ratio": 2.575,
+        "expectancy_r": 0.1855,
+        "profit_factor": 1.663,
         "max_drawdown": 13.7,
-        "total_return": 48.62,
-        "cagr": 11.69,
-        "exposure_pct": 43.62,
-        "trades_per_month": 7.84,
-        "sharpe_trade": 1.629,
-        "t_stat_r": 3.083,
-        "p_value_r": 0.00111,
+        "total_return": 64.94,
+        "cagr": 12.0,
+        "exposure_pct": 42.34,
+        "trades_per_month": 6.93,
+        "sharpe_trade": 1.724,
+        "t_stat_r": 3.623,
+        "p_value_r": 0.00017,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 6755.41,
+        "total_costs_usd": 7500.09,
         "total_dividends_usd": 0.0,
         "regimes": {
           "صعود": {
-            "trades": 300,
-            "win_rate": 37.3,
-            "expectancy_r": 0.164
+            "trades": 327,
+            "win_rate": 38.5,
+            "expectancy_r": 0.182
           },
           "تذبذب": {
-            "trades": 32,
-            "win_rate": 46.9,
-            "expectancy_r": 0.241
+            "trades": 35,
+            "win_rate": 48.6,
+            "expectancy_r": 0.329
           },
           "هبوط": {
             "trades": 5,
@@ -791,11 +826,12 @@
           }
         }
       },
-      "dev_score": 0.1381,
-      "dev_bh_fdr_q": 0.01271
+      "dev_score": 0.17,
+      "dev_bh_fdr_q": 0.001
     },
     {
       "trial_id": "CR_PULLBACK_EMA_1D_T8",
+      "trial_signature": "CR_PULLBACK_EMA_1D|{\"atr_stop\": 2.2, \"rsi_thresh\": 45, \"target_r\": 2.5}|2018-08-01_2022-12-31",
       "strategy_id": "CR_PULLBACK_EMA_1D",
       "market": "crypto_spot",
       "timeframe": "1d",
@@ -804,35 +840,36 @@
         "atr_stop": 2.2,
         "target_r": 2.5
       },
+      "dev_sr_per_trade": 0.2072,
       "dev_metrics": {
-        "trades_count": 334,
-        "win_rate": 37.43,
-        "avg_win_r": 1.258,
-        "avg_loss_r": 0.448,
-        "payoff_ratio": 2.807,
-        "expectancy_r": 0.1905,
-        "profit_factor": 1.679,
+        "trades_count": 364,
+        "win_rate": 38.74,
+        "avg_win_r": 1.315,
+        "avg_loss_r": 0.463,
+        "payoff_ratio": 2.84,
+        "expectancy_r": 0.2257,
+        "profit_factor": 1.796,
         "max_drawdown": 12.41,
-        "total_return": 59.44,
-        "cagr": 13.9,
-        "exposure_pct": 44.0,
-        "trades_per_month": 7.77,
-        "sharpe_trade": 1.75,
-        "t_stat_r": 3.313,
-        "p_value_r": 0.00051,
+        "total_return": 82.86,
+        "cagr": 14.65,
+        "exposure_pct": 43.15,
+        "trades_per_month": 6.87,
+        "sharpe_trade": 1.881,
+        "t_stat_r": 3.953,
+        "p_value_r": 5e-05,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 6733.64,
+        "total_costs_usd": 7486.69,
         "total_dividends_usd": 0.0,
         "regimes": {
           "صعود": {
-            "trades": 296,
-            "win_rate": 36.8,
-            "expectancy_r": 0.192
+            "trades": 323,
+            "win_rate": 38.1,
+            "expectancy_r": 0.221
           },
           "تذبذب": {
-            "trades": 32,
-            "win_rate": 46.9,
-            "expectancy_r": 0.331
+            "trades": 35,
+            "win_rate": 48.6,
+            "expectancy_r": 0.415
           },
           "هبوط": {
             "trades": 6,
@@ -841,11 +878,12 @@
           }
         }
       },
-      "dev_score": 0.1828,
-      "dev_bh_fdr_q": 0.00929
+      "dev_score": 0.2273,
+      "dev_bh_fdr_q": 0.00043
     },
     {
       "trial_id": "CR_VOL_SQUEEZE_4H_T1",
+      "trial_signature": "CR_VOL_SQUEEZE_4H|{\"atr_stop\": 2.0, \"donchian_len\": 20}|2019-06-01_2022-12-31",
       "strategy_id": "CR_VOL_SQUEEZE_4H",
       "market": "crypto_spot",
       "timeframe": "4h",
@@ -853,6 +891,7 @@
         "donchian_len": 20,
         "atr_stop": 2.0
       },
+      "dev_sr_per_trade": 0.0998,
       "dev_metrics": {
         "trades_count": 574,
         "win_rate": 43.73,
@@ -891,10 +930,11 @@
         }
       },
       "dev_score": 0.0278,
-      "dev_bh_fdr_q": 0.02955
+      "dev_bh_fdr_q": 0.01997
     },
     {
       "trial_id": "CR_VOL_SQUEEZE_4H_T2",
+      "trial_signature": "CR_VOL_SQUEEZE_4H|{\"atr_stop\": 2.5, \"donchian_len\": 20}|2019-06-01_2022-12-31",
       "strategy_id": "CR_VOL_SQUEEZE_4H",
       "market": "crypto_spot",
       "timeframe": "4h",
@@ -902,6 +942,7 @@
         "donchian_len": 20,
         "atr_stop": 2.5
       },
+      "dev_sr_per_trade": 0.1019,
       "dev_metrics": {
         "trades_count": 520,
         "win_rate": 44.04,
@@ -940,10 +981,11 @@
         }
       },
       "dev_score": 0.0504,
-      "dev_bh_fdr_q": 0.03271
+      "dev_bh_fdr_q": 0.02208
     },
     {
       "trial_id": "CR_VOL_SQUEEZE_4H_T3",
+      "trial_signature": "CR_VOL_SQUEEZE_4H|{\"atr_stop\": 3.0, \"donchian_len\": 20}|2019-06-01_2022-12-31",
       "strategy_id": "CR_VOL_SQUEEZE_4H",
       "market": "crypto_spot",
       "timeframe": "4h",
@@ -951,6 +993,7 @@
         "donchian_len": 20,
         "atr_stop": 3.0
       },
+      "dev_sr_per_trade": 0.1095,
       "dev_metrics": {
         "trades_count": 491,
         "win_rate": 42.97,
@@ -989,10 +1032,11 @@
         }
       },
       "dev_score": 0.0606,
-      "dev_bh_fdr_q": 0.02924
+      "dev_bh_fdr_q": 0.01921
     },
     {
       "trial_id": "CR_VOL_SQUEEZE_4H_T4",
+      "trial_signature": "CR_VOL_SQUEEZE_4H|{\"atr_stop\": 2.0, \"donchian_len\": 30}|2019-06-01_2022-12-31",
       "strategy_id": "CR_VOL_SQUEEZE_4H",
       "market": "crypto_spot",
       "timeframe": "4h",
@@ -1000,6 +1044,7 @@
         "donchian_len": 30,
         "atr_stop": 2.0
       },
+      "dev_sr_per_trade": 0.1065,
       "dev_metrics": {
         "trades_count": 505,
         "win_rate": 44.95,
@@ -1038,10 +1083,11 @@
         }
       },
       "dev_score": 0.0559,
-      "dev_bh_fdr_q": 0.02955
+      "dev_bh_fdr_q": 0.01997
     },
     {
       "trial_id": "CR_VOL_SQUEEZE_4H_T5",
+      "trial_signature": "CR_VOL_SQUEEZE_4H|{\"atr_stop\": 2.5, \"donchian_len\": 30}|2019-06-01_2022-12-31",
       "strategy_id": "CR_VOL_SQUEEZE_4H",
       "market": "crypto_spot",
       "timeframe": "4h",
@@ -1049,6 +1095,7 @@
         "donchian_len": 30,
         "atr_stop": 2.5
       },
+      "dev_sr_per_trade": 0.1186,
       "dev_metrics": {
         "trades_count": 459,
         "win_rate": 45.75,
@@ -1087,10 +1134,11 @@
         }
       },
       "dev_score": 0.0739,
-      "dev_bh_fdr_q": 0.02714
+      "dev_bh_fdr_q": 0.0148
     },
     {
       "trial_id": "CR_VOL_SQUEEZE_4H_T6",
+      "trial_signature": "CR_VOL_SQUEEZE_4H|{\"atr_stop\": 3.0, \"donchian_len\": 30}|2019-06-01_2022-12-31",
       "strategy_id": "CR_VOL_SQUEEZE_4H",
       "market": "crypto_spot",
       "timeframe": "4h",
@@ -1098,6 +1146,7 @@
         "donchian_len": 30,
         "atr_stop": 3.0
       },
+      "dev_sr_per_trade": 0.1301,
       "dev_metrics": {
         "trades_count": 431,
         "win_rate": 45.01,
@@ -1136,10 +1185,11 @@
         }
       },
       "dev_score": 0.0954,
-      "dev_bh_fdr_q": 0.0193
+      "dev_bh_fdr_q": 0.00996
     },
     {
       "trial_id": "CR_TREND_EMA_4H_T1",
+      "trial_signature": "CR_TREND_EMA_4H|{\"atr_stop\": 2.5, \"breakout_len\": 24}|2019-06-01_2022-12-31",
       "strategy_id": "CR_TREND_EMA_4H",
       "market": "crypto_spot",
       "timeframe": "4h",
@@ -1147,6 +1197,7 @@
         "breakout_len": 24,
         "atr_stop": 2.5
       },
+      "dev_sr_per_trade": -0.1423,
       "dev_metrics": {
         "trades_count": 771,
         "win_rate": 39.04,
@@ -1189,6 +1240,7 @@
     },
     {
       "trial_id": "CR_TREND_EMA_4H_T2",
+      "trial_signature": "CR_TREND_EMA_4H|{\"atr_stop\": 3.0, \"breakout_len\": 24}|2019-06-01_2022-12-31",
       "strategy_id": "CR_TREND_EMA_4H",
       "market": "crypto_spot",
       "timeframe": "4h",
@@ -1196,6 +1248,7 @@
         "breakout_len": 24,
         "atr_stop": 3.0
       },
+      "dev_sr_per_trade": -0.1349,
       "dev_metrics": {
         "trades_count": 771,
         "win_rate": 39.04,
@@ -1238,6 +1291,7 @@
     },
     {
       "trial_id": "CR_TREND_EMA_4H_T3",
+      "trial_signature": "CR_TREND_EMA_4H|{\"atr_stop\": 3.5, \"breakout_len\": 24}|2019-06-01_2022-12-31",
       "strategy_id": "CR_TREND_EMA_4H",
       "market": "crypto_spot",
       "timeframe": "4h",
@@ -1245,6 +1299,7 @@
         "breakout_len": 24,
         "atr_stop": 3.5
       },
+      "dev_sr_per_trade": -0.1326,
       "dev_metrics": {
         "trades_count": 771,
         "win_rate": 39.04,
@@ -1287,6 +1342,7 @@
     },
     {
       "trial_id": "CR_TREND_EMA_4H_T4",
+      "trial_signature": "CR_TREND_EMA_4H|{\"atr_stop\": 2.5, \"breakout_len\": 42}|2019-06-01_2022-12-31",
       "strategy_id": "CR_TREND_EMA_4H",
       "market": "crypto_spot",
       "timeframe": "4h",
@@ -1294,6 +1350,7 @@
         "breakout_len": 42,
         "atr_stop": 2.5
       },
+      "dev_sr_per_trade": -0.1427,
       "dev_metrics": {
         "trades_count": 702,
         "win_rate": 38.46,
@@ -1336,6 +1393,7 @@
     },
     {
       "trial_id": "CR_TREND_EMA_4H_T5",
+      "trial_signature": "CR_TREND_EMA_4H|{\"atr_stop\": 3.0, \"breakout_len\": 42}|2019-06-01_2022-12-31",
       "strategy_id": "CR_TREND_EMA_4H",
       "market": "crypto_spot",
       "timeframe": "4h",
@@ -1343,6 +1401,7 @@
         "breakout_len": 42,
         "atr_stop": 3.0
       },
+      "dev_sr_per_trade": -0.1347,
       "dev_metrics": {
         "trades_count": 702,
         "win_rate": 38.46,
@@ -1385,6 +1444,7 @@
     },
     {
       "trial_id": "CR_TREND_EMA_4H_T6",
+      "trial_signature": "CR_TREND_EMA_4H|{\"atr_stop\": 3.5, \"breakout_len\": 42}|2019-06-01_2022-12-31",
       "strategy_id": "CR_TREND_EMA_4H",
       "market": "crypto_spot",
       "timeframe": "4h",
@@ -1392,6 +1452,7 @@
         "breakout_len": 42,
         "atr_stop": 3.5
       },
+      "dev_sr_per_trade": -0.1324,
       "dev_metrics": {
         "trades_count": 702,
         "win_rate": 38.46,
@@ -1434,6 +1495,7 @@
     },
     {
       "trial_id": "CR_SWEEP_MEANREV_1H_T1",
+      "trial_signature": "CR_SWEEP_MEANREV_1H|{\"atr_stop\": 2.5, \"rsi_thresh\": 15, \"target_r\": 2.0}|2022-02-01_2023-12-31",
       "strategy_id": "CR_SWEEP_MEANREV_1H",
       "market": "crypto_spot",
       "timeframe": "1h",
@@ -1442,6 +1504,7 @@
         "atr_stop": 2.5,
         "target_r": 2.0
       },
+      "dev_sr_per_trade": -0.0335,
       "dev_metrics": {
         "trades_count": 315,
         "win_rate": 62.22,
@@ -1484,6 +1547,7 @@
     },
     {
       "trial_id": "CR_SWEEP_MEANREV_1H_T2",
+      "trial_signature": "CR_SWEEP_MEANREV_1H|{\"atr_stop\": 2.5, \"rsi_thresh\": 15, \"target_r\": 2.5}|2022-02-01_2023-12-31",
       "strategy_id": "CR_SWEEP_MEANREV_1H",
       "market": "crypto_spot",
       "timeframe": "1h",
@@ -1492,6 +1556,7 @@
         "atr_stop": 2.5,
         "target_r": 2.5
       },
+      "dev_sr_per_trade": -0.0332,
       "dev_metrics": {
         "trades_count": 315,
         "win_rate": 62.22,
@@ -1534,6 +1599,7 @@
     },
     {
       "trial_id": "CR_SWEEP_MEANREV_1H_T3",
+      "trial_signature": "CR_SWEEP_MEANREV_1H|{\"atr_stop\": 3.0, \"rsi_thresh\": 15, \"target_r\": 2.0}|2022-02-01_2023-12-31",
       "strategy_id": "CR_SWEEP_MEANREV_1H",
       "market": "crypto_spot",
       "timeframe": "1h",
@@ -1542,6 +1608,7 @@
         "atr_stop": 3.0,
         "target_r": 2.0
       },
+      "dev_sr_per_trade": -0.0264,
       "dev_metrics": {
         "trades_count": 305,
         "win_rate": 64.92,
@@ -1584,6 +1651,7 @@
     },
     {
       "trial_id": "CR_SWEEP_MEANREV_1H_T4",
+      "trial_signature": "CR_SWEEP_MEANREV_1H|{\"atr_stop\": 3.0, \"rsi_thresh\": 15, \"target_r\": 2.5}|2022-02-01_2023-12-31",
       "strategy_id": "CR_SWEEP_MEANREV_1H",
       "market": "crypto_spot",
       "timeframe": "1h",
@@ -1592,6 +1660,7 @@
         "atr_stop": 3.0,
         "target_r": 2.5
       },
+      "dev_sr_per_trade": -0.0218,
       "dev_metrics": {
         "trades_count": 305,
         "win_rate": 64.92,
@@ -1634,6 +1703,7 @@
     },
     {
       "trial_id": "CR_SWEEP_MEANREV_1H_T5",
+      "trial_signature": "CR_SWEEP_MEANREV_1H|{\"atr_stop\": 2.5, \"rsi_thresh\": 25, \"target_r\": 2.0}|2022-02-01_2023-12-31",
       "strategy_id": "CR_SWEEP_MEANREV_1H",
       "market": "crypto_spot",
       "timeframe": "1h",
@@ -1642,6 +1712,7 @@
         "atr_stop": 2.5,
         "target_r": 2.0
       },
+      "dev_sr_per_trade": -0.0237,
       "dev_metrics": {
         "trades_count": 423,
         "win_rate": 63.83,
@@ -1684,6 +1755,7 @@
     },
     {
       "trial_id": "CR_SWEEP_MEANREV_1H_T6",
+      "trial_signature": "CR_SWEEP_MEANREV_1H|{\"atr_stop\": 2.5, \"rsi_thresh\": 25, \"target_r\": 2.5}|2022-02-01_2023-12-31",
       "strategy_id": "CR_SWEEP_MEANREV_1H",
       "market": "crypto_spot",
       "timeframe": "1h",
@@ -1692,6 +1764,7 @@
         "atr_stop": 2.5,
         "target_r": 2.5
       },
+      "dev_sr_per_trade": -0.0235,
       "dev_metrics": {
         "trades_count": 423,
         "win_rate": 63.83,
@@ -1734,6 +1807,7 @@
     },
     {
       "trial_id": "CR_SWEEP_MEANREV_1H_T7",
+      "trial_signature": "CR_SWEEP_MEANREV_1H|{\"atr_stop\": 3.0, \"rsi_thresh\": 25, \"target_r\": 2.0}|2022-02-01_2023-12-31",
       "strategy_id": "CR_SWEEP_MEANREV_1H",
       "market": "crypto_spot",
       "timeframe": "1h",
@@ -1742,6 +1816,7 @@
         "atr_stop": 3.0,
         "target_r": 2.0
       },
+      "dev_sr_per_trade": -0.0092,
       "dev_metrics": {
         "trades_count": 405,
         "win_rate": 66.91,
@@ -1780,10 +1855,11 @@
         }
       },
       "dev_score": -0.0625,
-      "dev_bh_fdr_q": 0.9857
+      "dev_bh_fdr_q": 0.96637
     },
     {
       "trial_id": "CR_SWEEP_MEANREV_1H_T8",
+      "trial_signature": "CR_SWEEP_MEANREV_1H|{\"atr_stop\": 3.0, \"rsi_thresh\": 25, \"target_r\": 2.5}|2022-02-01_2023-12-31",
       "strategy_id": "CR_SWEEP_MEANREV_1H",
       "market": "crypto_spot",
       "timeframe": "1h",
@@ -1792,6 +1868,7 @@
         "atr_stop": 3.0,
         "target_r": 2.5
       },
+      "dev_sr_per_trade": -0.0057,
       "dev_metrics": {
         "trades_count": 405,
         "win_rate": 66.91,
@@ -1830,10 +1907,11 @@
         }
       },
       "dev_score": -0.0564,
-      "dev_bh_fdr_q": 0.95732
+      "dev_bh_fdr_q": 0.93817
     },
     {
       "trial_id": "CR_MOM_IMPULSE_15M_T1",
+      "trial_signature": "CR_MOM_IMPULSE_15M|{\"atr_stop\": 3.0, \"breakout_len\": 24}|2024-01-15_2024-12-31",
       "strategy_id": "CR_MOM_IMPULSE_15M",
       "market": "crypto_spot",
       "timeframe": "15m",
@@ -1841,6 +1919,7 @@
         "breakout_len": 24,
         "atr_stop": 3.0
       },
+      "dev_sr_per_trade": -0.1677,
       "dev_metrics": {
         "trades_count": 307,
         "win_rate": 32.9,
@@ -1883,6 +1962,7 @@
     },
     {
       "trial_id": "CR_MOM_IMPULSE_15M_T2",
+      "trial_signature": "CR_MOM_IMPULSE_15M|{\"atr_stop\": 3.5, \"breakout_len\": 24}|2024-01-15_2024-12-31",
       "strategy_id": "CR_MOM_IMPULSE_15M",
       "market": "crypto_spot",
       "timeframe": "15m",
@@ -1890,6 +1970,7 @@
         "breakout_len": 24,
         "atr_stop": 3.5
       },
+      "dev_sr_per_trade": -0.1358,
       "dev_metrics": {
         "trades_count": 285,
         "win_rate": 38.25,
@@ -1932,6 +2013,7 @@
     },
     {
       "trial_id": "CR_MOM_IMPULSE_15M_T3",
+      "trial_signature": "CR_MOM_IMPULSE_15M|{\"atr_stop\": 4.0, \"breakout_len\": 24}|2024-01-15_2024-12-31",
       "strategy_id": "CR_MOM_IMPULSE_15M",
       "market": "crypto_spot",
       "timeframe": "15m",
@@ -1939,6 +2021,7 @@
         "breakout_len": 24,
         "atr_stop": 4.0
       },
+      "dev_sr_per_trade": -0.1294,
       "dev_metrics": {
         "trades_count": 275,
         "win_rate": 40.0,
@@ -1981,6 +2064,7 @@
     },
     {
       "trial_id": "CR_MOM_IMPULSE_15M_T4",
+      "trial_signature": "CR_MOM_IMPULSE_15M|{\"atr_stop\": 3.0, \"breakout_len\": 48}|2024-01-15_2024-12-31",
       "strategy_id": "CR_MOM_IMPULSE_15M",
       "market": "crypto_spot",
       "timeframe": "15m",
@@ -1988,6 +2072,7 @@
         "breakout_len": 48,
         "atr_stop": 3.0
       },
+      "dev_sr_per_trade": -0.182,
       "dev_metrics": {
         "trades_count": 283,
         "win_rate": 32.86,
@@ -2030,6 +2115,7 @@
     },
     {
       "trial_id": "CR_MOM_IMPULSE_15M_T5",
+      "trial_signature": "CR_MOM_IMPULSE_15M|{\"atr_stop\": 3.5, \"breakout_len\": 48}|2024-01-15_2024-12-31",
       "strategy_id": "CR_MOM_IMPULSE_15M",
       "market": "crypto_spot",
       "timeframe": "15m",
@@ -2037,6 +2123,7 @@
         "breakout_len": 48,
         "atr_stop": 3.5
       },
+      "dev_sr_per_trade": -0.1367,
       "dev_metrics": {
         "trades_count": 261,
         "win_rate": 37.93,
@@ -2079,6 +2166,7 @@
     },
     {
       "trial_id": "CR_MOM_IMPULSE_15M_T6",
+      "trial_signature": "CR_MOM_IMPULSE_15M|{\"atr_stop\": 4.0, \"breakout_len\": 48}|2024-01-15_2024-12-31",
       "strategy_id": "CR_MOM_IMPULSE_15M",
       "market": "crypto_spot",
       "timeframe": "15m",
@@ -2086,6 +2174,7 @@
         "breakout_len": 48,
         "atr_stop": 4.0
       },
+      "dev_sr_per_trade": -0.141,
       "dev_metrics": {
         "trades_count": 255,
         "win_rate": 38.82,
@@ -2128,6 +2217,7 @@
     },
     {
       "trial_id": "EQ_RS_BREAKOUT_1D_T1",
+      "trial_signature": "EQ_RS_BREAKOUT_1D|{\"atr_stop\": 2.0, \"breakout_len\": 20}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_RS_BREAKOUT_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -2135,48 +2225,50 @@
         "breakout_len": 20,
         "atr_stop": 2.0
       },
+      "dev_sr_per_trade": 0.1283,
       "dev_metrics": {
-        "trades_count": 259,
-        "win_rate": 44.02,
-        "avg_win_r": 1.278,
-        "avg_loss_r": 0.727,
-        "payoff_ratio": 1.758,
-        "expectancy_r": 0.1556,
-        "profit_factor": 1.382,
-        "max_drawdown": 10.1,
-        "total_return": 33.55,
-        "cagr": 8.41,
-        "exposure_pct": 40.57,
-        "trades_per_month": 6.02,
-        "sharpe_trade": 0.992,
-        "t_stat_r": 1.878,
-        "p_value_r": 0.03077,
+        "trades_count": 870,
+        "win_rate": 42.3,
+        "avg_win_r": 1.51,
+        "avg_loss_r": 0.751,
+        "payoff_ratio": 2.01,
+        "expectancy_r": 0.2053,
+        "profit_factor": 1.474,
+        "max_drawdown": 31.94,
+        "total_return": 258.67,
+        "cagr": 16.93,
+        "exposure_pct": 59.22,
+        "trades_per_month": 8.88,
+        "sharpe_trade": 1.324,
+        "t_stat_r": 3.784,
+        "p_value_r": 8e-05,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 8032.07,
-        "total_dividends_usd": 4210.63,
+        "total_costs_usd": 28396.35,
+        "total_dividends_usd": 17035.27,
         "regimes": {
           "صعود": {
-            "trades": 178,
-            "win_rate": 42.7,
-            "expectancy_r": 0.038
+            "trades": 340,
+            "win_rate": 44.1,
+            "expectancy_r": 0.298
           },
           "تذبذب": {
-            "trades": 80,
-            "win_rate": 46.2,
-            "expectancy_r": 0.418
+            "trades": 519,
+            "win_rate": 41.2,
+            "expectancy_r": 0.155
           },
           "هبوط": {
-            "trades": 1,
-            "win_rate": 100.0,
-            "expectancy_r": 0.106
+            "trades": 11,
+            "win_rate": 36.4,
+            "expectancy_r": -0.264
           }
         }
       },
-      "dev_score": 0.1357,
-      "dev_bh_fdr_q": 0.07783
+      "dev_score": 0.0835,
+      "dev_bh_fdr_q": 0.00057
     },
     {
       "trial_id": "EQ_RS_BREAKOUT_1D_T2",
+      "trial_signature": "EQ_RS_BREAKOUT_1D|{\"atr_stop\": 2.5, \"breakout_len\": 20}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_RS_BREAKOUT_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -2184,48 +2276,50 @@
         "breakout_len": 20,
         "atr_stop": 2.5
       },
+      "dev_sr_per_trade": 0.1385,
       "dev_metrics": {
-        "trades_count": 251,
-        "win_rate": 47.81,
-        "avg_win_r": 1.11,
-        "avg_loss_r": 0.64,
-        "payoff_ratio": 1.734,
-        "expectancy_r": 0.1966,
-        "profit_factor": 1.588,
-        "max_drawdown": 7.21,
-        "total_return": 42.87,
-        "cagr": 10.47,
-        "exposure_pct": 40.72,
-        "trades_per_month": 5.84,
-        "sharpe_trade": 1.191,
-        "t_stat_r": 2.255,
-        "p_value_r": 0.0125,
+        "trades_count": 833,
+        "win_rate": 45.74,
+        "avg_win_r": 1.235,
+        "avg_loss_r": 0.69,
+        "payoff_ratio": 1.79,
+        "expectancy_r": 0.1905,
+        "profit_factor": 1.509,
+        "max_drawdown": 24.53,
+        "total_return": 214.58,
+        "cagr": 15.07,
+        "exposure_pct": 59.49,
+        "trades_per_month": 8.5,
+        "sharpe_trade": 1.399,
+        "t_stat_r": 3.999,
+        "p_value_r": 3e-05,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 7221.45,
-        "total_dividends_usd": 4069.19,
+        "total_costs_usd": 26473.2,
+        "total_dividends_usd": 18028.57,
         "regimes": {
           "صعود": {
-            "trades": 171,
-            "win_rate": 46.8,
-            "expectancy_r": 0.055
+            "trades": 327,
+            "win_rate": 47.1,
+            "expectancy_r": 0.236
           },
           "تذبذب": {
-            "trades": 79,
-            "win_rate": 49.4,
-            "expectancy_r": 0.505
+            "trades": 496,
+            "win_rate": 44.8,
+            "expectancy_r": 0.164
           },
           "هبوط": {
-            "trades": 1,
-            "win_rate": 100.0,
-            "expectancy_r": 0.093
+            "trades": 10,
+            "win_rate": 50.0,
+            "expectancy_r": 0.024
           }
         }
       },
-      "dev_score": 0.2076,
-      "dev_bh_fdr_q": 0.03583
+      "dev_score": 0.1086,
+      "dev_bh_fdr_q": 0.00043
     },
     {
       "trial_id": "EQ_RS_BREAKOUT_1D_T3",
+      "trial_signature": "EQ_RS_BREAKOUT_1D|{\"atr_stop\": 3.0, \"breakout_len\": 20}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_RS_BREAKOUT_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -2233,48 +2327,50 @@
         "breakout_len": 20,
         "atr_stop": 3.0
       },
+      "dev_sr_per_trade": 0.1434,
       "dev_metrics": {
-        "trades_count": 244,
-        "win_rate": 50.82,
-        "avg_win_r": 0.909,
-        "avg_loss_r": 0.583,
-        "payoff_ratio": 1.559,
-        "expectancy_r": 0.1753,
-        "profit_factor": 1.611,
-        "max_drawdown": 6.94,
-        "total_return": 36.69,
-        "cagr": 9.11,
-        "exposure_pct": 40.72,
-        "trades_per_month": 5.67,
-        "sharpe_trade": 1.322,
-        "t_stat_r": 2.502,
-        "p_value_r": 0.0065,
+        "trades_count": 815,
+        "win_rate": 47.48,
+        "avg_win_r": 1.045,
+        "avg_loss_r": 0.621,
+        "payoff_ratio": 1.682,
+        "expectancy_r": 0.17,
+        "profit_factor": 1.521,
+        "max_drawdown": 22.18,
+        "total_return": 173.71,
+        "cagr": 13.13,
+        "exposure_pct": 59.73,
+        "trades_per_month": 8.32,
+        "sharpe_trade": 1.432,
+        "t_stat_r": 4.093,
+        "p_value_r": 2e-05,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 6398.6,
-        "total_dividends_usd": 4018.86,
+        "total_costs_usd": 24788.22,
+        "total_dividends_usd": 17986.94,
         "regimes": {
           "صعود": {
-            "trades": 164,
-            "win_rate": 50.6,
-            "expectancy_r": 0.083
+            "trades": 316,
+            "win_rate": 49.1,
+            "expectancy_r": 0.207
           },
           "تذبذب": {
-            "trades": 79,
-            "win_rate": 50.6,
-            "expectancy_r": 0.368
+            "trades": 489,
+            "win_rate": 46.4,
+            "expectancy_r": 0.149
           },
           "هبوط": {
-            "trades": 1,
-            "win_rate": 100.0,
-            "expectancy_r": 0.082
+            "trades": 10,
+            "win_rate": 50.0,
+            "expectancy_r": 0.018
           }
         }
       },
-      "dev_score": 0.1895,
-      "dev_bh_fdr_q": 0.02868
+      "dev_score": 0.1008,
+      "dev_bh_fdr_q": 0.00043
     },
     {
       "trial_id": "EQ_RS_BREAKOUT_1D_T4",
+      "trial_signature": "EQ_RS_BREAKOUT_1D|{\"atr_stop\": 2.0, \"breakout_len\": 40}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_RS_BREAKOUT_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -2282,48 +2378,50 @@
         "breakout_len": 40,
         "atr_stop": 2.0
       },
+      "dev_sr_per_trade": 0.1415,
       "dev_metrics": {
-        "trades_count": 237,
-        "win_rate": 45.15,
-        "avg_win_r": 1.257,
-        "avg_loss_r": 0.736,
-        "payoff_ratio": 1.708,
-        "expectancy_r": 0.1638,
-        "profit_factor": 1.406,
-        "max_drawdown": 7.86,
-        "total_return": 32.3,
-        "cagr": 8.12,
-        "exposure_pct": 40.57,
-        "trades_per_month": 5.51,
-        "sharpe_trade": 1.028,
-        "t_stat_r": 1.947,
-        "p_value_r": 0.02638,
+        "trades_count": 770,
+        "win_rate": 43.64,
+        "avg_win_r": 1.545,
+        "avg_loss_r": 0.782,
+        "payoff_ratio": 1.977,
+        "expectancy_r": 0.2336,
+        "profit_factor": 1.53,
+        "max_drawdown": 25.48,
+        "total_return": 263.41,
+        "cagr": 17.12,
+        "exposure_pct": 58.95,
+        "trades_per_month": 7.86,
+        "sharpe_trade": 1.374,
+        "t_stat_r": 3.927,
+        "p_value_r": 5e-05,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 7390.87,
-        "total_dividends_usd": 4008.44,
+        "total_costs_usd": 25184.8,
+        "total_dividends_usd": 15924.85,
         "regimes": {
           "صعود": {
-            "trades": 159,
-            "win_rate": 43.4,
-            "expectancy_r": 0.041
+            "trades": 321,
+            "win_rate": 44.9,
+            "expectancy_r": 0.302
           },
           "تذبذب": {
-            "trades": 77,
-            "win_rate": 48.1,
-            "expectancy_r": 0.418
+            "trades": 446,
+            "win_rate": 42.8,
+            "expectancy_r": 0.189
           },
           "هبوط": {
-            "trades": 1,
-            "win_rate": 100.0,
-            "expectancy_r": 0.106
+            "trades": 3,
+            "win_rate": 33.3,
+            "expectancy_r": -0.356
           }
         }
       },
-      "dev_score": 0.157,
-      "dev_bh_fdr_q": 0.0709
+      "dev_score": 0.1486,
+      "dev_bh_fdr_q": 0.00043
     },
     {
       "trial_id": "EQ_RS_BREAKOUT_1D_T5",
+      "trial_signature": "EQ_RS_BREAKOUT_1D|{\"atr_stop\": 2.5, \"breakout_len\": 40}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_RS_BREAKOUT_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -2331,97 +2429,101 @@
         "breakout_len": 40,
         "atr_stop": 2.5
       },
+      "dev_sr_per_trade": 0.1527,
       "dev_metrics": {
-        "trades_count": 228,
-        "win_rate": 50.0,
-        "avg_win_r": 0.988,
-        "avg_loss_r": 0.659,
-        "payoff_ratio": 1.5,
-        "expectancy_r": 0.1647,
-        "profit_factor": 1.5,
-        "max_drawdown": 6.96,
-        "total_return": 31.52,
-        "cagr": 7.94,
-        "exposure_pct": 40.72,
-        "trades_per_month": 5.3,
-        "sharpe_trade": 1.21,
-        "t_stat_r": 2.29,
-        "p_value_r": 0.01146,
+        "trades_count": 734,
+        "win_rate": 47.96,
+        "avg_win_r": 1.252,
+        "avg_loss_r": 0.735,
+        "payoff_ratio": 1.702,
+        "expectancy_r": 0.2175,
+        "profit_factor": 1.568,
+        "max_drawdown": 18.63,
+        "total_return": 217.54,
+        "cagr": 15.2,
+        "exposure_pct": 59.19,
+        "trades_per_month": 7.49,
+        "sharpe_trade": 1.448,
+        "t_stat_r": 4.136,
+        "p_value_r": 2e-05,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 6602.64,
-        "total_dividends_usd": 3963.94,
+        "total_costs_usd": 23437.2,
+        "total_dividends_usd": 16873.5,
         "regimes": {
           "صعود": {
-            "trades": 152,
-            "win_rate": 49.3,
-            "expectancy_r": 0.078
+            "trades": 310,
+            "win_rate": 48.1,
+            "expectancy_r": 0.235
           },
           "تذبذب": {
-            "trades": 75,
-            "win_rate": 50.7,
-            "expectancy_r": 0.34
+            "trades": 421,
+            "win_rate": 47.7,
+            "expectancy_r": 0.206
           },
           "هبوط": {
-            "trades": 1,
-            "win_rate": 100.0,
-            "expectancy_r": 0.093
-          }
-        }
-      },
-      "dev_score": 0.1699,
-      "dev_bh_fdr_q": 0.0352
-    },
-    {
-      "trial_id": "EQ_RS_BREAKOUT_1D_T6",
-      "strategy_id": "EQ_RS_BREAKOUT_1D",
-      "market": "us_equities",
-      "timeframe": "1d",
-      "params": {
-        "breakout_len": 40,
-        "atr_stop": 3.0
-      },
-      "dev_metrics": {
-        "trades_count": 221,
-        "win_rate": 53.39,
-        "avg_win_r": 0.834,
-        "avg_loss_r": 0.613,
-        "payoff_ratio": 1.361,
-        "expectancy_r": 0.1598,
-        "profit_factor": 1.559,
-        "max_drawdown": 6.94,
-        "total_return": 29.59,
-        "cagr": 7.5,
-        "exposure_pct": 40.72,
-        "trades_per_month": 5.14,
-        "sharpe_trade": 1.318,
-        "t_stat_r": 2.495,
-        "p_value_r": 0.00667,
-        "intrabar_conflicts": 0,
-        "total_costs_usd": 5854.35,
-        "total_dividends_usd": 3929.75,
-        "regimes": {
-          "صعود": {
-            "trades": 145,
-            "win_rate": 53.8,
-            "expectancy_r": 0.104
-          },
-          "تذبذب": {
-            "trades": 75,
-            "win_rate": 52.0,
-            "expectancy_r": 0.269
-          },
-          "هبوط": {
-            "trades": 1,
-            "win_rate": 100.0,
-            "expectancy_r": 0.082
+            "trades": 3,
+            "win_rate": 66.7,
+            "expectancy_r": -0.005
           }
         }
       },
       "dev_score": 0.1698,
-      "dev_bh_fdr_q": 0.02868
+      "dev_bh_fdr_q": 0.00043
+    },
+    {
+      "trial_id": "EQ_RS_BREAKOUT_1D_T6",
+      "trial_signature": "EQ_RS_BREAKOUT_1D|{\"atr_stop\": 3.0, \"breakout_len\": 40}|2010-11-01_2018-12-31",
+      "strategy_id": "EQ_RS_BREAKOUT_1D",
+      "market": "us_equities",
+      "timeframe": "1d",
+      "params": {
+        "breakout_len": 40,
+        "atr_stop": 3.0
+      },
+      "dev_sr_per_trade": 0.1558,
+      "dev_metrics": {
+        "trades_count": 718,
+        "win_rate": 49.86,
+        "avg_win_r": 1.062,
+        "avg_loss_r": 0.673,
+        "payoff_ratio": 1.579,
+        "expectancy_r": 0.1922,
+        "profit_factor": 1.57,
+        "max_drawdown": 18.98,
+        "total_return": 172.92,
+        "cagr": 13.09,
+        "exposure_pct": 59.26,
+        "trades_per_month": 7.33,
+        "sharpe_trade": 1.461,
+        "t_stat_r": 4.176,
+        "p_value_r": 2e-05,
+        "intrabar_conflicts": 0,
+        "total_costs_usd": 21993.42,
+        "total_dividends_usd": 16924.34,
+        "regimes": {
+          "صعود": {
+            "trades": 299,
+            "win_rate": 49.5,
+            "expectancy_r": 0.195
+          },
+          "تذبذب": {
+            "trades": 416,
+            "win_rate": 50.0,
+            "expectancy_r": 0.191
+          },
+          "هبوط": {
+            "trades": 3,
+            "win_rate": 66.7,
+            "expectancy_r": 0.003
+          }
+        }
+      },
+      "dev_score": 0.1429,
+      "dev_bh_fdr_q": 0.00043
     },
     {
       "trial_id": "EQ_RS_BREAKOUT_1D_T7",
+      "trial_signature": "EQ_RS_BREAKOUT_1D|{\"atr_stop\": 2.0, \"breakout_len\": 55}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_RS_BREAKOUT_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -2429,48 +2531,50 @@
         "breakout_len": 55,
         "atr_stop": 2.0
       },
+      "dev_sr_per_trade": 0.1313,
       "dev_metrics": {
-        "trades_count": 233,
-        "win_rate": 45.49,
-        "avg_win_r": 1.264,
-        "avg_loss_r": 0.728,
-        "payoff_ratio": 1.736,
-        "expectancy_r": 0.1782,
-        "profit_factor": 1.449,
-        "max_drawdown": 7.86,
-        "total_return": 35.04,
-        "cagr": 8.74,
-        "exposure_pct": 40.72,
-        "trades_per_month": 5.42,
-        "sharpe_trade": 1.108,
-        "t_stat_r": 2.097,
-        "p_value_r": 0.01853,
+        "trades_count": 764,
+        "win_rate": 42.93,
+        "avg_win_r": 1.553,
+        "avg_loss_r": 0.789,
+        "payoff_ratio": 1.968,
+        "expectancy_r": 0.2163,
+        "profit_factor": 1.481,
+        "max_drawdown": 27.8,
+        "total_return": 225.97,
+        "cagr": 15.57,
+        "exposure_pct": 58.52,
+        "trades_per_month": 7.8,
+        "sharpe_trade": 1.27,
+        "t_stat_r": 3.628,
+        "p_value_r": 0.00015,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 7279.05,
-        "total_dividends_usd": 4083.45,
+        "total_costs_usd": 24963.47,
+        "total_dividends_usd": 15812.09,
         "regimes": {
           "صعود": {
-            "trades": 157,
-            "win_rate": 43.3,
-            "expectancy_r": 0.049
+            "trades": 322,
+            "win_rate": 44.7,
+            "expectancy_r": 0.297
           },
           "تذبذب": {
-            "trades": 75,
-            "win_rate": 49.3,
-            "expectancy_r": 0.451
+            "trades": 439,
+            "win_rate": 41.7,
+            "expectancy_r": 0.161
           },
           "هبوط": {
-            "trades": 1,
-            "win_rate": 100.0,
-            "expectancy_r": 0.106
+            "trades": 3,
+            "win_rate": 33.3,
+            "expectancy_r": -0.356
           }
         }
       },
-      "dev_score": 0.1748,
-      "dev_bh_fdr_q": 0.05141
+      "dev_score": 0.1158,
+      "dev_bh_fdr_q": 0.00099
     },
     {
       "trial_id": "EQ_RS_BREAKOUT_1D_T8",
+      "trial_signature": "EQ_RS_BREAKOUT_1D|{\"atr_stop\": 2.5, \"breakout_len\": 55}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_RS_BREAKOUT_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -2478,48 +2582,50 @@
         "breakout_len": 55,
         "atr_stop": 2.5
       },
+      "dev_sr_per_trade": 0.1441,
       "dev_metrics": {
-        "trades_count": 225,
-        "win_rate": 49.78,
-        "avg_win_r": 0.995,
-        "avg_loss_r": 0.659,
-        "payoff_ratio": 1.511,
-        "expectancy_r": 0.1646,
-        "profit_factor": 1.498,
-        "max_drawdown": 6.96,
-        "total_return": 31.02,
-        "cagr": 7.83,
-        "exposure_pct": 40.72,
-        "trades_per_month": 5.23,
-        "sharpe_trade": 1.197,
-        "t_stat_r": 2.265,
-        "p_value_r": 0.01222,
+        "trades_count": 727,
+        "win_rate": 47.46,
+        "avg_win_r": 1.254,
+        "avg_loss_r": 0.742,
+        "payoff_ratio": 1.69,
+        "expectancy_r": 0.2052,
+        "profit_factor": 1.527,
+        "max_drawdown": 21.15,
+        "total_return": 193.74,
+        "cagr": 14.11,
+        "exposure_pct": 58.75,
+        "trades_per_month": 7.42,
+        "sharpe_trade": 1.36,
+        "t_stat_r": 3.886,
+        "p_value_r": 6e-05,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 6514.86,
-        "total_dividends_usd": 4031.25,
+        "total_costs_usd": 23199.28,
+        "total_dividends_usd": 16798.82,
         "regimes": {
           "صعود": {
-            "trades": 151,
-            "win_rate": 48.3,
-            "expectancy_r": 0.07
+            "trades": 311,
+            "win_rate": 47.9,
+            "expectancy_r": 0.232
           },
           "تذبذب": {
-            "trades": 73,
-            "win_rate": 52.1,
-            "expectancy_r": 0.361
+            "trades": 413,
+            "win_rate": 47.0,
+            "expectancy_r": 0.186
           },
           "هبوط": {
-            "trades": 1,
-            "win_rate": 100.0,
-            "expectancy_r": 0.093
+            "trades": 3,
+            "win_rate": 66.7,
+            "expectancy_r": -0.005
           }
         }
       },
-      "dev_score": 0.1696,
-      "dev_bh_fdr_q": 0.03583
+      "dev_score": 0.1416,
+      "dev_bh_fdr_q": 0.00047
     },
     {
       "trial_id": "EQ_RS_BREAKOUT_1D_T9",
+      "trial_signature": "EQ_RS_BREAKOUT_1D|{\"atr_stop\": 3.0, \"breakout_len\": 55}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_RS_BREAKOUT_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -2527,48 +2633,50 @@
         "breakout_len": 55,
         "atr_stop": 3.0
       },
+      "dev_sr_per_trade": 0.1479,
       "dev_metrics": {
-        "trades_count": 218,
-        "win_rate": 53.21,
-        "avg_win_r": 0.84,
-        "avg_loss_r": 0.617,
-        "payoff_ratio": 1.361,
-        "expectancy_r": 0.1582,
-        "profit_factor": 1.548,
-        "max_drawdown": 6.94,
-        "total_return": 28.78,
-        "cagr": 7.31,
-        "exposure_pct": 40.72,
-        "trades_per_month": 5.07,
-        "sharpe_trade": 1.288,
-        "t_stat_r": 2.438,
-        "p_value_r": 0.00778,
+        "trades_count": 710,
+        "win_rate": 49.44,
+        "avg_win_r": 1.062,
+        "avg_loss_r": 0.678,
+        "payoff_ratio": 1.567,
+        "expectancy_r": 0.1823,
+        "profit_factor": 1.532,
+        "max_drawdown": 20.64,
+        "total_return": 156.08,
+        "cagr": 12.21,
+        "exposure_pct": 58.82,
+        "trades_per_month": 7.25,
+        "sharpe_trade": 1.38,
+        "t_stat_r": 3.942,
+        "p_value_r": 4e-05,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 5778.23,
-        "total_dividends_usd": 3990.65,
+        "total_costs_usd": 21761.46,
+        "total_dividends_usd": 16843.78,
         "regimes": {
           "صعود": {
-            "trades": 144,
-            "win_rate": 52.8,
-            "expectancy_r": 0.094
+            "trades": 300,
+            "win_rate": 49.7,
+            "expectancy_r": 0.201
           },
           "تذبذب": {
-            "trades": 73,
-            "win_rate": 53.4,
-            "expectancy_r": 0.287
+            "trades": 407,
+            "win_rate": 49.1,
+            "expectancy_r": 0.17
           },
           "هبوط": {
-            "trades": 1,
-            "win_rate": 100.0,
-            "expectancy_r": 0.082
+            "trades": 3,
+            "win_rate": 66.7,
+            "expectancy_r": 0.003
           }
         }
       },
-      "dev_score": 0.1673,
-      "dev_bh_fdr_q": 0.02924
+      "dev_score": 0.1217,
+      "dev_bh_fdr_q": 0.00043
     },
     {
       "trial_id": "EQ_MEANREV_UPTREND_1D_T1",
+      "trial_signature": "EQ_MEANREV_UPTREND_1D|{\"atr_stop\": 2.0, \"exit_ema\": 5, \"rsi2_thresh\": 10}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_MEANREV_UPTREND_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -2577,48 +2685,50 @@
         "atr_stop": 2.0,
         "exit_ema": 5
       },
+      "dev_sr_per_trade": 0.0636,
       "dev_metrics": {
-        "trades_count": 702,
-        "win_rate": 62.96,
-        "avg_win_r": 0.462,
-        "avg_loss_r": 0.766,
-        "payoff_ratio": 0.604,
-        "expectancy_r": 0.0074,
-        "profit_factor": 1.026,
-        "max_drawdown": 25.01,
-        "total_return": 2.88,
-        "cagr": 0.8,
-        "exposure_pct": 36.06,
-        "trades_per_month": 16.32,
-        "sharpe_trade": 0.142,
-        "t_stat_r": 0.269,
-        "p_value_r": 0.39414,
+        "trades_count": 2349,
+        "win_rate": 63.94,
+        "avg_win_r": 0.439,
+        "avg_loss_r": 0.662,
+        "payoff_ratio": 0.663,
+        "expectancy_r": 0.0419,
+        "profit_factor": 1.175,
+        "max_drawdown": 29.95,
+        "total_return": 103.24,
+        "cagr": 9.08,
+        "exposure_pct": 52.88,
+        "trades_per_month": 23.98,
+        "sharpe_trade": 1.079,
+        "t_stat_r": 3.082,
+        "p_value_r": 0.00104,
         "intrabar_conflicts": 1,
-        "total_costs_usd": 21843.08,
-        "total_dividends_usd": 1140.99,
+        "total_costs_usd": 76357.66,
+        "total_dividends_usd": 7457.56,
         "regimes": {
           "صعود": {
-            "trades": 456,
-            "win_rate": 66.4,
-            "expectancy_r": 0.052
+            "trades": 684,
+            "win_rate": 66.5,
+            "expectancy_r": 0.038
           },
           "تذبذب": {
-            "trades": 243,
-            "win_rate": 56.8,
-            "expectancy_r": -0.068
+            "trades": 1633,
+            "win_rate": 63.0,
+            "expectancy_r": 0.044
           },
           "هبوط": {
-            "trades": 3,
-            "win_rate": 33.3,
-            "expectancy_r": -0.666
+            "trades": 32,
+            "win_rate": 56.2,
+            "expectancy_r": 0.017
           }
         }
       },
-      "dev_score": -0.1156,
-      "dev_bh_fdr_q": 0.75325
+      "dev_score": -0.0938,
+      "dev_bh_fdr_q": 0.00358
     },
     {
       "trial_id": "EQ_MEANREV_UPTREND_1D_T2",
+      "trial_signature": "EQ_MEANREV_UPTREND_1D|{\"atr_stop\": 2.0, \"exit_ema\": 10, \"rsi2_thresh\": 10}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_MEANREV_UPTREND_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -2627,48 +2737,50 @@
         "atr_stop": 2.0,
         "exit_ema": 10
       },
+      "dev_sr_per_trade": 0.0821,
       "dev_metrics": {
-        "trades_count": 686,
-        "win_rate": 61.81,
-        "avg_win_r": 0.539,
-        "avg_loss_r": 0.859,
-        "payoff_ratio": 0.628,
-        "expectancy_r": 0.0052,
-        "profit_factor": 1.016,
-        "max_drawdown": 29.02,
-        "total_return": 1.42,
-        "cagr": 0.39,
-        "exposure_pct": 37.28,
-        "trades_per_month": 15.95,
-        "sharpe_trade": 0.089,
-        "t_stat_r": 0.168,
-        "p_value_r": 0.43327,
+        "trades_count": 2326,
+        "win_rate": 65.0,
+        "avg_win_r": 0.496,
+        "avg_loss_r": 0.753,
+        "payoff_ratio": 0.659,
+        "expectancy_r": 0.0588,
+        "profit_factor": 1.223,
+        "max_drawdown": 27.76,
+        "total_return": 169.86,
+        "cagr": 12.93,
+        "exposure_pct": 55.8,
+        "trades_per_month": 23.74,
+        "sharpe_trade": 1.385,
+        "t_stat_r": 3.958,
+        "p_value_r": 4e-05,
         "intrabar_conflicts": 1,
-        "total_costs_usd": 21352.31,
-        "total_dividends_usd": 1349.62,
+        "total_costs_usd": 75655.85,
+        "total_dividends_usd": 10117.4,
         "regimes": {
           "صعود": {
-            "trades": 447,
-            "win_rate": 64.4,
-            "expectancy_r": 0.015
+            "trades": 684,
+            "win_rate": 69.0,
+            "expectancy_r": 0.074
           },
           "تذبذب": {
-            "trades": 236,
-            "win_rate": 57.2,
-            "expectancy_r": -0.006
+            "trades": 1610,
+            "win_rate": 63.4,
+            "expectancy_r": 0.053
           },
           "هبوط": {
-            "trades": 3,
-            "win_rate": 33.3,
-            "expectancy_r": -0.612
+            "trades": 32,
+            "win_rate": 62.5,
+            "expectancy_r": 0.028
           }
         }
       },
-      "dev_score": -0.1386,
-      "dev_bh_fdr_q": 0.81003
+      "dev_score": -0.0622,
+      "dev_bh_fdr_q": 0.00043
     },
     {
       "trial_id": "EQ_MEANREV_UPTREND_1D_T3",
+      "trial_signature": "EQ_MEANREV_UPTREND_1D|{\"atr_stop\": 2.5, \"exit_ema\": 5, \"rsi2_thresh\": 10}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_MEANREV_UPTREND_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -2677,48 +2789,50 @@
         "atr_stop": 2.5,
         "exit_ema": 5
       },
+      "dev_sr_per_trade": 0.0724,
       "dev_metrics": {
-        "trades_count": 674,
-        "win_rate": 64.39,
-        "avg_win_r": 0.367,
-        "avg_loss_r": 0.67,
-        "payoff_ratio": 0.547,
-        "expectancy_r": -0.0024,
-        "profit_factor": 0.99,
-        "max_drawdown": 27.36,
-        "total_return": -1.94,
-        "cagr": -0.54,
-        "exposure_pct": 36.21,
-        "trades_per_month": 15.67,
-        "sharpe_trade": -0.053,
-        "t_stat_r": -0.1,
-        "p_value_r": 0.53993,
+        "trades_count": 2240,
+        "win_rate": 65.0,
+        "avg_win_r": 0.355,
+        "avg_loss_r": 0.542,
+        "payoff_ratio": 0.653,
+        "expectancy_r": 0.0406,
+        "profit_factor": 1.214,
+        "max_drawdown": 23.14,
+        "total_return": 93.79,
+        "cagr": 8.44,
+        "exposure_pct": 53.39,
+        "trades_per_month": 22.86,
+        "sharpe_trade": 1.2,
+        "t_stat_r": 3.428,
+        "p_value_r": 0.00031,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 19684.16,
-        "total_dividends_usd": 1184.52,
+        "total_costs_usd": 71018.5,
+        "total_dividends_usd": 7043.11,
         "regimes": {
           "صعود": {
-            "trades": 436,
-            "win_rate": 68.1,
-            "expectancy_r": 0.045
+            "trades": 660,
+            "win_rate": 67.4,
+            "expectancy_r": 0.038
           },
           "تذبذب": {
-            "trades": 233,
-            "win_rate": 58.4,
-            "expectancy_r": -0.067
+            "trades": 1554,
+            "win_rate": 64.1,
+            "expectancy_r": 0.041
           },
           "هبوط": {
-            "trades": 5,
-            "win_rate": 20.0,
-            "expectancy_r": -1.154
+            "trades": 26,
+            "win_rate": 57.7,
+            "expectancy_r": 0.063
           }
         }
       },
-      "dev_score": -0.14,
-      "dev_bh_fdr_q": 0.95732
+      "dev_score": -0.058,
+      "dev_bh_fdr_q": 0.00125
     },
     {
       "trial_id": "EQ_MEANREV_UPTREND_1D_T4",
+      "trial_signature": "EQ_MEANREV_UPTREND_1D|{\"atr_stop\": 2.5, \"exit_ema\": 10, \"rsi2_thresh\": 10}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_MEANREV_UPTREND_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -2727,48 +2841,50 @@
         "atr_stop": 2.5,
         "exit_ema": 10
       },
+      "dev_sr_per_trade": 0.0876,
       "dev_metrics": {
-        "trades_count": 658,
-        "win_rate": 64.59,
-        "avg_win_r": 0.423,
-        "avg_loss_r": 0.792,
-        "payoff_ratio": 0.534,
-        "expectancy_r": -0.0071,
-        "profit_factor": 0.975,
-        "max_drawdown": 27.37,
-        "total_return": -4.3,
-        "cagr": -1.22,
-        "exposure_pct": 37.28,
-        "trades_per_month": 15.3,
-        "sharpe_trade": -0.138,
-        "t_stat_r": -0.261,
-        "p_value_r": 0.60294,
+        "trades_count": 2209,
+        "win_rate": 67.0,
+        "avg_win_r": 0.395,
+        "avg_loss_r": 0.64,
+        "payoff_ratio": 0.618,
+        "expectancy_r": 0.0536,
+        "profit_factor": 1.254,
+        "max_drawdown": 22.39,
+        "total_return": 137.54,
+        "cagr": 11.18,
+        "exposure_pct": 56.37,
+        "trades_per_month": 22.55,
+        "sharpe_trade": 1.44,
+        "t_stat_r": 4.116,
+        "p_value_r": 2e-05,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 19236.13,
-        "total_dividends_usd": 1378.09,
+        "total_costs_usd": 70092.46,
+        "total_dividends_usd": 10214.54,
         "regimes": {
           "صعود": {
-            "trades": 425,
-            "win_rate": 67.8,
-            "expectancy_r": 0.018
+            "trades": 658,
+            "win_rate": 71.0,
+            "expectancy_r": 0.07
           },
           "تذبذب": {
-            "trades": 228,
-            "win_rate": 59.6,
-            "expectancy_r": -0.029
+            "trades": 1525,
+            "win_rate": 65.3,
+            "expectancy_r": 0.046
           },
           "هبوط": {
-            "trades": 5,
-            "win_rate": 20.0,
-            "expectancy_r": -1.128
+            "trades": 26,
+            "win_rate": 65.4,
+            "expectancy_r": 0.092
           }
         }
       },
-      "dev_score": -0.1459,
-      "dev_bh_fdr_q": 0.99996
+      "dev_score": -0.038,
+      "dev_bh_fdr_q": 0.00043
     },
     {
       "trial_id": "EQ_MEANREV_UPTREND_1D_T5",
+      "trial_signature": "EQ_MEANREV_UPTREND_1D|{\"atr_stop\": 2.0, \"exit_ema\": 5, \"rsi2_thresh\": 15}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_MEANREV_UPTREND_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -2777,48 +2893,50 @@
         "atr_stop": 2.0,
         "exit_ema": 5
       },
+      "dev_sr_per_trade": 0.0278,
       "dev_metrics": {
-        "trades_count": 994,
-        "win_rate": 63.88,
-        "avg_win_r": 0.458,
-        "avg_loss_r": 0.751,
-        "payoff_ratio": 0.61,
-        "expectancy_r": 0.0214,
-        "profit_factor": 1.079,
-        "max_drawdown": 27.79,
-        "total_return": 15.65,
-        "cagr": 4.14,
-        "exposure_pct": 38.66,
-        "trades_per_month": 23.11,
-        "sharpe_trade": 0.5,
-        "t_stat_r": 0.947,
-        "p_value_r": 0.17189,
+        "trades_count": 3287,
+        "win_rate": 62.37,
+        "avg_win_r": 0.415,
+        "avg_loss_r": 0.641,
+        "payoff_ratio": 0.648,
+        "expectancy_r": 0.0178,
+        "profit_factor": 1.074,
+        "max_drawdown": 40.23,
+        "total_return": 49.28,
+        "cagr": 5.03,
+        "exposure_pct": 56.54,
+        "trades_per_month": 33.55,
+        "sharpe_trade": 0.559,
+        "t_stat_r": 1.596,
+        "p_value_r": 0.05524,
         "intrabar_conflicts": 1,
-        "total_costs_usd": 30934.66,
-        "total_dividends_usd": 2150.45,
+        "total_costs_usd": 106850.58,
+        "total_dividends_usd": 9017.26,
         "regimes": {
           "صعود": {
-            "trades": 648,
-            "win_rate": 66.0,
-            "expectancy_r": 0.059
+            "trades": 1054,
+            "win_rate": 64.1,
+            "expectancy_r": 0.019
           },
           "تذبذب": {
-            "trades": 343,
-            "win_rate": 60.1,
-            "expectancy_r": -0.047
+            "trades": 2198,
+            "win_rate": 61.5,
+            "expectancy_r": 0.016
           },
           "هبوط": {
-            "trades": 3,
-            "win_rate": 33.3,
-            "expectancy_r": -0.29
+            "trades": 35,
+            "win_rate": 65.7,
+            "expectancy_r": 0.085
           }
         }
       },
-      "dev_score": -0.1112,
-      "dev_bh_fdr_q": 0.35197
+      "dev_score": -0.1774,
+      "dev_bh_fdr_q": 0.10327
     },
     {
       "trial_id": "EQ_MEANREV_UPTREND_1D_T6",
+      "trial_signature": "EQ_MEANREV_UPTREND_1D|{\"atr_stop\": 2.0, \"exit_ema\": 10, \"rsi2_thresh\": 15}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_MEANREV_UPTREND_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -2827,48 +2945,50 @@
         "atr_stop": 2.0,
         "exit_ema": 10
       },
+      "dev_sr_per_trade": 0.0356,
       "dev_metrics": {
-        "trades_count": 965,
-        "win_rate": 63.83,
-        "avg_win_r": 0.511,
-        "avg_loss_r": 0.835,
-        "payoff_ratio": 0.612,
-        "expectancy_r": 0.024,
-        "profit_factor": 1.08,
-        "max_drawdown": 32.07,
-        "total_return": 17.08,
-        "cagr": 4.5,
-        "exposure_pct": 39.65,
-        "trades_per_month": 22.44,
-        "sharpe_trade": 0.51,
-        "t_stat_r": 0.966,
-        "p_value_r": 0.16704,
+        "trades_count": 3229,
+        "win_rate": 62.74,
+        "avg_win_r": 0.46,
+        "avg_loss_r": 0.709,
+        "payoff_ratio": 0.649,
+        "expectancy_r": 0.0244,
+        "profit_factor": 1.093,
+        "max_drawdown": 39.33,
+        "total_return": 73.14,
+        "cagr": 6.95,
+        "exposure_pct": 57.91,
+        "trades_per_month": 32.96,
+        "sharpe_trade": 0.709,
+        "t_stat_r": 2.025,
+        "p_value_r": 0.02145,
         "intrabar_conflicts": 1,
-        "total_costs_usd": 30051.31,
-        "total_dividends_usd": 2409.49,
+        "total_costs_usd": 105032.99,
+        "total_dividends_usd": 11360.02,
         "regimes": {
           "صعود": {
-            "trades": 632,
-            "win_rate": 65.7,
-            "expectancy_r": 0.039
+            "trades": 1048,
+            "win_rate": 65.3,
+            "expectancy_r": 0.032
           },
           "تذبذب": {
-            "trades": 330,
-            "win_rate": 60.6,
-            "expectancy_r": -0.002
+            "trades": 2144,
+            "win_rate": 61.4,
+            "expectancy_r": 0.021
           },
           "هبوط": {
-            "trades": 3,
-            "win_rate": 33.3,
-            "expectancy_r": -0.29
+            "trades": 37,
+            "win_rate": 67.6,
+            "expectancy_r": 0.03
           }
         }
       },
-      "dev_score": -0.1299,
-      "dev_bh_fdr_q": 0.35038
+      "dev_score": -0.1648,
+      "dev_bh_fdr_q": 0.04392
     },
     {
       "trial_id": "EQ_MEANREV_UPTREND_1D_T7",
+      "trial_signature": "EQ_MEANREV_UPTREND_1D|{\"atr_stop\": 2.5, \"exit_ema\": 5, \"rsi2_thresh\": 15}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_MEANREV_UPTREND_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -2877,48 +2997,50 @@
         "atr_stop": 2.5,
         "exit_ema": 5
       },
+      "dev_sr_per_trade": 0.0423,
       "dev_metrics": {
-        "trades_count": 948,
-        "win_rate": 65.3,
-        "avg_win_r": 0.361,
-        "avg_loss_r": 0.642,
-        "payoff_ratio": 0.563,
-        "expectancy_r": 0.0131,
-        "profit_factor": 1.059,
-        "max_drawdown": 30.76,
-        "total_return": 8.74,
-        "cagr": 2.36,
-        "exposure_pct": 38.81,
-        "trades_per_month": 22.04,
-        "sharpe_trade": 0.354,
-        "t_stat_r": 0.67,
-        "p_value_r": 0.25147,
+        "trades_count": 3116,
+        "win_rate": 63.32,
+        "avg_win_r": 0.338,
+        "avg_loss_r": 0.521,
+        "payoff_ratio": 0.649,
+        "expectancy_r": 0.0231,
+        "profit_factor": 1.121,
+        "max_drawdown": 32.83,
+        "total_return": 67.03,
+        "cagr": 6.48,
+        "exposure_pct": 56.94,
+        "trades_per_month": 31.81,
+        "sharpe_trade": 0.826,
+        "t_stat_r": 2.36,
+        "p_value_r": 0.00916,
         "intrabar_conflicts": 1,
-        "total_costs_usd": 27660.49,
-        "total_dividends_usd": 2290.0,
+        "total_costs_usd": 98840.9,
+        "total_dividends_usd": 8789.33,
         "regimes": {
           "صعود": {
-            "trades": 616,
-            "win_rate": 68.0,
-            "expectancy_r": 0.058
+            "trades": 1007,
+            "win_rate": 64.2,
+            "expectancy_r": 0.019
           },
           "تذبذب": {
-            "trades": 326,
-            "win_rate": 61.0,
-            "expectancy_r": -0.057
+            "trades": 2077,
+            "win_rate": 62.9,
+            "expectancy_r": 0.024
           },
           "هبوط": {
-            "trades": 6,
-            "win_rate": 16.7,
-            "expectancy_r": -0.826
+            "trades": 32,
+            "win_rate": 65.6,
+            "expectancy_r": 0.072
           }
         }
       },
-      "dev_score": -0.136,
-      "dev_bh_fdr_q": 0.49151
+      "dev_score": -0.1314,
+      "dev_bh_fdr_q": 0.02073
     },
     {
       "trial_id": "EQ_MEANREV_UPTREND_1D_T8",
+      "trial_signature": "EQ_MEANREV_UPTREND_1D|{\"atr_stop\": 2.5, \"exit_ema\": 10, \"rsi2_thresh\": 15}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_MEANREV_UPTREND_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -2927,48 +3049,50 @@
         "atr_stop": 2.5,
         "exit_ema": 10
       },
+      "dev_sr_per_trade": 0.0511,
       "dev_metrics": {
-        "trades_count": 925,
-        "win_rate": 66.49,
-        "avg_win_r": 0.411,
-        "avg_loss_r": 0.759,
-        "payoff_ratio": 0.541,
-        "expectancy_r": 0.0186,
-        "profit_factor": 1.073,
-        "max_drawdown": 30.82,
-        "total_return": 12.33,
-        "cagr": 3.3,
-        "exposure_pct": 39.72,
-        "trades_per_month": 21.51,
-        "sharpe_trade": 0.425,
-        "t_stat_r": 0.804,
-        "p_value_r": 0.21089,
+        "trades_count": 3049,
+        "win_rate": 64.91,
+        "avg_win_r": 0.368,
+        "avg_loss_r": 0.595,
+        "payoff_ratio": 0.619,
+        "expectancy_r": 0.0301,
+        "profit_factor": 1.144,
+        "max_drawdown": 30.96,
+        "total_return": 93.11,
+        "cagr": 8.39,
+        "exposure_pct": 58.55,
+        "trades_per_month": 31.12,
+        "sharpe_trade": 0.987,
+        "t_stat_r": 2.819,
+        "p_value_r": 0.00242,
         "intrabar_conflicts": 1,
-        "total_costs_usd": 27033.09,
-        "total_dividends_usd": 2557.58,
+        "total_costs_usd": 96846.83,
+        "total_dividends_usd": 11641.18,
         "regimes": {
           "صعود": {
-            "trades": 602,
-            "win_rate": 68.6,
-            "expectancy_r": 0.044
+            "trades": 997,
+            "win_rate": 66.7,
+            "expectancy_r": 0.037
           },
           "تذبذب": {
-            "trades": 317,
-            "win_rate": 63.4,
-            "expectancy_r": -0.014
+            "trades": 2020,
+            "win_rate": 63.9,
+            "expectancy_r": 0.026
           },
           "هبوط": {
-            "trades": 6,
-            "win_rate": 16.7,
-            "expectancy_r": -0.826
+            "trades": 32,
+            "win_rate": 71.9,
+            "expectancy_r": 0.102
           }
         }
       },
-      "dev_score": -0.1297,
-      "dev_bh_fdr_q": 0.42178
+      "dev_score": -0.1132,
+      "dev_bh_fdr_q": 0.00694
     },
     {
       "trial_id": "EQ_VCP_CONSOLIDATION_1D_T1",
+      "trial_signature": "EQ_VCP_CONSOLIDATION_1D|{\"atr_stop\": 1.8, \"contraction_ratio\": 0.8, \"target_r\": 2.5}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_VCP_CONSOLIDATION_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -2977,35 +3101,36 @@
         "atr_stop": 1.8,
         "target_r": 2.5
       },
+      "dev_sr_per_trade": 0.2322,
       "dev_metrics": {
-        "trades_count": 38,
-        "win_rate": 44.74,
-        "avg_win_r": 1.832,
-        "avg_loss_r": 0.992,
-        "payoff_ratio": 1.848,
-        "expectancy_r": 0.2717,
-        "profit_factor": 1.496,
-        "max_drawdown": 5.5,
-        "total_return": 7.8,
-        "cagr": 2.12,
-        "exposure_pct": 16.58,
-        "trades_per_month": 0.88,
-        "sharpe_trade": 0.595,
-        "t_stat_r": 1.127,
-        "p_value_r": 0.13352,
+        "trades_count": 104,
+        "win_rate": 49.04,
+        "avg_win_r": 1.685,
+        "avg_loss_r": 0.967,
+        "payoff_ratio": 1.743,
+        "expectancy_r": 0.3336,
+        "profit_factor": 1.677,
+        "max_drawdown": 13.28,
+        "total_return": 28.91,
+        "cagr": 3.16,
+        "exposure_pct": 17.04,
+        "trades_per_month": 1.06,
+        "sharpe_trade": 0.829,
+        "t_stat_r": 2.368,
+        "p_value_r": 0.00986,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 1249.98,
-        "total_dividends_usd": 215.96,
+        "total_costs_usd": 3446.52,
+        "total_dividends_usd": 1707.3,
         "regimes": {
           "صعود": {
-            "trades": 35,
-            "win_rate": 45.7,
-            "expectancy_r": 0.309
+            "trades": 74,
+            "win_rate": 59.5,
+            "expectancy_r": 0.6
           },
           "تذبذب": {
-            "trades": 3,
-            "win_rate": 33.3,
-            "expectancy_r": -0.165
+            "trades": 30,
+            "win_rate": 23.3,
+            "expectancy_r": -0.322
           },
           "هبوط": {
             "trades": 0,
@@ -3014,11 +3139,12 @@
           }
         }
       },
-      "dev_score": 0.2839,
-      "dev_bh_fdr_q": 0.29443
+      "dev_score": 0.3214,
+      "dev_bh_fdr_q": 0.02174
     },
     {
       "trial_id": "EQ_VCP_CONSOLIDATION_1D_T2",
+      "trial_signature": "EQ_VCP_CONSOLIDATION_1D|{\"atr_stop\": 1.8, \"contraction_ratio\": 0.8, \"target_r\": 3.0}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_VCP_CONSOLIDATION_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -3027,35 +3153,36 @@
         "atr_stop": 1.8,
         "target_r": 3.0
       },
+      "dev_sr_per_trade": 0.2222,
       "dev_metrics": {
-        "trades_count": 36,
-        "win_rate": 44.44,
-        "avg_win_r": 2.068,
-        "avg_loss_r": 0.991,
-        "payoff_ratio": 2.086,
-        "expectancy_r": 0.3682,
-        "profit_factor": 1.669,
-        "max_drawdown": 4.58,
-        "total_return": 10.14,
-        "cagr": 2.73,
-        "exposure_pct": 17.19,
-        "trades_per_month": 0.84,
-        "sharpe_trade": 0.699,
-        "t_stat_r": 1.323,
-        "p_value_r": 0.09717,
+        "trades_count": 104,
+        "win_rate": 49.04,
+        "avg_win_r": 1.671,
+        "avg_loss_r": 0.967,
+        "payoff_ratio": 1.728,
+        "expectancy_r": 0.3268,
+        "profit_factor": 1.663,
+        "max_drawdown": 12.98,
+        "total_return": 28.2,
+        "cagr": 3.09,
+        "exposure_pct": 17.84,
+        "trades_per_month": 1.06,
+        "sharpe_trade": 0.793,
+        "t_stat_r": 2.266,
+        "p_value_r": 0.01277,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 1185.73,
-        "total_dividends_usd": 292.44,
+        "total_costs_usd": 3446.89,
+        "total_dividends_usd": 1894.32,
         "regimes": {
           "صعود": {
-            "trades": 33,
-            "win_rate": 45.5,
-            "expectancy_r": 0.406
+            "trades": 74,
+            "win_rate": 59.5,
+            "expectancy_r": 0.586
           },
           "تذبذب": {
-            "trades": 3,
-            "win_rate": 33.3,
-            "expectancy_r": -0.046
+            "trades": 30,
+            "win_rate": 23.3,
+            "expectancy_r": -0.313
           },
           "هبوط": {
             "trades": 0,
@@ -3064,11 +3191,12 @@
           }
         }
       },
-      "dev_score": 0.3988,
-      "dev_bh_fdr_q": 0.22585
+      "dev_score": 0.3149,
+      "dev_bh_fdr_q": 0.02679
     },
     {
       "trial_id": "EQ_VCP_CONSOLIDATION_1D_T3",
+      "trial_signature": "EQ_VCP_CONSOLIDATION_1D|{\"atr_stop\": 2.2, \"contraction_ratio\": 0.8, \"target_r\": 2.5}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_VCP_CONSOLIDATION_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -3077,35 +3205,36 @@
         "atr_stop": 2.2,
         "target_r": 2.5
       },
+      "dev_sr_per_trade": 0.2549,
       "dev_metrics": {
-        "trades_count": 36,
-        "win_rate": 44.44,
-        "avg_win_r": 1.943,
-        "avg_loss_r": 1.006,
-        "payoff_ratio": 1.931,
-        "expectancy_r": 0.3046,
-        "profit_factor": 1.545,
-        "max_drawdown": 4.95,
-        "total_return": 8.31,
-        "cagr": 2.25,
-        "exposure_pct": 18.72,
-        "trades_per_month": 0.84,
-        "sharpe_trade": 0.625,
-        "t_stat_r": 1.184,
-        "p_value_r": 0.12225,
-        "intrabar_conflicts": 0,
-        "total_costs_usd": 1178.2,
-        "total_dividends_usd": 350.82,
+        "trades_count": 100,
+        "win_rate": 54.0,
+        "avg_win_r": 1.476,
+        "avg_loss_r": 0.985,
+        "payoff_ratio": 1.498,
+        "expectancy_r": 0.3438,
+        "profit_factor": 1.759,
+        "max_drawdown": 12.81,
+        "total_return": 28.73,
+        "cagr": 3.14,
+        "exposure_pct": 19.15,
+        "trades_per_month": 1.02,
+        "sharpe_trade": 0.892,
+        "t_stat_r": 2.549,
+        "p_value_r": 0.00616,
+        "intrabar_conflicts": 1,
+        "total_costs_usd": 3313.48,
+        "total_dividends_usd": 2198.05,
         "regimes": {
           "صعود": {
-            "trades": 33,
-            "win_rate": 45.5,
-            "expectancy_r": 0.339
+            "trades": 69,
+            "win_rate": 63.8,
+            "expectancy_r": 0.584
           },
           "تذبذب": {
-            "trades": 3,
-            "win_rate": 33.3,
-            "expectancy_r": -0.076
+            "trades": 31,
+            "win_rate": 32.3,
+            "expectancy_r": -0.19
           },
           "هبوط": {
             "trades": 0,
@@ -3114,11 +3243,12 @@
           }
         }
       },
-      "dev_score": 0.3234,
-      "dev_bh_fdr_q": 0.27667
+      "dev_score": 0.3405,
+      "dev_bh_fdr_q": 0.01558
     },
     {
       "trial_id": "EQ_VCP_CONSOLIDATION_1D_T4",
+      "trial_signature": "EQ_VCP_CONSOLIDATION_1D|{\"atr_stop\": 2.2, \"contraction_ratio\": 0.8, \"target_r\": 3.0}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_VCP_CONSOLIDATION_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -3127,35 +3257,36 @@
         "atr_stop": 2.2,
         "target_r": 3.0
       },
+      "dev_sr_per_trade": 0.2035,
       "dev_metrics": {
-        "trades_count": 35,
-        "win_rate": 40.0,
-        "avg_win_r": 2.222,
-        "avg_loss_r": 1.006,
-        "payoff_ratio": 2.21,
-        "expectancy_r": 0.2856,
-        "profit_factor": 1.473,
-        "max_drawdown": 5.2,
-        "total_return": 7.49,
-        "cagr": 2.04,
-        "exposure_pct": 18.26,
-        "trades_per_month": 0.81,
-        "sharpe_trade": 0.533,
-        "t_stat_r": 1.008,
-        "p_value_r": 0.16018,
+        "trades_count": 100,
+        "win_rate": 52.0,
+        "avg_win_r": 1.414,
+        "avg_loss_r": 0.97,
+        "payoff_ratio": 1.457,
+        "expectancy_r": 0.2694,
+        "profit_factor": 1.578,
+        "max_drawdown": 12.5,
+        "total_return": 21.77,
+        "cagr": 2.44,
+        "exposure_pct": 19.99,
+        "trades_per_month": 1.02,
+        "sharpe_trade": 0.712,
+        "t_stat_r": 2.035,
+        "p_value_r": 0.02225,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 1143.69,
-        "total_dividends_usd": 354.52,
+        "total_costs_usd": 3310.8,
+        "total_dividends_usd": 2147.76,
         "regimes": {
           "صعود": {
-            "trades": 32,
-            "win_rate": 40.6,
-            "expectancy_r": 0.307
+            "trades": 69,
+            "win_rate": 62.3,
+            "expectancy_r": 0.507
           },
           "تذبذب": {
-            "trades": 3,
-            "win_rate": 33.3,
-            "expectancy_r": 0.056
+            "trades": 31,
+            "win_rate": 29.0,
+            "expectancy_r": -0.259
           },
           "هبوط": {
             "trades": 0,
@@ -3164,11 +3295,12 @@
           }
         }
       },
-      "dev_score": 0.2974,
-      "dev_bh_fdr_q": 0.34439
+      "dev_score": 0.2531,
+      "dev_bh_fdr_q": 0.04437
     },
     {
       "trial_id": "EQ_VCP_CONSOLIDATION_1D_T5",
+      "trial_signature": "EQ_VCP_CONSOLIDATION_1D|{\"atr_stop\": 1.8, \"contraction_ratio\": 0.9, \"target_r\": 2.5}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_VCP_CONSOLIDATION_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -3177,48 +3309,50 @@
         "atr_stop": 1.8,
         "target_r": 2.5
       },
+      "dev_sr_per_trade": 0.0835,
       "dev_metrics": {
-        "trades_count": 122,
-        "win_rate": 45.9,
-        "avg_win_r": 1.728,
-        "avg_loss_r": 1.023,
+        "trades_count": 339,
+        "win_rate": 41.59,
+        "avg_win_r": 1.655,
+        "avg_loss_r": 0.98,
         "payoff_ratio": 1.689,
-        "expectancy_r": 0.2399,
-        "profit_factor": 1.433,
-        "max_drawdown": 9.41,
-        "total_return": 23.63,
-        "cagr": 6.1,
-        "exposure_pct": 26.74,
-        "trades_per_month": 2.84,
-        "sharpe_trade": 0.962,
-        "t_stat_r": 1.821,
-        "p_value_r": 0.03551,
-        "intrabar_conflicts": 1,
-        "total_costs_usd": 4008.71,
-        "total_dividends_usd": 2818.33,
+        "expectancy_r": 0.116,
+        "profit_factor": 1.203,
+        "max_drawdown": 30.72,
+        "total_return": 31.87,
+        "cagr": 3.45,
+        "exposure_pct": 38.73,
+        "trades_per_month": 3.46,
+        "sharpe_trade": 0.538,
+        "t_stat_r": 1.538,
+        "p_value_r": 0.06255,
+        "intrabar_conflicts": 0,
+        "total_costs_usd": 11196.93,
+        "total_dividends_usd": 6358.56,
         "regimes": {
           "صعود": {
-            "trades": 98,
-            "win_rate": 49.0,
-            "expectancy_r": 0.358
+            "trades": 183,
+            "win_rate": 50.3,
+            "expectancy_r": 0.336
           },
           "تذبذب": {
-            "trades": 24,
-            "win_rate": 33.3,
-            "expectancy_r": -0.243
+            "trades": 155,
+            "win_rate": 31.6,
+            "expectancy_r": -0.136
           },
           "هبوط": {
-            "trades": 0,
+            "trades": 1,
             "win_rate": 0.0,
-            "expectancy_r": 0.0
+            "expectancy_r": -1.136
           }
         }
       },
-      "dev_score": 0.2275,
-      "dev_bh_fdr_q": 0.08725
+      "dev_score": -0.0214,
+      "dev_bh_fdr_q": 0.11207
     },
     {
       "trial_id": "EQ_VCP_CONSOLIDATION_1D_T6",
+      "trial_signature": "EQ_VCP_CONSOLIDATION_1D|{\"atr_stop\": 1.8, \"contraction_ratio\": 0.9, \"target_r\": 3.0}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_VCP_CONSOLIDATION_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -3227,48 +3361,50 @@
         "atr_stop": 1.8,
         "target_r": 3.0
       },
+      "dev_sr_per_trade": 0.0863,
       "dev_metrics": {
-        "trades_count": 116,
-        "win_rate": 47.41,
-        "avg_win_r": 1.711,
-        "avg_loss_r": 1.025,
-        "payoff_ratio": 1.669,
-        "expectancy_r": 0.272,
-        "profit_factor": 1.505,
-        "max_drawdown": 8.44,
-        "total_return": 25.74,
-        "cagr": 6.6,
-        "exposure_pct": 27.88,
-        "trades_per_month": 2.7,
-        "sharpe_trade": 1.024,
-        "t_stat_r": 1.939,
-        "p_value_r": 0.02746,
+        "trades_count": 333,
+        "win_rate": 41.44,
+        "avg_win_r": 1.689,
+        "avg_loss_r": 0.982,
+        "payoff_ratio": 1.719,
+        "expectancy_r": 0.1246,
+        "profit_factor": 1.217,
+        "max_drawdown": 31.92,
+        "total_return": 33.87,
+        "cagr": 3.64,
+        "exposure_pct": 39.37,
+        "trades_per_month": 3.4,
+        "sharpe_trade": 0.551,
+        "t_stat_r": 1.575,
+        "p_value_r": 0.05812,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 3810.96,
-        "total_dividends_usd": 2943.0,
+        "total_costs_usd": 10999.03,
+        "total_dividends_usd": 6612.63,
         "regimes": {
           "صعود": {
-            "trades": 92,
-            "win_rate": 51.1,
-            "expectancy_r": 0.393
+            "trades": 179,
+            "win_rate": 50.3,
+            "expectancy_r": 0.327
           },
           "تذبذب": {
-            "trades": 24,
-            "win_rate": 33.3,
-            "expectancy_r": -0.191
+            "trades": 153,
+            "win_rate": 31.4,
+            "expectancy_r": -0.104
           },
           "هبوط": {
-            "trades": 0,
+            "trades": 1,
             "win_rate": 0.0,
-            "expectancy_r": 0.0
+            "expectancy_r": -1.136
           }
         }
       },
-      "dev_score": 0.2702,
-      "dev_bh_fdr_q": 0.07156
+      "dev_score": -0.0176,
+      "dev_bh_fdr_q": 0.10635
     },
     {
       "trial_id": "EQ_VCP_CONSOLIDATION_1D_T7",
+      "trial_signature": "EQ_VCP_CONSOLIDATION_1D|{\"atr_stop\": 2.2, \"contraction_ratio\": 0.9, \"target_r\": 2.5}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_VCP_CONSOLIDATION_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -3277,48 +3413,50 @@
         "atr_stop": 2.2,
         "target_r": 2.5
       },
+      "dev_sr_per_trade": 0.0976,
       "dev_metrics": {
-        "trades_count": 114,
-        "win_rate": 50.0,
-        "avg_win_r": 1.626,
-        "avg_loss_r": 0.988,
-        "payoff_ratio": 1.645,
-        "expectancy_r": 0.3189,
-        "profit_factor": 1.645,
-        "max_drawdown": 8.12,
-        "total_return": 30.47,
-        "cagr": 7.7,
-        "exposure_pct": 30.18,
-        "trades_per_month": 2.65,
-        "sharpe_trade": 1.267,
-        "t_stat_r": 2.399,
-        "p_value_r": 0.00905,
-        "intrabar_conflicts": 0,
-        "total_costs_usd": 3700.54,
-        "total_dividends_usd": 3284.44,
+        "trades_count": 325,
+        "win_rate": 44.62,
+        "avg_win_r": 1.497,
+        "avg_loss_r": 0.972,
+        "payoff_ratio": 1.54,
+        "expectancy_r": 0.1296,
+        "profit_factor": 1.241,
+        "max_drawdown": 31.59,
+        "total_return": 34.94,
+        "cagr": 3.74,
+        "exposure_pct": 42.39,
+        "trades_per_month": 3.32,
+        "sharpe_trade": 0.616,
+        "t_stat_r": 1.759,
+        "p_value_r": 0.03973,
+        "intrabar_conflicts": 1,
+        "total_costs_usd": 10722.18,
+        "total_dividends_usd": 7558.98,
         "regimes": {
           "صعود": {
-            "trades": 90,
-            "win_rate": 54.4,
-            "expectancy_r": 0.455
+            "trades": 175,
+            "win_rate": 50.9,
+            "expectancy_r": 0.259
           },
           "تذبذب": {
-            "trades": 24,
-            "win_rate": 33.3,
-            "expectancy_r": -0.192
+            "trades": 149,
+            "win_rate": 37.6,
+            "expectancy_r": -0.015
           },
           "هبوط": {
-            "trades": 0,
+            "trades": 1,
             "win_rate": 0.0,
-            "expectancy_r": 0.0
+            "expectancy_r": -1.0
           }
         }
       },
-      "dev_score": 0.3299,
-      "dev_bh_fdr_q": 0.02993
+      "dev_score": -0.0091,
+      "dev_bh_fdr_q": 0.07593
     },
     {
       "trial_id": "EQ_VCP_CONSOLIDATION_1D_T8",
+      "trial_signature": "EQ_VCP_CONSOLIDATION_1D|{\"atr_stop\": 2.2, \"contraction_ratio\": 0.9, \"target_r\": 3.0}|2010-11-01_2018-12-31",
       "strategy_id": "EQ_VCP_CONSOLIDATION_1D",
       "market": "us_equities",
       "timeframe": "1d",
@@ -3327,48 +3465,50 @@
         "atr_stop": 2.2,
         "target_r": 3.0
       },
+      "dev_sr_per_trade": 0.1125,
       "dev_metrics": {
-        "trades_count": 114,
-        "win_rate": 45.61,
-        "avg_win_r": 1.662,
-        "avg_loss_r": 0.974,
-        "payoff_ratio": 1.707,
-        "expectancy_r": 0.2286,
-        "profit_factor": 1.432,
-        "max_drawdown": 9.48,
-        "total_return": 20.76,
-        "cagr": 5.4,
-        "exposure_pct": 30.94,
-        "trades_per_month": 2.65,
-        "sharpe_trade": 0.885,
-        "t_stat_r": 1.676,
-        "p_value_r": 0.04826,
+        "trades_count": 319,
+        "win_rate": 44.51,
+        "avg_win_r": 1.555,
+        "avg_loss_r": 0.966,
+        "payoff_ratio": 1.61,
+        "expectancy_r": 0.1562,
+        "profit_factor": 1.292,
+        "max_drawdown": 31.75,
+        "total_return": 42.82,
+        "cagr": 4.46,
+        "exposure_pct": 42.99,
+        "trades_per_month": 3.26,
+        "sharpe_trade": 0.703,
+        "t_stat_r": 2.009,
+        "p_value_r": 0.0227,
         "intrabar_conflicts": 0,
-        "total_costs_usd": 3692.66,
-        "total_dividends_usd": 3542.0,
+        "total_costs_usd": 10527.69,
+        "total_dividends_usd": 7825.47,
         "regimes": {
           "صعود": {
-            "trades": 89,
-            "win_rate": 48.3,
-            "expectancy_r": 0.311
+            "trades": 170,
+            "win_rate": 51.2,
+            "expectancy_r": 0.287
           },
           "تذبذب": {
-            "trades": 25,
-            "win_rate": 36.0,
-            "expectancy_r": -0.066
+            "trades": 148,
+            "win_rate": 37.2,
+            "expectancy_r": 0.014
           },
           "هبوط": {
-            "trades": 0,
+            "trades": 1,
             "win_rate": 0.0,
-            "expectancy_r": 0.0
+            "expectancy_r": -1.0
           }
         }
       },
-      "dev_score": 0.2158,
-      "dev_bh_fdr_q": 0.11529
+      "dev_score": 0.0208,
+      "dev_bh_fdr_q": 0.04437
     },
     {
       "trial_id": "EQ_TREND_BREAKOUT_4H_T1",
+      "trial_signature": "EQ_TREND_BREAKOUT_4H|{\"atr_stop\": 2.0, \"breakout_len\": 16}|2024-03-15_2025-03-31",
       "strategy_id": "EQ_TREND_BREAKOUT_4H",
       "market": "us_equities",
       "timeframe": "4h",
@@ -3376,6 +3516,7 @@
         "breakout_len": 16,
         "atr_stop": 2.0
       },
+      "dev_sr_per_trade": -0.1063,
       "dev_metrics": {
         "trades_count": 264,
         "win_rate": 48.86,
@@ -3418,6 +3559,7 @@
     },
     {
       "trial_id": "EQ_TREND_BREAKOUT_4H_T2",
+      "trial_signature": "EQ_TREND_BREAKOUT_4H|{\"atr_stop\": 2.5, \"breakout_len\": 16}|2024-03-15_2025-03-31",
       "strategy_id": "EQ_TREND_BREAKOUT_4H",
       "market": "us_equities",
       "timeframe": "4h",
@@ -3425,6 +3567,7 @@
         "breakout_len": 16,
         "atr_stop": 2.5
       },
+      "dev_sr_per_trade": -0.0927,
       "dev_metrics": {
         "trades_count": 264,
         "win_rate": 48.86,
@@ -3467,6 +3610,7 @@
     },
     {
       "trial_id": "EQ_TREND_BREAKOUT_4H_T3",
+      "trial_signature": "EQ_TREND_BREAKOUT_4H|{\"atr_stop\": 3.0, \"breakout_len\": 16}|2024-03-15_2025-03-31",
       "strategy_id": "EQ_TREND_BREAKOUT_4H",
       "market": "us_equities",
       "timeframe": "4h",
@@ -3474,6 +3618,7 @@
         "breakout_len": 16,
         "atr_stop": 3.0
       },
+      "dev_sr_per_trade": -0.092,
       "dev_metrics": {
         "trades_count": 264,
         "win_rate": 48.86,
@@ -3516,6 +3661,7 @@
     },
     {
       "trial_id": "EQ_TREND_BREAKOUT_4H_T4",
+      "trial_signature": "EQ_TREND_BREAKOUT_4H|{\"atr_stop\": 2.0, \"breakout_len\": 24}|2024-03-15_2025-03-31",
       "strategy_id": "EQ_TREND_BREAKOUT_4H",
       "market": "us_equities",
       "timeframe": "4h",
@@ -3523,6 +3669,7 @@
         "breakout_len": 24,
         "atr_stop": 2.0
       },
+      "dev_sr_per_trade": -0.0934,
       "dev_metrics": {
         "trades_count": 249,
         "win_rate": 50.2,
@@ -3565,6 +3712,7 @@
     },
     {
       "trial_id": "EQ_TREND_BREAKOUT_4H_T5",
+      "trial_signature": "EQ_TREND_BREAKOUT_4H|{\"atr_stop\": 2.5, \"breakout_len\": 24}|2024-03-15_2025-03-31",
       "strategy_id": "EQ_TREND_BREAKOUT_4H",
       "market": "us_equities",
       "timeframe": "4h",
@@ -3572,6 +3720,7 @@
         "breakout_len": 24,
         "atr_stop": 2.5
       },
+      "dev_sr_per_trade": -0.086,
       "dev_metrics": {
         "trades_count": 249,
         "win_rate": 50.2,
@@ -3614,6 +3763,7 @@
     },
     {
       "trial_id": "EQ_TREND_BREAKOUT_4H_T6",
+      "trial_signature": "EQ_TREND_BREAKOUT_4H|{\"atr_stop\": 3.0, \"breakout_len\": 24}|2024-03-15_2025-03-31",
       "strategy_id": "EQ_TREND_BREAKOUT_4H",
       "market": "us_equities",
       "timeframe": "4h",
@@ -3621,6 +3771,7 @@
         "breakout_len": 24,
         "atr_stop": 3.0
       },
+      "dev_sr_per_trade": -0.0859,
       "dev_metrics": {
         "trades_count": 249,
         "win_rate": 50.2,
@@ -3663,6 +3814,7 @@
     },
     {
       "trial_id": "EQ_PULLBACK_VWAP_1H_T1",
+      "trial_signature": "EQ_PULLBACK_VWAP_1H|{\"atr_stop\": 2.0, \"rsi_thresh\": 15}|2024-03-01_2025-03-31",
       "strategy_id": "EQ_PULLBACK_VWAP_1H",
       "market": "us_equities",
       "timeframe": "1h",
@@ -3670,6 +3822,7 @@
         "rsi_thresh": 15,
         "atr_stop": 2.0
       },
+      "dev_sr_per_trade": 0.0084,
       "dev_metrics": {
         "trades_count": 173,
         "win_rate": 61.85,
@@ -3708,10 +3861,11 @@
         }
       },
       "dev_score": -0.0431,
-      "dev_bh_fdr_q": 0.83433
+      "dev_bh_fdr_q": 0.80027
     },
     {
       "trial_id": "EQ_PULLBACK_VWAP_1H_T2",
+      "trial_signature": "EQ_PULLBACK_VWAP_1H|{\"atr_stop\": 2.5, \"rsi_thresh\": 15}|2024-03-01_2025-03-31",
       "strategy_id": "EQ_PULLBACK_VWAP_1H",
       "market": "us_equities",
       "timeframe": "1h",
@@ -3719,6 +3873,7 @@
         "rsi_thresh": 15,
         "atr_stop": 2.5
       },
+      "dev_sr_per_trade": -0.0279,
       "dev_metrics": {
         "trades_count": 169,
         "win_rate": 63.91,
@@ -3761,6 +3916,7 @@
     },
     {
       "trial_id": "EQ_PULLBACK_VWAP_1H_T3",
+      "trial_signature": "EQ_PULLBACK_VWAP_1H|{\"atr_stop\": 3.0, \"rsi_thresh\": 15}|2024-03-01_2025-03-31",
       "strategy_id": "EQ_PULLBACK_VWAP_1H",
       "market": "us_equities",
       "timeframe": "1h",
@@ -3768,6 +3924,7 @@
         "rsi_thresh": 15,
         "atr_stop": 3.0
       },
+      "dev_sr_per_trade": -0.0431,
       "dev_metrics": {
         "trades_count": 169,
         "win_rate": 64.5,
@@ -3810,6 +3967,7 @@
     },
     {
       "trial_id": "EQ_PULLBACK_VWAP_1H_T4",
+      "trial_signature": "EQ_PULLBACK_VWAP_1H|{\"atr_stop\": 2.0, \"rsi_thresh\": 25}|2024-03-01_2025-03-31",
       "strategy_id": "EQ_PULLBACK_VWAP_1H",
       "market": "us_equities",
       "timeframe": "1h",
@@ -3817,6 +3975,7 @@
         "rsi_thresh": 25,
         "atr_stop": 2.0
       },
+      "dev_sr_per_trade": -0.1462,
       "dev_metrics": {
         "trades_count": 353,
         "win_rate": 58.07,
@@ -3859,6 +4018,7 @@
     },
     {
       "trial_id": "EQ_PULLBACK_VWAP_1H_T5",
+      "trial_signature": "EQ_PULLBACK_VWAP_1H|{\"atr_stop\": 2.5, \"rsi_thresh\": 25}|2024-03-01_2025-03-31",
       "strategy_id": "EQ_PULLBACK_VWAP_1H",
       "market": "us_equities",
       "timeframe": "1h",
@@ -3866,6 +4026,7 @@
         "rsi_thresh": 25,
         "atr_stop": 2.5
       },
+      "dev_sr_per_trade": -0.1465,
       "dev_metrics": {
         "trades_count": 343,
         "win_rate": 60.06,
@@ -3908,6 +4069,7 @@
     },
     {
       "trial_id": "EQ_PULLBACK_VWAP_1H_T6",
+      "trial_signature": "EQ_PULLBACK_VWAP_1H|{\"atr_stop\": 3.0, \"rsi_thresh\": 25}|2024-03-01_2025-03-31",
       "strategy_id": "EQ_PULLBACK_VWAP_1H",
       "market": "us_equities",
       "timeframe": "1h",
@@ -3915,6 +4077,7 @@
         "rsi_thresh": 25,
         "atr_stop": 3.0
       },
+      "dev_sr_per_trade": -0.1441,
       "dev_metrics": {
         "trades_count": 336,
         "win_rate": 61.31,
@@ -3957,6 +4120,7 @@
     },
     {
       "trial_id": "EQ_ORB_MOMENTUM_15M_T1",
+      "trial_signature": "EQ_ORB_MOMENTUM_15M|{\"atr_stop\": 2.0, \"breakout_len\": 12}|2026-10-05_2026-10-31",
       "strategy_id": "EQ_ORB_MOMENTUM_15M",
       "market": "us_equities",
       "timeframe": "15m",
@@ -3964,6 +4128,7 @@
         "breakout_len": 12,
         "atr_stop": 2.0
       },
+      "dev_sr_per_trade": -0.2882,
       "dev_metrics": {
         "trades_count": 67,
         "win_rate": 34.33,
@@ -4006,6 +4171,7 @@
     },
     {
       "trial_id": "EQ_ORB_MOMENTUM_15M_T2",
+      "trial_signature": "EQ_ORB_MOMENTUM_15M|{\"atr_stop\": 2.5, \"breakout_len\": 12}|2026-10-05_2026-10-31",
       "strategy_id": "EQ_ORB_MOMENTUM_15M",
       "market": "us_equities",
       "timeframe": "15m",
@@ -4013,6 +4179,7 @@
         "breakout_len": 12,
         "atr_stop": 2.5
       },
+      "dev_sr_per_trade": -0.3031,
       "dev_metrics": {
         "trades_count": 66,
         "win_rate": 34.85,
@@ -4055,6 +4222,7 @@
     },
     {
       "trial_id": "EQ_ORB_MOMENTUM_15M_T3",
+      "trial_signature": "EQ_ORB_MOMENTUM_15M|{\"atr_stop\": 3.0, \"breakout_len\": 12}|2026-10-05_2026-10-31",
       "strategy_id": "EQ_ORB_MOMENTUM_15M",
       "market": "us_equities",
       "timeframe": "15m",
@@ -4062,6 +4230,7 @@
         "breakout_len": 12,
         "atr_stop": 3.0
       },
+      "dev_sr_per_trade": -0.3108,
       "dev_metrics": {
         "trades_count": 65,
         "win_rate": 35.38,
@@ -4104,6 +4273,7 @@
     },
     {
       "trial_id": "EQ_ORB_MOMENTUM_15M_T4",
+      "trial_signature": "EQ_ORB_MOMENTUM_15M|{\"atr_stop\": 2.0, \"breakout_len\": 20}|2026-10-05_2026-10-31",
       "strategy_id": "EQ_ORB_MOMENTUM_15M",
       "market": "us_equities",
       "timeframe": "15m",
@@ -4111,6 +4281,7 @@
         "breakout_len": 20,
         "atr_stop": 2.0
       },
+      "dev_sr_per_trade": -0.2585,
       "dev_metrics": {
         "trades_count": 62,
         "win_rate": 37.1,
@@ -4153,6 +4324,7 @@
     },
     {
       "trial_id": "EQ_ORB_MOMENTUM_15M_T5",
+      "trial_signature": "EQ_ORB_MOMENTUM_15M|{\"atr_stop\": 2.5, \"breakout_len\": 20}|2026-10-05_2026-10-31",
       "strategy_id": "EQ_ORB_MOMENTUM_15M",
       "market": "us_equities",
       "timeframe": "15m",
@@ -4160,6 +4332,7 @@
         "breakout_len": 20,
         "atr_stop": 2.5
       },
+      "dev_sr_per_trade": -0.275,
       "dev_metrics": {
         "trades_count": 61,
         "win_rate": 37.7,
@@ -4202,6 +4375,7 @@
     },
     {
       "trial_id": "EQ_ORB_MOMENTUM_15M_T6",
+      "trial_signature": "EQ_ORB_MOMENTUM_15M|{\"atr_stop\": 3.0, \"breakout_len\": 20}|2026-10-05_2026-10-31",
       "strategy_id": "EQ_ORB_MOMENTUM_15M",
       "market": "us_equities",
       "timeframe": "15m",
@@ -4209,6 +4383,7 @@
         "breakout_len": 20,
         "atr_stop": 3.0
       },
+      "dev_sr_per_trade": -0.2822,
       "dev_metrics": {
         "trades_count": 60,
         "win_rate": 38.33,
