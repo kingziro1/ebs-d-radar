@@ -238,6 +238,11 @@ def scan_radar(
             row_warnings.append("حدث مؤثر")
         if max_corr_open >= corr_thresh:
             row_warnings.append(f"تركز ارتباط مرتفع مع {corr_with_sym} ({max_corr_open:.2f})")
+        # Real Binance order-flow exhaustion warning (verified by A/B ablation)
+        if mkt == "crypto_spot" and df_sym is not None and "taker_buy_ratio" in df_sym.columns and len(df_sym) > 0:
+            tb_last = float(df_sym["taker_buy_ratio"].iloc[-1])
+            if not math.isnan(tb_last) and tb_last < 0.48 and primary_snap.status in (STATUS_TRIGGERED, STATUS_NEAR):
+                row_warnings.append(f"استنزاف بيعي (شراء فوري {tb_last*100:.0f}%)")
 
         rows.append(
             {

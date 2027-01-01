@@ -1,0 +1,752 @@
+{
+  "generated_at_utc": "2026-12-29T13:56:13.313303+00:00",
+  "hypothesis_id": "CR_DECOUPLED_VCP_4H",
+  "name_ar": "اختراق انكماش ما بعد المحفّز المنفصل (عملات متوسطة 4H)",
+  "name_en": "Crypto Mid-Cap Decoupled Post-Ignition VCP (4H)",
+  "data_audit": {
+    "source": "Binance Public Data API (data-api.binance.vision/api/v3/klines, 4H closed candles + taker_buy_quote_vol)",
+    "fetched_at_utc": "2026-12-29T13:47:45.523449+00:00",
+    "requested_symbols": 60,
+    "loaded_symbols": 60,
+    "failed_symbols": [],
+    "delisted_unavailable_declared": [
+      "PERPUSDT",
+      "ICXUSDT",
+      "LRCUSDT",
+      "STORJUSDT"
+    ],
+    "audit_pass": 61,
+    "audit_warn": 0,
+    "audit_fail": 0,
+    "earliest_bar_utc": "2021-01-01T00:00:00+00:00",
+    "latest_bar_utc": "2026-12-29T08:00:00+00:00"
+  },
+  "split_window": {
+    "fetch_start": "2021-01-01",
+    "dev": "2021-03-01 → 2023-06-30",
+    "wf_oos": "2023-07-01 → 2025-06-30 (4 folds, embargo 7d)",
+    "holdout_oos": "2025-07-01 → 2026-12-29",
+    "oos_calendar_days": 1277,
+    "base_side_cost_bps": 50.0,
+    "base_round_trip_bps": 100.0
+  },
+  "locked_params": {
+    "coil_len": 12,
+    "vol_mult": 3.0,
+    "target_r": 3.5
+  },
+  "trials_tested_this_hypothesis": 8,
+  "cumulative_trials_all_time": 180,
+  "bonferroni_alpha": 0.000278,
+  "neighbor_positive_ratio": 100.0,
+  "dev_grid": [
+    {
+      "trial_id": "CR_DECOUPLED_VCP_4H_T1",
+      "params": {
+        "coil_len": 12,
+        "vol_mult": 2.0,
+        "target_r": 2.5
+      },
+      "trades": 34,
+      "win_rate": 44.12,
+      "expectancy_r": 0.2617,
+      "profit_factor": 1.633,
+      "max_dd": 2.96,
+      "score": 0.2975
+    },
+    {
+      "trial_id": "CR_DECOUPLED_VCP_4H_T2",
+      "params": {
+        "coil_len": 12,
+        "vol_mult": 2.0,
+        "target_r": 3.5
+      },
+      "trades": 34,
+      "win_rate": 44.12,
+      "expectancy_r": 0.3989,
+      "profit_factor": 1.965,
+      "max_dd": 2.96,
+      "score": 0.4613
+    },
+    {
+      "trial_id": "CR_DECOUPLED_VCP_4H_T3",
+      "params": {
+        "coil_len": 12,
+        "vol_mult": 3.0,
+        "target_r": 2.5
+      },
+      "trades": 13,
+      "win_rate": 53.85,
+      "expectancy_r": 0.6136,
+      "profit_factor": 2.826,
+      "max_dd": 1.53,
+      "score": 0.7259
+    },
+    {
+      "trial_id": "CR_DECOUPLED_VCP_4H_T4",
+      "params": {
+        "coil_len": 12,
+        "vol_mult": 3.0,
+        "target_r": 3.5
+      },
+      "trades": 13,
+      "win_rate": 53.85,
+      "expectancy_r": 0.7647,
+      "profit_factor": 3.276,
+      "max_dd": 1.53,
+      "score": 0.877
+    },
+    {
+      "trial_id": "CR_DECOUPLED_VCP_4H_T5",
+      "params": {
+        "coil_len": 18,
+        "vol_mult": 2.0,
+        "target_r": 2.5
+      },
+      "trades": 25,
+      "win_rate": 44.0,
+      "expectancy_r": 0.1974,
+      "profit_factor": 1.471,
+      "max_dd": 2.18,
+      "score": 0.2242
+    },
+    {
+      "trial_id": "CR_DECOUPLED_VCP_4H_T6",
+      "params": {
+        "coil_len": 18,
+        "vol_mult": 2.0,
+        "target_r": 3.5
+      },
+      "trades": 25,
+      "win_rate": 44.0,
+      "expectancy_r": 0.271,
+      "profit_factor": 1.647,
+      "max_dd": 2.18,
+      "score": 0.3119
+    },
+    {
+      "trial_id": "CR_DECOUPLED_VCP_4H_T7",
+      "params": {
+        "coil_len": 18,
+        "vol_mult": 3.0,
+        "target_r": 2.5
+      },
+      "trades": 7,
+      "win_rate": 42.86,
+      "expectancy_r": 0.2487,
+      "profit_factor": 1.567,
+      "max_dd": 0.89,
+      "score": -999.0
+    },
+    {
+      "trial_id": "CR_DECOUPLED_VCP_4H_T8",
+      "params": {
+        "coil_len": 18,
+        "vol_mult": 3.0,
+        "target_r": 3.5
+      },
+      "trades": 7,
+      "win_rate": 42.86,
+      "expectancy_r": 0.1258,
+      "profit_factor": 1.287,
+      "max_dd": 0.89,
+      "score": -999.0
+    }
+  ],
+  "dev_metrics": {
+    "trades_count": 13,
+    "win_rate": 53.85,
+    "avg_win_r": 2.044,
+    "avg_loss_r": 0.728,
+    "payoff_ratio": 2.808,
+    "expectancy_r": 0.7647,
+    "profit_factor": 3.276,
+    "max_drawdown": 1.53,
+    "total_return": 5.04,
+    "cagr": 2.13,
+    "exposure_pct": 7.29,
+    "trades_per_month": 0.46,
+    "sharpe_trade": 1.007,
+    "t_stat_r": 1.537,
+    "p_value_r": 0.07516,
+    "intrabar_conflicts": 0,
+    "total_costs_usd": 541.69,
+    "total_dividends_usd": 0.0,
+    "regimes": {
+      "صعود": {
+        "trades": 10,
+        "win_rate": 70.0,
+        "expectancy_r": 1.237
+      },
+      "تذبذب": {
+        "trades": 0,
+        "win_rate": 0.0,
+        "expectancy_r": 0.0
+      },
+      "هبوط": {
+        "trades": 3,
+        "win_rate": 0.0,
+        "expectancy_r": -0.809
+      }
+    }
+  },
+  "wf_oos_metrics": {
+    "trades_count": 21,
+    "win_rate": 33.33,
+    "avg_win_r": 1.974,
+    "avg_loss_r": 0.873,
+    "payoff_ratio": 2.262,
+    "expectancy_r": 0.0763,
+    "profit_factor": 1.131,
+    "max_drawdown": 3.91,
+    "total_return": 0.74,
+    "cagr": 0.37,
+    "exposure_pct": 10.0,
+    "trades_per_month": 0.88,
+    "sharpe_trade": 0.155,
+    "t_stat_r": 0.22,
+    "p_value_r": 0.41423,
+    "intrabar_conflicts": 0,
+    "total_costs_usd": 1031.48,
+    "total_dividends_usd": 0.0,
+    "regimes": {
+      "صعود": {
+        "trades": 17,
+        "win_rate": 35.3,
+        "expectancy_r": 0.254
+      },
+      "تذبذب": {
+        "trades": 4,
+        "win_rate": 25.0,
+        "expectancy_r": -0.678
+      },
+      "هبوط": {
+        "trades": 0,
+        "win_rate": 0.0,
+        "expectancy_r": 0.0
+      }
+    }
+  },
+  "wf_folds": [
+    {
+      "fold": 1,
+      "train_end_before_embargo": "2023-06-24",
+      "oos_start": "2023-07-01",
+      "oos_end": "2023-12-30",
+      "selected_params": {
+        "coil_len": 12,
+        "vol_mult": 3.0,
+        "target_r": 3.5
+      },
+      "metrics": {
+        "trades_count": 6,
+        "win_rate": 33.33,
+        "avg_win_r": 1.916,
+        "avg_loss_r": 0.934,
+        "payoff_ratio": 2.052,
+        "expectancy_r": 0.0163,
+        "profit_factor": 1.026,
+        "max_drawdown": 1.03,
+        "total_return": 0.03,
+        "cagr": 0.06,
+        "exposure_pct": 13.74,
+        "trades_per_month": 1.0,
+        "sharpe_trade": 0.034,
+        "t_stat_r": 0.024,
+        "p_value_r": 0.49092,
+        "intrabar_conflicts": 0,
+        "total_costs_usd": 311.64,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 6,
+            "win_rate": 33.3,
+            "expectancy_r": 0.016
+          },
+          "تذبذب": {
+            "trades": 0,
+            "win_rate": 0.0,
+            "expectancy_r": 0.0
+          },
+          "هبوط": {
+            "trades": 0,
+            "win_rate": 0.0,
+            "expectancy_r": 0.0
+          }
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "train_end_before_embargo": "2023-12-23",
+      "oos_start": "2023-12-30",
+      "oos_end": "2024-06-29",
+      "selected_params": {
+        "coil_len": 12,
+        "vol_mult": 3.0,
+        "target_r": 3.5
+      },
+      "metrics": {
+        "trades_count": 5,
+        "win_rate": 20.0,
+        "avg_win_r": 0.097,
+        "avg_loss_r": 1.0,
+        "payoff_ratio": 0.097,
+        "expectancy_r": -0.7806,
+        "profit_factor": 0.024,
+        "max_drawdown": 1.94,
+        "total_return": -1.94,
+        "cagr": -3.85,
+        "exposure_pct": 13.19,
+        "trades_per_month": 0.84,
+        "sharpe_trade": -5.041,
+        "t_stat_r": -3.558,
+        "p_value_r": 0.98819,
+        "intrabar_conflicts": 0,
+        "total_costs_usd": 234.71,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 3,
+            "win_rate": 0.0,
+            "expectancy_r": -1.0
+          },
+          "تذبذب": {
+            "trades": 2,
+            "win_rate": 50.0,
+            "expectancy_r": -0.452
+          },
+          "هبوط": {
+            "trades": 0,
+            "win_rate": 0.0,
+            "expectancy_r": 0.0
+          }
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "train_end_before_embargo": "2024-06-23",
+      "oos_start": "2024-06-30",
+      "oos_end": "2024-12-29",
+      "selected_params": {
+        "coil_len": 12,
+        "vol_mult": 3.0,
+        "target_r": 3.5
+      },
+      "metrics": {
+        "trades_count": 8,
+        "win_rate": 50.0,
+        "avg_win_r": 2.473,
+        "avg_loss_r": 0.668,
+        "payoff_ratio": 3.7,
+        "expectancy_r": 0.9022,
+        "profit_factor": 3.7,
+        "max_drawdown": 1.0,
+        "total_return": 3.63,
+        "cagr": 7.43,
+        "exposure_pct": 9.89,
+        "trades_per_month": 1.34,
+        "sharpe_trade": 1.925,
+        "t_stat_r": 1.359,
+        "p_value_r": 0.10818,
+        "intrabar_conflicts": 0,
+        "total_costs_usd": 410.0,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 7,
+            "win_rate": 57.1,
+            "expectancy_r": 1.174
+          },
+          "تذبذب": {
+            "trades": 1,
+            "win_rate": 0.0,
+            "expectancy_r": -1.0
+          },
+          "هبوط": {
+            "trades": 0,
+            "win_rate": 0.0,
+            "expectancy_r": 0.0
+          }
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "train_end_before_embargo": "2024-12-22",
+      "oos_start": "2024-12-29",
+      "oos_end": "2025-06-30",
+      "selected_params": {
+        "coil_len": 12,
+        "vol_mult": 3.0,
+        "target_r": 3.5
+      },
+      "metrics": {
+        "trades_count": 2,
+        "win_rate": 0.0,
+        "avg_win_r": 0.0,
+        "avg_loss_r": 0.905,
+        "payoff_ratio": 0.0,
+        "expectancy_r": -0.9052,
+        "profit_factor": 0.0,
+        "max_drawdown": 0.9,
+        "total_return": -0.9,
+        "cagr": -1.8,
+        "exposure_pct": 3.3,
+        "trades_per_month": 0.33,
+        "sharpe_trade": 0.0,
+        "t_stat_r": 0.0,
+        "p_value_r": 1.0,
+        "intrabar_conflicts": 0,
+        "total_costs_usd": 75.13,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 1,
+            "win_rate": 0.0,
+            "expectancy_r": -1.0
+          },
+          "تذبذب": {
+            "trades": 1,
+            "win_rate": 0.0,
+            "expectancy_r": -0.81
+          },
+          "هبوط": {
+            "trades": 0,
+            "win_rate": 0.0,
+            "expectancy_r": 0.0
+          }
+        }
+      }
+    }
+  ],
+  "holdout_oos_metrics": {
+    "trades_count": 4,
+    "win_rate": 50.0,
+    "avg_win_r": 1.744,
+    "avg_loss_r": 1.0,
+    "payoff_ratio": 1.744,
+    "expectancy_r": 0.372,
+    "profit_factor": 1.744,
+    "max_drawdown": 0.5,
+    "total_return": 0.73,
+    "cagr": 0.49,
+    "exposure_pct": 1.65,
+    "trades_per_month": 0.22,
+    "sharpe_trade": 0.329,
+    "t_stat_r": 0.402,
+    "p_value_r": 0.35722,
+    "intrabar_conflicts": 0,
+    "total_costs_usd": 228.25,
+    "total_dividends_usd": 0.0,
+    "regimes": {
+      "صعود": {
+        "trades": 1,
+        "win_rate": 100.0,
+        "expectancy_r": 2.913
+      },
+      "تذبذب": {
+        "trades": 3,
+        "win_rate": 33.3,
+        "expectancy_r": -0.475
+      },
+      "هبوط": {
+        "trades": 0,
+        "win_rate": 0.0,
+        "expectancy_r": 0.0
+      }
+    }
+  },
+  "combined_oos_metrics": {
+    "trades_count": 25,
+    "win_rate": 36.0,
+    "avg_win_r": 1.923,
+    "avg_loss_r": 0.889,
+    "payoff_ratio": 2.164,
+    "expectancy_r": 0.1236,
+    "profit_factor": 1.217,
+    "max_drawdown": 3.91,
+    "total_return": 1.48,
+    "cagr": 0.42,
+    "exposure_pct": 6.42,
+    "trades_per_month": 0.6,
+    "sharpe_trade": 0.207,
+    "t_stat_r": 0.387,
+    "p_value_r": 0.35115,
+    "intrabar_conflicts": 0,
+    "total_costs_usd": 1259.73,
+    "total_dividends_usd": 0.0,
+    "regimes": {
+      "صعود": {
+        "trades": 18,
+        "win_rate": 38.9,
+        "expectancy_r": 0.402
+      },
+      "تذبذب": {
+        "trades": 7,
+        "win_rate": 28.6,
+        "expectancy_r": -0.591
+      },
+      "هبوط": {
+        "trades": 0,
+        "win_rate": 0.0,
+        "expectancy_r": 0.0
+      }
+    }
+  },
+  "dsr_diagnostics": {
+    "sr_per_trade": 0.0774,
+    "sr_annualized": 0.207,
+    "luck_bar_per_trade": 0.5462,
+    "luck_bar_annualized": 1.461,
+    "dsr_prob": 0.0082,
+    "skewness": 1.137,
+    "kurtosis": 2.64,
+    "n_trials_used": 180,
+    "trial_sr_std_used": 0.2,
+    "passes_dsr_95": false
+  },
+  "cost_stress": {
+    "0.5x_ref": {
+      "side_cost_bps": 25.0,
+      "round_trip_bps": 50.0,
+      "trades_count": 25,
+      "expectancy_r": 0.1806,
+      "profit_factor": 1.319,
+      "total_return": 2.2,
+      "max_drawdown": 3.83
+    },
+    "1.0x": {
+      "side_cost_bps": 50.0,
+      "round_trip_bps": 100.0,
+      "trades_count": 25,
+      "expectancy_r": 0.1236,
+      "profit_factor": 1.217,
+      "total_return": 1.48,
+      "max_drawdown": 3.91
+    },
+    "1.5x": {
+      "side_cost_bps": 75.0,
+      "round_trip_bps": 150.0,
+      "trades_count": 25,
+      "expectancy_r": 0.0718,
+      "profit_factor": 1.126,
+      "total_return": 0.83,
+      "max_drawdown": 3.98
+    },
+    "2.0x": {
+      "side_cost_bps": 100.0,
+      "round_trip_bps": 200.0,
+      "trades_count": 25,
+      "expectancy_r": -0.0333,
+      "profit_factor": 0.946,
+      "total_return": -0.48,
+      "max_drawdown": 4.05
+    }
+  },
+  "portfolio_oos": {
+    "executed_trades": 25,
+    "skipped_capacity": 0,
+    "skipped_duplicate_symbol": 0,
+    "win_rate": 36.0,
+    "expectancy_r": 0.1236,
+    "profit_factor": 1.217,
+    "total_return_pct": 1.22,
+    "cagr_pct": 0.35,
+    "max_drawdown_pct": 3.92,
+    "final_equity_usd": 101223.03
+  },
+  "portfolio_holdout": {
+    "executed_trades": 4,
+    "skipped_capacity": 0,
+    "skipped_duplicate_symbol": 0,
+    "win_rate": 50.0,
+    "expectancy_r": 0.372,
+    "profit_factor": 1.744,
+    "total_return_pct": 0.45,
+    "cagr_pct": 0.3,
+    "max_drawdown_pct": 0.5,
+    "final_equity_usd": 100450.63
+  },
+  "btc_regime_split_oos": {
+    "BTC_above_SMA100": {
+      "trades": 21,
+      "win_rate": 33.3,
+      "expectancy_r": 0.09,
+      "profit_factor": 1.152
+    },
+    "BTC_below_SMA100": {
+      "trades": 4,
+      "win_rate": 50.0,
+      "expectancy_r": 0.2999,
+      "profit_factor": 1.663
+    }
+  },
+  "sector_breakdown_oos": {
+    "DeFi": {
+      "trades": 4,
+      "win_rate": 75.0,
+      "expectancy_r": 1.5157,
+      "profit_factor": 8.481
+    },
+    "L1_L2": {
+      "trades": 4,
+      "win_rate": 50.0,
+      "expectancy_r": 0.4357,
+      "profit_factor": 1.871
+    },
+    "Gaming_Metaverse": {
+      "trades": 5,
+      "win_rate": 40.0,
+      "expectancy_r": 0.282,
+      "profit_factor": 1.646
+    },
+    "Infra_Legacy": {
+      "trades": 8,
+      "win_rate": 25.0,
+      "expectancy_r": -0.3293,
+      "profit_factor": 0.541
+    },
+    "Recent_Catalyst": {
+      "trades": 4,
+      "win_rate": 0.0,
+      "expectancy_r": -0.8728,
+      "profit_factor": 0.0
+    }
+  },
+  "exit_reasons_oos": {
+    "stop": 14,
+    "target": 5,
+    "signal_exit": 5,
+    "time_exit": 1
+  },
+  "baselines": {
+    "btc_buy_and_hold_wf": {
+      "total_return": 249.87,
+      "cagr": 87.13,
+      "max_drawdown": 28.1,
+      "sharpe": 1.539,
+      "exposure_pct": 100.0
+    },
+    "btc_buy_and_hold_holdout": {
+      "total_return": -54.47,
+      "cagr": -40.98,
+      "max_drawdown": 65.44,
+      "sharpe": -0.904,
+      "exposure_pct": 100.0
+    },
+    "midcap_equal_weight_wf": {
+      "coins_count": 56,
+      "mean_return_pct": 12.5,
+      "median_return_pct": -32.72,
+      "pct_positive_coins": 33.9
+    },
+    "midcap_equal_weight_holdout": {
+      "coins_count": 59,
+      "mean_return_pct": -35.99,
+      "median_return_pct": -77.81,
+      "pct_positive_coins": 5.1
+    }
+  },
+  "classification": "تحتاج بيانات إضافية",
+  "statistical_tier": "تحتاج بيانات إضافية",
+  "classification_reasons": [
+    "حجم العينة خارج العينة غير كافٍ (25 إجمالي / 4 في Holdout)"
+  ],
+  "frax_forensic_dec2026": {
+    "available": true,
+    "history_start_utc": "2026-01-15T08:00:00+00:00",
+    "bars_total": 2089,
+    "eligible_bars_dec15_29": 15,
+    "entry_signals_dec15_29": [],
+    "anti_chase_blocked_dec15_29": [
+      "2026-12-28T12:00:00+00:00"
+    ],
+    "latest_close": 0.2998,
+    "latest_bar_utc": "2026-12-29T08:00:00+00:00",
+    "simulated_trades": []
+  },
+  "live_closed_bar_preview": [],
+  "sample_extremes_oos": {
+    "top_5_winners": [
+      {
+        "symbol": "COMPUSDT",
+        "entry_time": "2023-07-09 16:00",
+        "r_multiple": 3.15,
+        "return_pct": 40.9,
+        "exit_reason": "target"
+      },
+      {
+        "symbol": "SUSHIUSDT",
+        "entry_time": "2024-12-02 16:00",
+        "r_multiple": 3.14,
+        "return_pct": 39.5,
+        "exit_reason": "target"
+      },
+      {
+        "symbol": "VETUSDT",
+        "entry_time": "2024-12-02 04:00",
+        "r_multiple": 3.1,
+        "return_pct": 34.6,
+        "exit_reason": "target"
+      },
+      {
+        "symbol": "LINKUSDT",
+        "entry_time": "2024-12-02 08:00",
+        "r_multiple": 3.0,
+        "return_pct": 27.1,
+        "exit_reason": "target"
+      },
+      {
+        "symbol": "THETAUSDT",
+        "entry_time": "2026-04-16 04:00",
+        "r_multiple": 2.91,
+        "return_pct": 22.2,
+        "exit_reason": "target"
+      }
+    ],
+    "top_5_losers": [
+      {
+        "symbol": "OPUSDT",
+        "entry_time": "2023-07-23 20:00",
+        "r_multiple": -1.0,
+        "return_pct": -8.1,
+        "exit_reason": "stop"
+      },
+      {
+        "symbol": "PEPEUSDT",
+        "entry_time": "2023-07-03 12:00",
+        "r_multiple": -1.0,
+        "return_pct": -11.9,
+        "exit_reason": "stop"
+      },
+      {
+        "symbol": "JASMYUSDT",
+        "entry_time": "2023-11-05 16:00",
+        "r_multiple": -1.0,
+        "return_pct": -7.9,
+        "exit_reason": "stop"
+      },
+      {
+        "symbol": "YGGUSDT",
+        "entry_time": "2024-02-26 08:00",
+        "r_multiple": -1.0,
+        "return_pct": -8.3,
+        "exit_reason": "stop"
+      },
+      {
+        "symbol": "ENJUSDT",
+        "entry_time": "2024-05-27 20:00",
+        "r_multiple": -1.0,
+        "return_pct": -8.5,
+        "exit_reason": "stop"
+      }
+    ]
+  },
+  "limitations_ar": [
+    "تحيز البقاء الجزئي: تم استبعاد 4 عملات مشطوبة من API العام لـ Binance (PERPUSDT, ICXUSDT, LRCUSDT, STORJUSDT) بالإضافة لعملات منهارة أقدم مثل LUNA/FTT، رغم إدراج قطاعات متضررة بشدة (-80% إلى -95%) كالألعاب وDeFi القديم.",
+    "الانزلاق الفعلي في العملات متوسطة السيولة قد يتجاوز 100 bps أثناء شموع الاختراق المفاجئة، لذا يُعدّ اجتياز اختبار إجهاد 150 bps شرطًا أساسيًا.",
+    "عند لمس الوقف والهدف في نفس شمعة 4H يتم افتراض ضرب الوقف أولًا (افتراض محافظ معلن)."
+  ]
+}

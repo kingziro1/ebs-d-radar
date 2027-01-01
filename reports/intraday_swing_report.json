@@ -1,0 +1,795 @@
+{
+  "generated_at_utc": "2026-12-30T19:36:28.899670+00:00",
+  "cumulative_trials_all_time": 202,
+  "new_trials_logged": 22,
+  "midcap_swing_repeatability_3yr": {
+    "threshold_pct": 10.0,
+    "coins_analyzed": 61,
+    "total_up_swings_3yr": 9565,
+    "total_dn_swings_3yr": 9562,
+    "median_up_swing_pct": 18.6,
+    "median_dn_swing_pct": -16.4,
+    "avg_waves_per_coin_per_month_each_dir": 4.42
+  },
+  "strategies": {
+    "CR_SWING_BULLWICK_4H": {
+      "strategy_id": "CR_SWING_BULLWICK_4H",
+      "name_ar": "مضاربة ارتداد الذيل الصاعد (كريبتو 4H)",
+      "timeframe": "4H",
+      "symbols_count": 61,
+      "split_window": {
+        "dev": "2021-03-01 → 2023-06-30",
+        "wf_oos": "2023-07-01 → 2025-06-30",
+        "holdout_oos": "2025-07-01 → 2026-12-30",
+        "oos_days": 1278
+      },
+      "locked_params": {
+        "rsi_thresh": 30,
+        "atr_stop": 2.5,
+        "target_r": 1.8
+      },
+      "neighbor_positive_ratio_0bps": 100.0,
+      "dev_metrics_0bps": {
+        "trades_count": 2010,
+        "win_rate": 44.33,
+        "avg_win_r": 1.099,
+        "avg_loss_r": 0.632,
+        "payoff_ratio": 1.738,
+        "expectancy_r": 0.1351,
+        "profit_factor": 1.384,
+        "max_drawdown": 38.1,
+        "total_return": 278.99,
+        "cagr": 77.15,
+        "exposure_pct": 77.91,
+        "trades_per_month": 71.89,
+        "sharpe_trade": 3.975,
+        "t_stat_r": 6.067,
+        "p_value_r": 0.0,
+        "intrabar_conflicts": 3,
+        "total_costs_usd": 0.0,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 1297,
+            "win_rate": 49.0,
+            "expectancy_r": 0.224
+          },
+          "تذبذب": {
+            "trades": 321,
+            "win_rate": 26.5,
+            "expectancy_r": -0.186
+          },
+          "هبوط": {
+            "trades": 392,
+            "win_rate": 43.4,
+            "expectancy_r": 0.103
+          }
+        }
+      },
+      "wf_oos_0bps": {
+        "trades_count": 2242,
+        "win_rate": 38.14,
+        "avg_win_r": 1.01,
+        "avg_loss_r": 0.649,
+        "payoff_ratio": 1.557,
+        "expectancy_r": -0.0162,
+        "profit_factor": 0.96,
+        "max_drawdown": 68.18,
+        "total_return": -18.61,
+        "cagr": -9.79,
+        "exposure_pct": 84.66,
+        "trades_per_month": 93.48,
+        "sharpe_trade": -0.577,
+        "t_stat_r": -0.816,
+        "p_value_r": 0.79278,
+        "intrabar_conflicts": 2,
+        "total_costs_usd": 0.0,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 1800,
+            "win_rate": 41.2,
+            "expectancy_r": 0.041
+          },
+          "تذبذب": {
+            "trades": 348,
+            "win_rate": 25.3,
+            "expectancy_r": -0.287
+          },
+          "هبوط": {
+            "trades": 94,
+            "win_rate": 27.7,
+            "expectancy_r": -0.106
+          }
+        }
+      },
+      "holdout_oos_0bps": {
+        "trades_count": 1091,
+        "win_rate": 33.46,
+        "avg_win_r": 1.096,
+        "avg_loss_r": 0.593,
+        "payoff_ratio": 1.848,
+        "expectancy_r": -0.0279,
+        "profit_factor": 0.929,
+        "max_drawdown": 48.96,
+        "total_return": -15.14,
+        "cagr": -10.38,
+        "exposure_pct": 83.91,
+        "trades_per_month": 60.71,
+        "sharpe_trade": -0.812,
+        "t_stat_r": -0.994,
+        "p_value_r": 0.83985,
+        "intrabar_conflicts": 2,
+        "total_costs_usd": 0.0,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 699,
+            "win_rate": 37.3,
+            "expectancy_r": 0.039
+          },
+          "تذبذب": {
+            "trades": 224,
+            "win_rate": 24.6,
+            "expectancy_r": -0.177
+          },
+          "هبوط": {
+            "trades": 168,
+            "win_rate": 29.2,
+            "expectancy_r": -0.109
+          }
+        }
+      },
+      "combined_oos_0bps": {
+        "trades_count": 3333,
+        "win_rate": 36.6,
+        "avg_win_r": 1.036,
+        "avg_loss_r": 0.63,
+        "payoff_ratio": 1.645,
+        "expectancy_r": -0.02,
+        "profit_factor": 0.95,
+        "max_drawdown": 78.5,
+        "total_return": -30.94,
+        "cagr": -10.04,
+        "exposure_pct": 84.27,
+        "trades_per_month": 79.38,
+        "sharpe_trade": -0.661,
+        "t_stat_r": -1.237,
+        "p_value_r": 0.89186,
+        "intrabar_conflicts": 4,
+        "total_costs_usd": 0.0,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 2499,
+            "win_rate": 40.1,
+            "expectancy_r": 0.041
+          },
+          "تذبذب": {
+            "trades": 572,
+            "win_rate": 25.0,
+            "expectancy_r": -0.244
+          },
+          "هبوط": {
+            "trades": 262,
+            "win_rate": 28.6,
+            "expectancy_r": -0.108
+          }
+        }
+      },
+      "cost_comparison_oos": {
+        "0bps_gross": {
+          "round_trip_bps": 0.0,
+          "oos_trades": 3315,
+          "win_rate": 36.62,
+          "payoff_ratio": 1.645,
+          "wf_expectancy_r": -0.0158,
+          "holdout_expectancy_r": -0.0279,
+          "oos_expectancy_r": -0.0198,
+          "profit_factor": 0.95,
+          "max_drawdown": 78.75,
+          "total_return": -30.52,
+          "trades_per_month": 78.95,
+          "p_value_r": 0.88892
+        },
+        "10bps_0fee_spread": {
+          "round_trip_bps": 10.0,
+          "oos_trades": 3314,
+          "win_rate": 36.51,
+          "payoff_ratio": 1.606,
+          "wf_expectancy_r": -0.0254,
+          "holdout_expectancy_r": -0.041,
+          "oos_expectancy_r": -0.0306,
+          "profit_factor": 0.924,
+          "max_drawdown": 80.73,
+          "total_return": -41.82,
+          "trades_per_month": 78.93,
+          "p_value_r": 0.97152
+        },
+        "50bps_std_retail": {
+          "round_trip_bps": 50.0,
+          "oos_trades": 3309,
+          "win_rate": 35.3,
+          "payoff_ratio": 1.507,
+          "wf_expectancy_r": -0.0656,
+          "holdout_expectancy_r": -0.09,
+          "oos_expectancy_r": -0.0736,
+          "profit_factor": 0.822,
+          "max_drawdown": 86.65,
+          "total_return": -71.36,
+          "trades_per_month": 78.81,
+          "p_value_r": 1.0
+        }
+      },
+      "passes_0bps_bar": false,
+      "passes_10bps_0fee_spread_bar": false,
+      "classification": "مرفوضة",
+      "dsr_diagnostics_0bps": {
+        "sr_per_trade": -0.0214,
+        "sr_annualized": -0.661,
+        "luck_bar_per_trade": 0.048,
+        "luck_bar_annualized": 1.48,
+        "dsr_prob": 0.0,
+        "skewness": 0.828,
+        "kurtosis": 2.467,
+        "n_trials_used": 202,
+        "trial_sr_std_used": 0.0173,
+        "passes_dsr_95": false
+      },
+      "statistical_tier": "مرفوضة"
+    },
+    "CR_SWING_BULLWICK_1H": {
+      "strategy_id": "CR_SWING_BULLWICK_1H",
+      "name_ar": "مضاربة ارتداد الذيل الصاعد (كريبتو 1H)",
+      "timeframe": "1H",
+      "symbols_count": 16,
+      "split_window": {
+        "dev": "2022-02-01 → 2023-12-31",
+        "wf_oos": "2024-01-01 → 2025-06-30",
+        "holdout_oos": "2025-07-01 → 2026-12-30",
+        "oos_days": 1094
+      },
+      "locked_params": {
+        "rsi_thresh": 25,
+        "atr_stop": 2.8,
+        "target_r": 1.8
+      },
+      "neighbor_positive_ratio_0bps": 100.0,
+      "dev_metrics_0bps": {
+        "trades_count": 709,
+        "win_rate": 39.49,
+        "avg_win_r": 1.162,
+        "avg_loss_r": 0.689,
+        "payoff_ratio": 1.685,
+        "expectancy_r": 0.0416,
+        "profit_factor": 1.1,
+        "max_drawdown": 10.6,
+        "total_return": 14.83,
+        "cagr": 7.5,
+        "exposure_pct": 58.6,
+        "trades_per_month": 30.92,
+        "sharpe_trade": 0.782,
+        "t_stat_r": 1.081,
+        "p_value_r": 0.13997,
+        "intrabar_conflicts": 1,
+        "total_costs_usd": 0.0,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 364,
+            "win_rate": 44.5,
+            "expectancy_r": 0.089
+          },
+          "تذبذب": {
+            "trades": 96,
+            "win_rate": 42.7,
+            "expectancy_r": 0.191
+          },
+          "هبوط": {
+            "trades": 249,
+            "win_rate": 30.9,
+            "expectancy_r": -0.086
+          }
+        }
+      },
+      "wf_oos_0bps": {
+        "trades_count": 1170,
+        "win_rate": 34.79,
+        "avg_win_r": 1.181,
+        "avg_loss_r": 0.679,
+        "payoff_ratio": 1.739,
+        "expectancy_r": -0.0321,
+        "profit_factor": 0.927,
+        "max_drawdown": 34.3,
+        "total_return": -18.34,
+        "cagr": -12.67,
+        "exposure_pct": 73.81,
+        "trades_per_month": 65.22,
+        "sharpe_trade": -0.895,
+        "t_stat_r": -1.094,
+        "p_value_r": 0.8629,
+        "intrabar_conflicts": 2,
+        "total_costs_usd": 0.0,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 714,
+            "win_rate": 34.9,
+            "expectancy_r": -0.047
+          },
+          "تذبذب": {
+            "trades": 342,
+            "win_rate": 36.8,
+            "expectancy_r": 0.037
+          },
+          "هبوط": {
+            "trades": 114,
+            "win_rate": 28.1,
+            "expectancy_r": -0.144
+          }
+        }
+      },
+      "holdout_oos_0bps": {
+        "trades_count": 1034,
+        "win_rate": 32.98,
+        "avg_win_r": 1.238,
+        "avg_loss_r": 0.675,
+        "payoff_ratio": 1.834,
+        "expectancy_r": -0.0441,
+        "profit_factor": 0.903,
+        "max_drawdown": 39.4,
+        "total_return": -21.41,
+        "cagr": -14.86,
+        "exposure_pct": 70.57,
+        "trades_per_month": 57.54,
+        "sharpe_trade": -1.157,
+        "t_stat_r": -1.416,
+        "p_value_r": 0.92145,
+        "intrabar_conflicts": 2,
+        "total_costs_usd": 0.0,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 482,
+            "win_rate": 39.4,
+            "expectancy_r": 0.068
+          },
+          "تذبذب": {
+            "trades": 190,
+            "win_rate": 25.8,
+            "expectancy_r": -0.209
+          },
+          "هبوط": {
+            "trades": 362,
+            "win_rate": 28.2,
+            "expectancy_r": -0.107
+          }
+        }
+      },
+      "combined_oos_0bps": {
+        "trades_count": 2204,
+        "win_rate": 33.94,
+        "avg_win_r": 1.207,
+        "avg_loss_r": 0.677,
+        "payoff_ratio": 1.782,
+        "expectancy_r": -0.0377,
+        "profit_factor": 0.916,
+        "max_drawdown": 48.02,
+        "total_return": -35.82,
+        "cagr": -13.76,
+        "exposure_pct": 72.12,
+        "trades_per_month": 61.32,
+        "sharpe_trade": -1.021,
+        "t_stat_r": -1.767,
+        "p_value_r": 0.9613,
+        "intrabar_conflicts": 4,
+        "total_costs_usd": 0.0,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 1196,
+            "win_rate": 36.7,
+            "expectancy_r": -0.001
+          },
+          "تذبذب": {
+            "trades": 532,
+            "win_rate": 32.9,
+            "expectancy_r": -0.051
+          },
+          "هبوط": {
+            "trades": 476,
+            "win_rate": 28.2,
+            "expectancy_r": -0.116
+          }
+        }
+      },
+      "cost_comparison_oos": {
+        "0bps_gross": {
+          "round_trip_bps": 0.0,
+          "oos_trades": 2199,
+          "win_rate": 33.97,
+          "payoff_ratio": 1.785,
+          "wf_expectancy_r": -0.03,
+          "holdout_expectancy_r": -0.0441,
+          "oos_expectancy_r": -0.0366,
+          "profit_factor": 0.918,
+          "max_drawdown": 45.96,
+          "total_return": -34.95,
+          "trades_per_month": 61.18,
+          "p_value_r": 0.95721
+        },
+        "10bps_0fee_spread": {
+          "round_trip_bps": 10.0,
+          "oos_trades": 2190,
+          "win_rate": 33.42,
+          "payoff_ratio": 1.719,
+          "wf_expectancy_r": -0.0535,
+          "holdout_expectancy_r": -0.0722,
+          "oos_expectancy_r": -0.0623,
+          "profit_factor": 0.863,
+          "max_drawdown": 58.33,
+          "total_return": -50.76,
+          "trades_per_month": 60.93,
+          "p_value_r": 0.99859
+        },
+        "50bps_std_retail": {
+          "round_trip_bps": 50.0,
+          "oos_trades": 2157,
+          "win_rate": 30.74,
+          "payoff_ratio": 1.511,
+          "wf_expectancy_r": -0.1417,
+          "holdout_expectancy_r": -0.1791,
+          "oos_expectancy_r": -0.1592,
+          "profit_factor": 0.671,
+          "max_drawdown": 83.85,
+          "total_return": -82.44,
+          "trades_per_month": 60.01,
+          "p_value_r": 1.0
+        }
+      },
+      "passes_0bps_bar": false,
+      "passes_10bps_0fee_spread_bar": false,
+      "classification": "مرفوضة",
+      "dsr_diagnostics_0bps": {
+        "sr_per_trade": -0.0376,
+        "sr_annualized": -1.021,
+        "luck_bar_per_trade": 0.059,
+        "luck_bar_annualized": 1.6,
+        "dsr_prob": 0.0,
+        "skewness": 0.858,
+        "kurtosis": 2.422,
+        "n_trials_used": 202,
+        "trial_sr_std_used": 0.0213,
+        "passes_dsr_95": false
+      },
+      "statistical_tier": "مرفوضة"
+    },
+    "CR_SWING_SCALP_15M": {
+      "strategy_id": "CR_SWING_SCALP_15M",
+      "name_ar": "مضاربة سريعة بالذيل الصاعد (كريبتو 15m)",
+      "timeframe": "15M",
+      "symbols_count": 6,
+      "split_window": {
+        "dev": "2024-01-15 → 2024-12-31",
+        "wf_oos": "2025-01-01 → 2025-12-31",
+        "holdout_oos": "2026-01-01 → 2026-12-22",
+        "oos_days": 720
+      },
+      "locked_params": {
+        "rsi_thresh": 20,
+        "atr_stop": 3.8,
+        "target_r": 2.0
+      },
+      "neighbor_positive_ratio_0bps": 83.3,
+      "dev_metrics_0bps": {
+        "trades_count": 745,
+        "win_rate": 43.49,
+        "avg_win_r": 0.803,
+        "avg_loss_r": 0.529,
+        "payoff_ratio": 1.518,
+        "expectancy_r": 0.0502,
+        "profit_factor": 1.168,
+        "max_drawdown": 14.33,
+        "total_return": 19.84,
+        "cagr": 20.73,
+        "exposure_pct": 72.36,
+        "trades_per_month": 64.6,
+        "sharpe_trade": 1.737,
+        "t_stat_r": 1.703,
+        "p_value_r": 0.04448,
+        "intrabar_conflicts": 2,
+        "total_costs_usd": 0.0,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 459,
+            "win_rate": 47.1,
+            "expectancy_r": 0.109
+          },
+          "تذبذب": {
+            "trades": 217,
+            "win_rate": 39.2,
+            "expectancy_r": -0.02
+          },
+          "هبوط": {
+            "trades": 69,
+            "win_rate": 33.3,
+            "expectancy_r": -0.118
+          }
+        }
+      },
+      "wf_oos_0bps": {
+        "trades_count": 646,
+        "win_rate": 37.62,
+        "avg_win_r": 0.854,
+        "avg_loss_r": 0.541,
+        "payoff_ratio": 1.578,
+        "expectancy_r": -0.0164,
+        "profit_factor": 0.951,
+        "max_drawdown": 13.93,
+        "total_return": -5.67,
+        "cagr": -5.69,
+        "exposure_pct": 63.19,
+        "trades_per_month": 54.02,
+        "sharpe_trade": -0.507,
+        "t_stat_r": -0.506,
+        "p_value_r": 0.69365,
+        "intrabar_conflicts": 0,
+        "total_costs_usd": 0.0,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 289,
+            "win_rate": 40.5,
+            "expectancy_r": 0.073
+          },
+          "تذبذب": {
+            "trades": 139,
+            "win_rate": 39.6,
+            "expectancy_r": 0.037
+          },
+          "هبوط": {
+            "trades": 218,
+            "win_rate": 32.6,
+            "expectancy_r": -0.169
+          }
+        }
+      },
+      "holdout_oos_0bps": {
+        "trades_count": 525,
+        "win_rate": 35.24,
+        "avg_win_r": 0.717,
+        "avg_loss_r": 0.49,
+        "payoff_ratio": 1.462,
+        "expectancy_r": -0.0649,
+        "profit_factor": 0.795,
+        "max_drawdown": 23.42,
+        "total_return": -15.96,
+        "cagr": -16.39,
+        "exposure_pct": 53.24,
+        "trades_per_month": 45.01,
+        "sharpe_trade": -2.073,
+        "t_stat_r": -2.044,
+        "p_value_r": 0.97928,
+        "intrabar_conflicts": 0,
+        "total_costs_usd": 0.0,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 146,
+            "win_rate": 30.1,
+            "expectancy_r": -0.098
+          },
+          "تذبذب": {
+            "trades": 52,
+            "win_rate": 42.3,
+            "expectancy_r": -0.062
+          },
+          "هبوط": {
+            "trades": 327,
+            "win_rate": 36.4,
+            "expectancy_r": -0.051
+          }
+        }
+      },
+      "combined_oos_0bps": {
+        "trades_count": 1171,
+        "win_rate": 36.55,
+        "avg_win_r": 0.795,
+        "avg_loss_r": 0.518,
+        "payoff_ratio": 1.534,
+        "expectancy_r": -0.0381,
+        "profit_factor": 0.884,
+        "max_drawdown": 29.41,
+        "total_return": -20.73,
+        "cagr": -11.12,
+        "exposure_pct": 58.19,
+        "trades_per_month": 49.5,
+        "sharpe_trade": -1.19,
+        "t_stat_r": -1.671,
+        "p_value_r": 0.9525,
+        "intrabar_conflicts": 0,
+        "total_costs_usd": 0.0,
+        "total_dividends_usd": 0.0,
+        "regimes": {
+          "صعود": {
+            "trades": 435,
+            "win_rate": 37.0,
+            "expectancy_r": 0.016
+          },
+          "تذبذب": {
+            "trades": 191,
+            "win_rate": 40.3,
+            "expectancy_r": 0.01
+          },
+          "هبوط": {
+            "trades": 545,
+            "win_rate": 34.9,
+            "expectancy_r": -0.098
+          }
+        }
+      },
+      "cost_comparison_oos": {
+        "0bps_gross": {
+          "round_trip_bps": 0.0,
+          "oos_trades": 1171,
+          "win_rate": 36.55,
+          "payoff_ratio": 1.534,
+          "wf_expectancy_r": -0.0164,
+          "holdout_expectancy_r": -0.0649,
+          "oos_expectancy_r": -0.0381,
+          "profit_factor": 0.884,
+          "max_drawdown": 29.41,
+          "total_return": -20.73,
+          "trades_per_month": 49.5,
+          "p_value_r": 0.9525
+        },
+        "10bps_0fee_spread": {
+          "round_trip_bps": 10.0,
+          "oos_trades": 1170,
+          "win_rate": 34.7,
+          "payoff_ratio": 1.387,
+          "wf_expectancy_r": -0.0697,
+          "holdout_expectancy_r": -0.1174,
+          "oos_expectancy_r": -0.091,
+          "profit_factor": 0.737,
+          "max_drawdown": 45.95,
+          "total_return": -41.77,
+          "trades_per_month": 49.46,
+          "p_value_r": 0.99999
+        },
+        "50bps_std_retail": {
+          "round_trip_bps": 50.0,
+          "oos_trades": 1166,
+          "win_rate": 27.19,
+          "payoff_ratio": 1.058,
+          "wf_expectancy_r": -0.2227,
+          "holdout_expectancy_r": -0.2786,
+          "oos_expectancy_r": -0.2477,
+          "profit_factor": 0.395,
+          "max_drawdown": 77.09,
+          "total_return": -76.56,
+          "trades_per_month": 49.29,
+          "p_value_r": 1.0
+        }
+      },
+      "passes_0bps_bar": false,
+      "passes_10bps_0fee_spread_bar": false,
+      "classification": "مرفوضة",
+      "dsr_diagnostics_0bps": {
+        "sr_per_trade": -0.0488,
+        "sr_annualized": -1.19,
+        "luck_bar_per_trade": 0.0809,
+        "luck_bar_annualized": 1.972,
+        "dsr_prob": 0.0,
+        "skewness": 0.986,
+        "kurtosis": 3.525,
+        "n_trials_used": 202,
+        "trial_sr_std_used": 0.0292,
+        "passes_dsr_95": false
+      },
+      "statistical_tier": "مرفوضة"
+    }
+  },
+  "non_spot_short_fade_diagnostic": {
+    "4H_61_midcaps_2023_2026": {
+      "0bps": {
+        "trades": 1164,
+        "win_rate": 36.9,
+        "expectancy_r": -0.1719,
+        "profit_factor": 0.714
+      },
+      "10bps_RT": {
+        "trades": 1164,
+        "win_rate": 36.5,
+        "expectancy_r": -0.1856,
+        "profit_factor": 0.692
+      },
+      "50bps_RT": {
+        "trades": 1164,
+        "win_rate": 35.7,
+        "expectancy_r": -0.2354,
+        "profit_factor": 0.611
+      }
+    },
+    "1H_16_coins_2024_2026": {
+      "0bps": {
+        "trades": 1177,
+        "win_rate": 42.0,
+        "expectancy_r": -0.0515,
+        "profit_factor": 0.9
+      },
+      "10bps_RT": {
+        "trades": 1177,
+        "win_rate": 40.8,
+        "expectancy_r": -0.0914,
+        "profit_factor": 0.824
+      },
+      "50bps_RT": {
+        "trades": 1177,
+        "win_rate": 37.2,
+        "expectancy_r": -0.2174,
+        "profit_factor": 0.591
+      }
+    }
+  },
+  "strk_dec2026_1h_replay": {
+    "available": true,
+    "window": "2026-12-12 → 2026-12-30",
+    "locked_params_used": {
+      "rsi_thresh": 25,
+      "atr_stop": 2.8,
+      "target_r": 1.8
+    },
+    "trades_count": 5,
+    "sum_r_0bps": 1.09,
+    "win_rate": 40.0,
+    "trades": [
+      {
+        "entry_time": "12-16 11:00",
+        "exit_time": "12-16 13:00",
+        "entry_px": 0.04229,
+        "exit_px": 0.04087,
+        "ret_pct": -3.4,
+        "r_mult": -0.32,
+        "exit_reason": "signal_exit"
+      },
+      {
+        "entry_time": "12-20 00:00",
+        "exit_time": "12-20 06:00",
+        "entry_px": 0.04449,
+        "exit_px": 0.05003,
+        "ret_pct": 12.5,
+        "r_mult": 1.8,
+        "exit_reason": "target"
+      },
+      {
+        "entry_time": "12-22 14:00",
+        "exit_time": "12-22 17:00",
+        "entry_px": 0.04638,
+        "exit_px": 0.0483,
+        "ret_pct": 4.1,
+        "r_mult": 0.56,
+        "exit_reason": "stop"
+      },
+      {
+        "entry_time": "12-25 20:00",
+        "exit_time": "12-27 21:00",
+        "entry_px": 0.06161,
+        "exit_px": 0.05953,
+        "ret_pct": -3.4,
+        "r_mult": -0.47,
+        "exit_reason": "time_exit"
+      },
+      {
+        "entry_time": "12-28 03:00",
+        "exit_time": "12-28 09:00",
+        "entry_px": 0.05762,
+        "exit_px": 0.05563,
+        "ret_pct": -3.5,
+        "r_mult": -0.49,
+        "exit_reason": "signal_exit"
+      }
+    ]
+  }
+}

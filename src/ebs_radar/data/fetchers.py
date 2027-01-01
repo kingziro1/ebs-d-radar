@@ -117,6 +117,8 @@ def fetch_binance_klines(
         if close_ms >= now_ms:
             unclosed_dropped += 1
             continue
+        q_vol = float(row[7])
+        tb_q_vol = float(row[10]) if len(row) > 10 else 0.0
         records.append(
             {
                 "timestamp": pd.to_datetime(open_ms, unit="ms", utc=True),
@@ -126,7 +128,9 @@ def fetch_binance_klines(
                 "low": float(row[3]),
                 "close": float(row[4]),
                 "volume": float(row[5]),
-                "dollar_volume": float(row[7]),
+                "dollar_volume": q_vol,
+                "taker_buy_quote_vol": tb_q_vol,
+                "taker_buy_ratio": (tb_q_vol / q_vol) if q_vol > 0 else 0.5,
                 "dividend": 0.0,
                 "split_ratio": 1.0,
             }

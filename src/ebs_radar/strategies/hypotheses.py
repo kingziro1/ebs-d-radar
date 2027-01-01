@@ -83,7 +83,15 @@ class CryptoDonchianBreakout1D(BaseStrategy):
 
         liq_ok = _base_liquidity_mask(df, min_dollar_vol, min_history_bars)
         eligible = liq_ok & btc_bull & (df["close"] > s100) & (atr_pct >= 0.015) & (atr_pct <= 0.15)
-        entry = eligible & (df["close"] > donch_hi) & (df["volume"] >= 1.0 * vol_avg)
+        raw_breakout = eligible & (df["close"] > donch_hi) & (df["volume"] >= 1.0 * vol_avg)
+        # Verified Order-Flow No-Exhaustion guard (A/B ablation: improved WF, Holdout, PF, DD, & Sharpe)
+        if "taker_buy_ratio" in df.columns:
+            tb_ratio = df["taker_buy_ratio"].astype(float)
+            no_exhaustion = tb_ratio >= 0.48
+        else:
+            tb_ratio = pd.Series(np.nan, index=df.index, dtype=float)
+            no_exhaustion = pd.Series(True, index=df.index, dtype=bool)
+        entry = raw_breakout & no_exhaustion
         exit_sig = btc_bear_3d
 
         stop_px = df["close"] - atr_stop * a14
@@ -101,6 +109,8 @@ class CryptoDonchianBreakout1D(BaseStrategy):
                 "breakout_level": donch_hi,
                 "sma100": s100,
                 "btc_bull": btc_bull.fillna(False),
+                "exhaustion_blocked": (raw_breakout & (~no_exhaustion)).fillna(False),
+                "taker_buy_ratio": tb_ratio,
             },
             index=df.index,
         )
@@ -123,9 +133,14 @@ class CryptoDonchianBreakout1D(BaseStrategy):
         btc_c = float(bench_aligned["close"].iloc[-1])
         btc_s100 = float(sma(bench_aligned["close"], 100).iloc[-1])
         dist_pct = (hi - close) / close
+        tb_val = float(row["taker_buy_ratio"]) if pd.notna(row["taker_buy_ratio"]) else None
         if bool(row["entry_signal"]):
             status = STATUS_TRIGGERED
             reason = f"أغلق فوق قمة {int(params['breakout_len'])} يومًا مع تأكيد نظام بيتكوين والسيولة."
+        elif bool(row["exhaustion_blocked"]):
+            status = STATUS_INVALIDATED
+            tb_txt = f" ({tb_val*100:.0f}%)" if tb_val is not None else ""
+            reason = f"اختراق مرفوض بسبب استنزاف/بيع مبادر كثيف في شمعة الإغلاق{tb_txt}."
         elif bool(row["eligible"]) and 0.0 <= dist_pct <= 0.035:
             status = STATUS_NEAR
             reason = f"يبعد {dist_pct*100:.1f}% عن اختراق قمة {int(params['breakout_len'])} يومًا داخل اتجاه صاعد."
@@ -158,6 +173,7 @@ class CryptoDonchianBreakout1D(BaseStrategy):
                 "breakout_level": hi,
                 "sma100": float(row["sma100"]) if pd.notna(row["sma100"]) else None,
                 "btc_regime_bull": bool(row["btc_bull"]),
+                "taker_buy_ratio": round(tb_val, 3) if tb_val is not None else None,
                 "distance_to_trigger_pct": round(dist_pct * 100.0, 2),
                 "params": params,
             },
